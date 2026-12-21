@@ -1,7 +1,6 @@
 import { fail, ok } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
 import { kreirajPorudzbinu, NemaNaStanju, porudzbineKorisnika } from "@/lib/porudzbine";
-import { stripeJePodesen } from "@/lib/stripe";
 import { proveriPorudzbinu } from "@/lib/validacija";
 
 // POST /api/orders: nova porudžbina (gost ili prijavljen kupac).
@@ -18,9 +17,6 @@ export async function POST(request: Request) {
 
   const provera = proveriPorudzbinu(telo);
   if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka);
-  if (provera.podaci.metodPlacanja === "KARTICA" && !stripeJePodesen()) {
-    return fail("KARTICA_NIJE_PODESENA", "Plaćanje karticom trenutno nije podešeno.", 503);
-  }
 
   try {
     const korisnik = await getCurrentUser();

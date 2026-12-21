@@ -114,20 +114,6 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 | `PUT /api/admin/products/[id]/links` | povezani proizvodi `{ upsell: [id], crossSell: [id] }` |
 | `POST /api/admin/upload` | slika (multipart polje `slika`, JPG/PNG/WebP do 5 MB) |
 
-## Porudžbine i plaćanje
-
-- `/placanje`: podaci za dostavu (gost ili prijavljen kupac) i izbor plaćanja: pouzećem, karticom (Stripe, test mod) ili uplatnicom. Dostava je 350 RSD (`src/lib/placanje.ts`).
-- `/porudzbina/[id]`: potvrda porudžbine. Vide je vlasnik, admin i menadžer, a gost preko linka sa tajnim `?token=` koji dobije posle kupovine.
-- API: `POST /api/orders` (cene i zalihe se proveravaju na serveru), `GET /api/orders` (moje porudžbine), `GET /api/orders/[id]`, `POST /api/orders/[id]/kartica` (Stripe Checkout).
-
-### Plaćanje karticom (Stripe test mod)
-
-1. Napravi besplatan Stripe nalog i uključi **Test mode**.
-2. Developers → API keys → kopiraj **Secret key** (`sk_test_...`) u `.env` kao `STRIPE_SECRET_KEY`, pa restartuj `npm run dev`.
-3. Na plaćanju koristi test karticu `4242 4242 4242 4242`, bilo koji budući datum i bilo koji CVC.
-
-Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
-
 ## Chatbot
 
 Sopstvena implementacija, bez plaćenog API-ja. Dugme je dole desno na svim stranicama prodavnice (`src/app/(shop)/layout.tsx`).
