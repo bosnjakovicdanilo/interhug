@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
 import { nagradniKuponPorudzbine } from "@/lib/kuponi";
-import { NAZIV_METODA, PODACI_ZA_UPLATU } from "@/lib/placanje";
+import { NAZIV_METODA, PODACI_ZA_UPLATU, STATUS_PORUDZBINE } from "@/lib/placanje";
 import { porudzbinaZaPrikaz, potvrdiPlacanjeKarticom } from "@/lib/porudzbine";
 import { stripeJePodesen } from "@/lib/stripe";
 
@@ -22,13 +22,6 @@ export const instant = false;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const STATUS = {
-  NOVA: { naziv: "Primljena", boja: "bg-pacific-cyan" },
-  PLACENA: { naziv: "Plaćena", boja: "bg-sea-green" },
-  POSLATA: { naziv: "Poslata", boja: "bg-velvet-orchid" },
-  ISPORUCENA: { naziv: "Isporučena", boja: "bg-pine-teal" },
-  OTKAZANA: { naziv: "Otkazana", boja: "bg-crimson" },
-} as const;
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -57,7 +50,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
       console.error("Provera Stripe plaćanja nije uspela:", greska);
     }
   }
-  const s = STATUS[status];
+  const s = STATUS_PORUDZBINE[status];
   // Lični kupon za sledeću kupovinu vidi samo vlasnik porudžbine.
   const nagrada = korisnik && p.korisnikId === korisnik.id ? await nagradniKuponPorudzbine(p.id) : null;
   const neplacenaKartica = p.metodPlacanja === "KARTICA" && status === "NOVA";

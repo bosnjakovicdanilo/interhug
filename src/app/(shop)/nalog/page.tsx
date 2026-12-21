@@ -1,40 +1,90 @@
 import type { Metadata } from "next";
-import { DugmeOdjava } from "@/components/auth/DugmeOdjava";
+import Link from "next/link";
+import { ButtonLink } from "@/components/ui";
 import { zahtevajUlogu } from "@/lib/auth";
+import { formatCena } from "@/lib/format";
+import { opisPopusta } from "@/lib/kuponi";
+import { datumSr, pregledNaloga } from "@/lib/nalog";
+import { STATUS_PORUDZBINE } from "@/lib/placanje";
 
-// Privremena stranica naloga. Pun nalog kupca (podaci, porudžbine, kuponi) je zadatak 26.
 export const metadata: Metadata = { title: "Moj nalog | Interhug", robots: { index: false } };
 
 // Stranica zavisi od prijavljenog korisnika, pa se uvek prikazuje u vreme zahteva.
 export const instant = false;
 
-const NAZIV_ULOGE = { ADMIN: "Administrator", MENADZER: "Menadžer", KUPAC: "Kupac" } as const;
+const kartica = "flex flex-col gap-2 rounded-3xl bg-snow p-6 transition hover:-translate-y-0.5 hover:shadow-md";
+const naslov = "text-xs font-bold uppercase tracking-[0.14em] text-carbon/60";
 
 export default async function NalogPage() {
   const korisnik = await zahtevajUlogu("/nalog");
+  const p = await pregledNaloga(korisnik.id);
+  const kupon = p.kuponiKojiVaze[0];
+
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-12 sm:px-6 sm:py-20">
-      <h1 className="text-4xl font-black uppercase leading-none sm:text-6xl">
-        Zdravo, <span className="text-wine">{korisnik.ime}</span>
-      </h1>
-      <dl className="grid gap-4 rounded-3xl bg-snow p-6 sm:grid-cols-2 sm:p-8">
-        <div>
-          <dt className="text-sm font-bold uppercase tracking-wider text-carbon/60">Ime i prezime</dt>
-          <dd className="mt-1 text-lg font-medium">{korisnik.ime} {korisnik.prezime}</dd>
-        </div>
-        <div>
-          <dt className="text-sm font-bold uppercase tracking-wider text-carbon/60">Email</dt>
-          <dd className="mt-1 break-all text-lg font-medium">{korisnik.email}</dd>
-        </div>
-        <div>
-          <dt className="text-sm font-bold uppercase tracking-wider text-carbon/60">Uloga</dt>
-          <dd className="mt-1 text-lg font-medium">{NAZIV_ULOGE[korisnik.uloga]}</dd>
-        </div>
-      </dl>
-      <p className="text-carbon/70">Porudžbine, kuponi i promena lozinke stižu uskoro.</p>
+    <>
       <div>
-        <DugmeOdjava />
+        <h1 className="text-4xl font-black uppercase leading-none sm:text-6xl">
+          Zdravo, <span className="text-wine">{korisnik.ime}</span>
+        </h1>
+        <p className="mt-3 text-carbon/70">{korisnik.email}</p>
       </div>
-    </main>
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        {p.poslednja ? (
+          <Link href={`/porudzbina/${p.poslednja.id}`} className={kartica}>
+            <span className={naslov}>Poslednja porudžbina</span>
+            <span className="text-xl font-black">{p.poslednja.broj}</span>
+            <span className="flex flex-wrap items-center gap-2 text-sm text-carbon/70">
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold text-snow ${STATUS_PORUDZBINE[p.poslednja.status].boja}`}>
+                {STATUS_PORUDZBINE[p.poslednja.status].naziv}
+              </span>
+              {datumSr(p.poslednja.datum)} · {formatCena(p.poslednja.ukupno)}
+            </span>
+          </Link>
+        ) : (
+          <div className={kartica}>
+            <span className={naslov}>Porudžbine</span>
+            <span className="text-carbon/70">Još nemaš porudžbina.</span>
+            <Link href="/prodavnica" className="text-sm font-bold text-wine hover:underline">
+              Pogledaj prodavnicu
+            </Link>
+          </div>
+        )}
+
+        <Link href="/nalog/kuponi" className={kartica}>
+          <span className={naslov}>Kuponi koji važe</span>
+          {kupon ? (
+            <>
+              <span className="font-mono text-xl font-bold">{kupon.kod}</span>
+              <span className="text-sm text-carbon/70">
+                {opisPopusta(kupon)}
+                {kupon.vaziDo && `, važi do ${datumSr(kupon.vaziDo)}`}
+                {p.kuponiKojiVaze.length > 1 && ` · još ${p.kuponiKojiVaze.length - 1}`}
+              </span>
+            </>
+          ) : (
+            <span className="text-carbon/70">Posle svake kupovine dobijaš kupon od 10% za sledeću.</span>
+          )}
+        </Link>
+
+        <Link href="/nalog/porudzbine" className={kartica}>
+          <span className={naslov}>Sve porudžbine</span>
+          <span className="text-4xl font-black text-wine">{p.brojPorudzbina}</span>
+        </Link>
+
+        <Link href="/lista-zelja" className={kartica}>
+          <span className={naslov}>Lista želja</span>
+          <span className="text-4xl font-black text-wine">{p.naListi}</span>
+        </Link>
+      </div>
+
+      {korisnik.uloga !== "KUPAC" && (
+        <div>
+          <ButtonLink href="/admin" varijanta="secondary">
+            Admin panel
+          </ButtonLink>
+        </div>
+      )}
+    </>
   );
 }

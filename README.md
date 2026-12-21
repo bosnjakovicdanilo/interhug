@@ -133,6 +133,14 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 
 Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
 
+## Nalog kupca
+
+- `/nalog`: pregled (poslednja porudžbina, kuponi koji važe, broj porudžbina i proizvoda na listi želja).
+- `/nalog/porudzbine`: sve porudžbine sa statusom; detalji su na `/porudzbina/[id]`.
+- `/nalog/kuponi`: lični kuponi (nagrade za lojalnost) sa stanjem: važi, iskorišćen, istekao.
+- `/nalog/podaci`: izmena imena, prezimena i emaila (za email treba trenutna lozinka), promena lozinke i odjava.
+- API (samo prijavljen korisnik): `PATCH /api/nalog/podaci`, `POST /api/nalog/lozinka` (`{ staraLozinka, novaLozinka, potvrdaLozinke }`), `GET /api/nalog/kuponi`. Porudžbine: `GET /api/orders`.
+
 ## Recenzije
 
 - Ocenu (1 do 5 zvezdica, komentar nije obavezan) može da ostavi samo prijavljen kupac koji je poručio proizvod (porudžbina koja nije otkazana). Jedna recenzija po proizvodu, koju kupac može da izmeni ili obriše.

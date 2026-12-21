@@ -14,6 +14,8 @@ const OSOBLJE: Uloga[] = ["ADMIN", "MENADZER"];
 export function stavkeNaloga(uloga: Uloga) {
   return [
     { href: "/nalog", naziv: "Moj nalog" },
+    { href: "/nalog/porudzbine", naziv: "Moje porudžbine" },
+    { href: "/nalog/kuponi", naziv: "Moji kuponi" },
     ...(OSOBLJE.includes(uloga) ? [{ href: "/admin", naziv: "Admin panel" }] : []),
   ];
 }
