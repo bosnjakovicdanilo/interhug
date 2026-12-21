@@ -91,6 +91,29 @@ Parametri za `/api/products` (svi opcioni, više vrednosti ide zarezom ili ponav
 
 Neispravan parametar vraća 400 sa porukom šta nije u redu.
 
+## Admin panel
+
+Na `/admin` ulaze samo `ADMIN` i `MENADZER` (test nalozi iz tabele gore). Za sada ima:
+
+- **Pregled**: broj proizvoda i varijanti bez zalihe ili pri kraju.
+- **Proizvodi** (`/admin/proizvodi`): lista sa pretragom, pravljenje i izmena proizvoda (podaci, boje, slike, aktivan/istaknut), varijante sa zalihama, upsell i cross-sell, brisanje.
+
+Meni je u `src/components/admin/meni.ts`. Kad završiš svoju admin stranicu (porudžbine, kuponi, korisnici, analitika), tamo stavi `gotovo: true` i stavka postaje link. `Korisnici` i `Analitika` vidi samo `ADMIN`.
+
+Slike koje admin okači čuvaju se u folderu `uploads/` u korenu projekta (nije u gitu) i prikazuju se preko `/uploads/<ime>`. Slike iz seeda ostaju u `public/images/proizvodi/`.
+
+Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
+
+| Ruta | Šta radi |
+| ---- | -------- |
+| `GET /api/admin/products?q=&status=svi\|aktivni\|sakriveni` | svi proizvodi, i sakriveni |
+| `POST /api/admin/products` | nov proizvod |
+| `GET`, `PUT`, `DELETE /api/admin/products/[id]` | jedan proizvod (sa varijantama i vezama), izmena, brisanje |
+| `POST /api/admin/products/[id]/variants` | nova varijanta `{ velicina, boja, zaliha }`, SKU se pravi sam |
+| `PATCH`, `DELETE /api/admin/variants/[id]` | izmena zalihe `{ zaliha }`, brisanje |
+| `PUT /api/admin/products/[id]/links` | povezani proizvodi `{ upsell: [id], crossSell: [id] }` |
+| `POST /api/admin/upload` | slika (multipart polje `slika`, JPG/PNG/WebP do 5 MB) |
+
 ## Struktura foldera
 
 ```
