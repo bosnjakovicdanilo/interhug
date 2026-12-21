@@ -41,6 +41,14 @@ npm run db:seed
 
 Seed može da se pokrene više puta, ništa se ne duplira. Slike proizvoda su u `public/images/proizvodi/`.
 
+Demo porudžbine za analitiku (posle `db:seed`):
+
+```bash
+npm run db:seed:porudzbine
+```
+
+Pravi 42 porudžbine iz poslednjih 90 dana (broj počinje sa `IH-SEED-`): 10 demo kupaca sa nalogom (npr. `jovana.markovic@primer.rs`, lozinka `Kupac123!`) i gosti, svi statusi, sva tri načina plaćanja i demo kuponi, uz skok prodaje na dan kampanje. Svima u timu pravi iste porudžbine; samo se datumi računaju od dana pokretanja. Pri ponovnom pokretanju briše svoje stare porudžbine i pravi ih iznova, a zalihe ne dira.
+
 ### Test nalozi
 
 Samo za razvoj i odbranu projekta, prave se sa `npm run db:seed`:
@@ -62,6 +70,7 @@ Samo za razvoj i odbranu projekta, prave se sa `npm run db:seed`:
 | `npm run db:generate` | pravi novu migraciju iz šeme (`src/db/migrations`) |
 | `npm run db:migrate`  | primenjuje migracije na bazu |
 | `npm run db:seed`     | puni bazu (`src/db/seed.ts`) |
+| `npm run db:seed:porudzbine` | demo porudžbine za analitiku (`src/db/seed-porudzbine.ts`) |
 | `npm run db:studio`   | Drizzle Studio, pregled baze |
 
 ## API kataloga
