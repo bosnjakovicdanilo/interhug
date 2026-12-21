@@ -41,7 +41,7 @@ export function ZaglavljeProdavnice({ kategorije, aktivna, stanje }: ZaglavljePr
         </ol>
       </nav>
 
-      <h1 className="text-5xl font-black uppercase leading-[0.9] sm:text-7xl lg:text-8xl">
+      <h1 className="text-[2.6rem] min-[360px]:text-5xl font-black uppercase leading-[0.9] sm:text-7xl lg:text-8xl">
         {aktivna?.naziv ?? "Prodavnica"}
       </h1>
 

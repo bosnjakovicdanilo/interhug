@@ -6,7 +6,7 @@ export function KosturProdavnice({ naslov }: { naslov?: string }) {
       <div className="flex flex-col gap-6">
         <div className={`h-5 w-40 rounded-full ${blok}`} />
         {naslov ? (
-          <h1 className="text-5xl font-black uppercase leading-[0.9] sm:text-7xl lg:text-8xl">{naslov}</h1>
+          <h1 className="text-[2.6rem] min-[360px]:text-5xl font-black uppercase leading-[0.9] sm:text-7xl lg:text-8xl">{naslov}</h1>
         ) : (
           <div className={`h-[43px] w-64 rounded-2xl sm:h-[65px] lg:h-[86px] lg:w-96 ${blok}`} />
         )}
