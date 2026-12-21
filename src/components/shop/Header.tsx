@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { RiHeart3Line, RiMenuLine, RiSearchLine, RiShoppingBag3Line } from "@remixicon/react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { MeniNaloga, stavkeNaloga } from "@/components/auth/MeniNaloga";
@@ -18,8 +18,34 @@ const navigacija = [
 
 const ikonica = "relative grid size-11 place-items-center rounded-full transition hover:bg-paper-dark";
 
+function NavLinkovi({ putanja = "" }: { putanja?: string }) {
+  return (
+    <ul className="flex gap-8 text-sm font-bold uppercase tracking-[0.08em]">
+      {navigacija.map((stavka) => {
+        const aktivna = putanja.startsWith(stavka.href);
+        return (
+          <li key={stavka.href}>
+            <Link
+              href={stavka.href}
+              aria-current={aktivna ? "page" : undefined}
+              className={`relative py-1 after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:bg-crimson after:transition-all hover:after:w-full ${
+                aktivna ? "after:w-full" : "after:w-0"
+              }`}
+            >
+              {stavka.naziv}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function AktivniNavLinkovi() {
+  return <NavLinkovi putanja={usePathname()} />;
+}
+
 export function Header() {
-  const putanja = usePathname();
   const [meniOtvoren, setMeniOtvoren] = useState(false);
   const [pretragaOtvorena, setPretragaOtvorena] = useState(false);
   const { korisnik, odjava } = useAuth();
@@ -37,24 +63,10 @@ export function Header() {
         </Link>
 
         <nav aria-label="Glavna navigacija" className="hidden md:block">
-          <ul className="flex gap-8 text-sm font-bold uppercase tracking-[0.08em]">
-            {navigacija.map((stavka) => {
-              const aktivna = putanja.startsWith(stavka.href);
-              return (
-                <li key={stavka.href}>
-                  <Link
-                    href={stavka.href}
-                    aria-current={aktivna ? "page" : undefined}
-                    className={`relative py-1 after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:bg-crimson after:transition-all hover:after:w-full ${
-                      aktivna ? "after:w-full" : "after:w-0"
-                    }`}
-                  >
-                    {stavka.naziv}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+          {/* Na stranicama sa promenljivom adresom (npr. /prodavnica/[kategorija]) putanja se zna tek u browseru */}
+          <Suspense fallback={<NavLinkovi />}>
+            <AktivniNavLinkovi />
+          </Suspense>
         </nav>
 
         <div className="flex items-center gap-0.5">
@@ -68,7 +80,9 @@ export function Header() {
             <RiSearchLine className="size-[22px]" />
           </button>
           <div className="hidden sm:block">
-            <MeniNaloga className={ikonica} />
+            <Suspense fallback={<span className={ikonica} />}>
+              <MeniNaloga className={ikonica} />
+            </Suspense>
           </div>
           <Link href="/lista-zelja" className={ikonica} aria-label="Lista želja">
             <RiHeart3Line className="size-[22px]" />
