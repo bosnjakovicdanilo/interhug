@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# slike proizvoda koje admin okači (zadatak 20)
+/uploads/
