@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { RiHeart3Line, RiMenuLine, RiSearchLine, RiShoppingBag3Line } from "@remixicon/react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { MeniNaloga, stavkeNaloga } from "@/components/auth/MeniNaloga";
@@ -11,6 +11,7 @@ import { useKorpa } from "@/components/korpa/CartProvider";
 import { KorpaDrawer } from "@/components/korpa/KorpaDrawer";
 import { useListaZelja } from "@/components/listaZelja/ListaZeljaProvider";
 import { Drawer } from "@/components/ui/Drawer";
+import { PoljePretrage } from "./PoljePretrage";
 
 const navigacija = [
   { href: "/prodavnica", naziv: "Prodavnica" },
@@ -49,6 +50,7 @@ function AktivniNavLinkovi() {
 export function Header() {
   const [meniOtvoren, setMeniOtvoren] = useState(false);
   const [pretragaOtvorena, setPretragaOtvorena] = useState(false);
+  const zaglavlje = useRef<HTMLElement>(null);
   const { korisnik, odjava } = useAuth();
   const router = useRouter();
   const korpa = useKorpa();
@@ -57,8 +59,18 @@ export function Header() {
   // Stavke naloga u mobilnom meniju zavise od toga ko je prijavljen (zadatak 12).
   const nalogStavke = korisnik ? stavkeNaloga(korisnik.uloga) : [{ href: "/prijava", naziv: "Prijava" }];
 
+  // Klik van headera zatvara pretragu
+  useEffect(() => {
+    if (!pretragaOtvorena) return;
+    const naKlik = (e: PointerEvent) => {
+      if (!zaglavlje.current?.contains(e.target as Node)) setPretragaOtvorena(false);
+    };
+    document.addEventListener("pointerdown", naKlik);
+    return () => document.removeEventListener("pointerdown", naKlik);
+  }, [pretragaOtvorena]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-carbon/15 bg-paper/85 backdrop-blur-md">
+    <header ref={zaglavlje} className="sticky top-0 z-50 border-b border-carbon/15 bg-paper/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[70px] lg:px-10">
         <Link href="/" aria-label="Interhug početna" className="shrink-0">
           <Image src="/brand/logo-horizontalni.svg" alt="Interhug" width={120} height={34} className="h-8 w-auto lg:h-[34px]" priority />
@@ -115,21 +127,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* Pretraga: za sada obična forma, predlozi dok kucaš stižu u zadatku 16 */}
-      {pretragaOtvorena && (
-        <div className="border-t border-carbon/15 py-3.5">
-          <form action="/pretraga" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10" role="search">
-            <input
-              name="q"
-              type="search"
-              autoFocus
-              placeholder="Šta danas grliš? Probaj „duks“ ili „majica“"
-              aria-label="Pretraži proizvode"
-              className="w-full border-b-2 border-carbon bg-transparent py-2.5 text-xl font-bold outline-none placeholder:text-carbon/40"
-            />
-          </form>
-        </div>
-      )}
+      {pretragaOtvorena && <PoljePretrage onZatvori={() => setPretragaOtvorena(false)} />}
 
       <Drawer otvoren={meniOtvoren} onClose={() => setMeniOtvoren(false)} naslov="Meni" strana="levo">
         <nav aria-label="Mobilna navigacija">

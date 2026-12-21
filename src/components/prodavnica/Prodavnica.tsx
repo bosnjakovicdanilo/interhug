@@ -57,7 +57,11 @@ export async function Prodavnica({ params, searchParams }: ProdavnicaProps) {
         ) : (
           <>
             <MrezaProizvoda proizvodi={proizvodi} kolone={3} />
-            <Paginacija kategorija={slug} stanje={stanje} strana={meta.page} ukupnoStrana={meta.totalPages} />
+            <Paginacija
+              strana={meta.page}
+              ukupnoStrana={meta.totalPages}
+              link={(broj) => linkProdavnice(slug, stanje, broj)}
+            />
           </>
         )}
       </OkvirProdavnice>
