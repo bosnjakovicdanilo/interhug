@@ -1,0 +1,94 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { PODACI } from "@/lib/chatbot";
+import { formatCena } from "@/lib/format";
+import { CENA_DOSTAVE } from "@/lib/placanje";
+import { proizvodZaStranicu } from "@/lib/proizvod-server";
+import { tabelaVelicina } from "@/lib/tabela-velicina";
+import { Galerija } from "./Galerija";
+import { IzborVarijante } from "./IzborVarijante";
+
+function Odeljak({ naslov, otvoren, children }: { naslov: string; otvoren?: boolean; children: ReactNode }) {
+  return (
+    <details open={otvoren} className="group border-b border-carbon/15 py-4">
+      <summary className="flex cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden">
+        {naslov}
+        <span aria-hidden className="text-xl leading-none transition group-open:rotate-45">+</span>
+      </summary>
+      <div className="mt-3 flex flex-col gap-2 text-carbon/75">{children}</div>
+    </details>
+  );
+}
+
+export async function Proizvod({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = await proizvodZaStranicu(slug);
+  if (!p) notFound();
+
+  const jeTekstil = p.varijante.some((v) => v.velicina !== "UNI");
+
+  return (
+    <>
+      <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/60">
+        <ol className="flex flex-wrap gap-2">
+          <li>
+            <Link href="/prodavnica" className="hover:text-wine">Prodavnica</Link>
+          </li>
+          <li aria-hidden>/</li>
+          <li>
+            <Link href={`/prodavnica/${p.kategorija.slug}`} className="hover:text-wine">{p.kategorija.naziv}</Link>
+          </li>
+          <li aria-hidden>/</li>
+          <li aria-current="page">{p.naziv}</li>
+        </ol>
+      </nav>
+
+      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <Galerija key={p.id} slike={p.slike} naziv={p.naziv} />
+
+        <div className="flex flex-col gap-6">
+          <header className="flex flex-col gap-3">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-wine">
+              {p.sifra}
+              {p.kolekcija && ` · ${p.kolekcija}`}
+            </p>
+            <h1 className="text-4xl font-black uppercase leading-[0.95] sm:text-5xl xl:text-6xl">{p.naziv}</h1>
+            {/* Prosečna ocena (RatingStars): Tamarin zadatak 25 */}
+            <p className="text-2xl font-black">{formatCena(p.cena)}</p>
+          </header>
+
+          <p className="text-lg text-carbon/80">{p.kratakOpis}</p>
+
+          <IzborVarijante
+            key={p.id}
+            proizvod={{ slug: p.slug, naziv: p.naziv, cena: p.cena, slika: p.slika }}
+            boje={p.boje}
+            varijante={p.varijante}
+            tabela={tabelaVelicina(p.kategorija.slug)}
+          />
+
+          <div className="border-t border-carbon/15">
+            <Odeljak naslov="Priča" otvoren>
+              <p>{p.opis}</p>
+            </Odeljak>
+            {(p.materijal || jeTekstil) && (
+              <Odeljak naslov={jeTekstil ? "Materijal i nega" : "Materijal"}>
+                {p.materijal && <p>{p.materijal}</p>}
+                {jeTekstil && <p>Peri na 30 °C, okrenuto na naličje. Bez izbeljivača i bez sušenja u mašini.</p>}
+              </Odeljak>
+            )}
+            <Odeljak naslov="Dostava i povraćaj">
+              <p>
+                Dostava je {formatCena(CENA_DOSTAVE)} i stiže za {PODACI.dostavaRok}.
+              </p>
+              <p>Proizvod možeš da vratiš ili zameniš u roku od {PODACI.rokZaPovracaj} od prijema, ako je nenošen i sa etiketom.</p>
+            </Odeljak>
+          </div>
+        </div>
+      </div>
+
+      {/* Povezani proizvodi (RelatedProducts): Nikolin zadatak 18. Recenzije: Tamarin zadatak 25. */}
+    </>
+  );
+}
