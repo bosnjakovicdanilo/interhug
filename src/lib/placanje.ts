@@ -16,10 +16,10 @@ export const OPIS_METODA: Record<MetodPlacanja, string> = {
   UPLATNICA: "Dobijate podatke za uplatu; paket šaljemo kad uplata stigne.",
 };
 
-// Podaci za uplatu na račun. Broj računa još nije poznat: tim ga upisuje ovde.
+// Podaci za uplatu na račun. Broj računa je primer za studentski projekat (brend još nema pravi račun).
 export const PODACI_ZA_UPLATU = {
   primalac: "Interhug, Beograd",
-  racun: "[POPUNITI: broj tekućeg računa]",
+  racun: "160-0000000000000-00 (primer)",
   sifraPlacanja: "289",
   svrha: "Uplata za porudžbinu",
 };
