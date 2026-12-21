@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { linkProdavnice, type StanjeFiltera } from "@/lib/prodavnica";
 
 type PaginacijaProps = {
-  kategorija?: string;
-  stanje: StanjeFiltera;
   strana: number;
   ukupnoStrana: number;
+  link: (strana: number) => string;
 };
 
-export function Paginacija({ kategorija, stanje, strana, ukupnoStrana }: PaginacijaProps) {
+export function Paginacija({ strana, ukupnoStrana, link }: PaginacijaProps) {
   if (ukupnoStrana <= 1) return null;
 
   return (
@@ -17,7 +15,7 @@ export function Paginacija({ kategorija, stanje, strana, ukupnoStrana }: Paginac
         {Array.from({ length: ukupnoStrana }, (_, i) => i + 1).map((broj) => (
           <li key={broj}>
             <Link
-              href={linkProdavnice(kategorija, stanje, broj)}
+              href={link(broj)}
               aria-label={`Strana ${broj}`}
               aria-current={broj === strana ? "page" : undefined}
               className={`grid size-11 place-items-center rounded-full text-sm font-bold transition ${

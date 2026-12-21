@@ -27,9 +27,11 @@ type ProductCardProps = {
   // Lista želja (zadatak 24): bez ovih props-a kartica sama koristi listu želja prijavljenog kupca.
   wished?: boolean;
   onToggleWish?: (slug: string) => void;
+  // Slika se učitava odmah: „prva“ je najvažnija slika na ekranu, „vidljiva“ je u istom redu sa njom (zadatak 37).
+  slika?: "prva" | "vidljiva";
 };
 
-export function ProductCard({ proizvod, wished = false, onToggleWish }: ProductCardProps) {
+export function ProductCard({ proizvod, wished = false, onToggleWish, slika }: ProductCardProps) {
   const href = `/proizvodi/${proizvod.slug}`;
 
   return (
@@ -40,7 +42,9 @@ export function ProductCard({ proizvod, wished = false, onToggleWish }: ProductC
             src={proizvod.slika}
             alt={proizvod.naziv}
             fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            sizes="(min-width: 1280px) 290px, (min-width: 1024px) 25vw, 50vw"
+            loading={slika ? "eager" : "lazy"}
+            fetchPriority={slika === "prva" ? "high" : undefined}
             className={`transition duration-500 group-hover:scale-105 ${
               proizvod.slika.endsWith(".svg") ? "object-contain p-4" : "object-cover"
             }`}
@@ -60,7 +64,7 @@ export function ProductCard({ proizvod, wished = false, onToggleWish }: ProductC
         <div className="flex flex-col gap-1 px-0.5 pt-3.5 sm:flex-row sm:justify-between sm:gap-3">
           <div>
             <h3 className="text-base font-bold leading-tight">{proizvod.naziv}</h3>
-            {proizvod.podnaslov && <p className="text-sm text-carbon/60">{proizvod.podnaslov}</p>}
+            {proizvod.podnaslov && <p className="text-sm text-carbon/70">{proizvod.podnaslov}</p>}
             {proizvod.prosecnaOcena !== undefined && (
               <div className="mt-1">
                 <RatingStars ocena={proizvod.prosecnaOcena} brojRecenzija={proizvod.brojRecenzija} />

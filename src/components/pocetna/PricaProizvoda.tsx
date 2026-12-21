@@ -18,7 +18,7 @@ export function PricaProizvoda({ href, sifra, naslov, tekst, slika, alt }: Prica
           src={slika}
           alt={alt}
           fill
-          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
           className="object-cover transition duration-500 group-hover:scale-105"
         />
       </div>

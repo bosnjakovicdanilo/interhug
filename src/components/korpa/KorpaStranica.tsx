@@ -18,7 +18,7 @@ export function KorpaStranica() {
     if (ucitano) osvezi();
   }, [ucitano, osvezi]);
 
-  if (!ucitano) return <div aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
+  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
 
   if (!stavke.length) {
     return (
@@ -31,7 +31,7 @@ export function KorpaStranica() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
       <section aria-label="Stavke u korpi" className="rounded-3xl bg-snow px-5 sm:px-8">
         <ul className="divide-y divide-carbon/10">
           {stavke.map((s) => (

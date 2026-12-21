@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { KosturMreze, MrezaProizvoda } from "@/components/shop/MrezaProizvoda";
 import { KOLEKCIJA, proizvodiKolekcije } from "@/lib/pocetna";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kolekcije | Interhug",
-};
+export const metadata: Metadata = seo({
+  naslov: `Kolekcija ${KOLEKCIJA}`,
+  opis: `Interhug kolekcija ${KOLEKCIJA}: majice, duksevi i dodaci u bordo, crnoj, beloj i bež boji. Svaki komad priča o jednom zagrljaju.`,
+  putanja: "/kolekcije",
+});
 
 async function Proizvodi() {
-  return <MrezaProizvoda proizvodi={await proizvodiKolekcije(KOLEKCIJA)} />;
+  return <MrezaProizvoda proizvodi={await proizvodiKolekcije(KOLEKCIJA)} naVrhu />;
 }
 
 export default function KolekcijePage() {
@@ -22,6 +25,7 @@ export default function KolekcijePage() {
           podsete na nekoga.
         </p>
       </header>
+      <h2 className="sr-only">Proizvodi u kolekciji</h2>
       <Suspense fallback={<KosturMreze broj={12} />}>
         <Proizvodi />
       </Suspense>

@@ -11,7 +11,7 @@ import { useListaZelja, type StavkaListe } from "./ListaZeljaProvider";
 export function ListaZeljaStranica() {
   const { stavke, ucitano, prijavljen, greska } = useListaZelja();
 
-  if (!ucitano) return <div aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
+  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
 
   if (!prijavljen) {
     return (

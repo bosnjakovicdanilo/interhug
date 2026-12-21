@@ -1,7 +1,9 @@
 // Chatbot Interhuga (zadatak 31): znanje i logika, bez plaćenog API-ja.
 // Bot zna 6 osnovnih pitanja i 3 potpitanja (spisak je u Odlukama plana).
 // Na dugme odgovara direktno, a na slobodno kucanje prepoznaje ključne reči.
-// Fajl nema zavisnosti, pa radi u browseru (widget, zadatak 32) i na serveru.
+// Fajl ne koristi bazu ni server, pa radi u browseru (widget, zadatak 32) i na serveru.
+
+import { INSTAGRAM_PROFIL } from "@/lib/drustvene-mreze";
 
 export type Link = { naziv: string; href: string };
 
@@ -26,7 +28,7 @@ export const PODACI = {
   dostavaCena: "390 RSD",
   dostavaRok: "2 do 4 radna dana",
   rokZaPovracaj: "14 dana",
-  instagram: "https://www.instagram.com/", // zameniti pravim profilom (zadatak 38)
+  instagram: INSTAGRAM_PROFIL || "https://www.instagram.com/", // adresa se menja u lib/drustvene-mreze.ts
 };
 
 // ---------- 6 osnovnih pitanja ----------

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export function Galerija({ slike, naziv }: { slike: string[]; naziv: string }) {
+export function Galerija({ slike, opis }: { slike: string[]; opis: string }) {
   const [izabrana, setIzabrana] = useState(0);
   const glavna = slike[izabrana] ?? "/brand/znak-crni.svg";
 
@@ -12,10 +12,11 @@ export function Galerija({ slike, naziv }: { slike: string[]; naziv: string }) {
       <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-paper-dark">
         <Image
           src={glavna}
-          alt={slike.length > 1 ? `${naziv}, slika ${izabrana + 1} od ${slike.length}` : naziv}
+          alt={slike.length > 1 ? `${opis}, slika ${izabrana + 1} od ${slike.length}` : opis}
           fill
           preload
-          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
+          fetchPriority="high"
+          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, calc(100vw - 2rem)"
           className={glavna.endsWith(".svg") ? "object-contain p-10" : "object-cover"}
         />
       </div>

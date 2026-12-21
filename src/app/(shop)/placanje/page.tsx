@@ -4,6 +4,7 @@ import { stripeJePodesen } from "@/lib/stripe";
 
 export const metadata: Metadata = {
   title: "Plaćanje | Interhug",
+  description: "Podaci za dostavu i način plaćanja.",
   robots: { index: false },
 };
 

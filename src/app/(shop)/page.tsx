@@ -1,11 +1,22 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { InstagramObjava } from "@/components/pocetna/InstagramObjava";
 import { PricaProizvoda } from "@/components/pocetna/PricaProizvoda";
 import { Traka } from "@/components/pocetna/Traka";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { KosturMreze, MrezaProizvoda } from "@/components/shop/MrezaProizvoda";
 import { ButtonLink } from "@/components/ui";
+import { jsonLdBrenda } from "@/lib/json-ld";
 import { istaknutiProizvodi, KOLEKCIJA } from "@/lib/pocetna";
+import { seo } from "@/lib/seo";
+
+export const metadata: Metadata = seo({
+  naslov: "Interhug: majice, duksevi i dodaci koji grle",
+  opis: "Unisex majice, duksevi i dodaci sa porukama o ljubavi i bliskosti. Pogledaj kolekciju Zima 2026/27 i pronađi komad koji te podseti na nekoga.",
+  putanja: "/",
+});
 
 const okvir = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
 const naslov = "text-4xl font-black uppercase leading-[0.95] sm:text-6xl";
@@ -23,6 +34,7 @@ async function Istaknuti() {
 export default function Home() {
   return (
     <main className="flex-1">
+      <JsonLd podaci={jsonLdBrenda} />
       <section className={`${okvir} grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:py-16`}>
         <div className="flex flex-col items-start gap-6">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-wine">Kolekcija {KOLEKCIJA}</p>
@@ -47,7 +59,8 @@ export default function Home() {
             alt="Bordo duks Beskraj sa belim linijskim Interhug znakom preko grudi"
             fill
             preload
-            sizes="(min-width: 1024px) 560px, 100vw"
+            fetchPriority="high"
+            sizes="(min-width: 1280px) 530px, (min-width: 1024px) 45vw, (min-width: 640px) 576px, calc(100vw - 2rem)"
             className="object-cover"
           />
         </Link>
@@ -81,7 +94,7 @@ export default function Home() {
                     src={k.slika}
                     alt=""
                     fill
-                    sizes="(min-width: 640px) 33vw, 96px"
+                    sizes="(min-width: 1280px) 340px, (min-width: 640px) 30vw, 96px"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                 </span>
@@ -135,6 +148,8 @@ export default function Home() {
           />
         </div>
       </section>
+
+      <InstagramObjava className={`${okvir} pb-16 sm:pb-24`} />
 
       <section className={`${okvir} pb-8`}>
         <div className="flex flex-col items-start gap-5 rounded-3xl bg-wine p-7 text-snow sm:p-12 lg:flex-row lg:items-center lg:justify-between">

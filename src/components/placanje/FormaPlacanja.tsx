@@ -193,7 +193,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
   }
 
   return (
-    <form onSubmit={posalji} noValidate className="grid gap-6 lg:grid-cols-[1fr_380px] lg:items-start">
+    <form onSubmit={posalji} noValidate className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
       <div className="flex flex-col gap-6">
         {poruka && (
           <div
@@ -266,7 +266,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="polje-napomena" className="text-sm font-bold">
-              Napomena za kurira <span className="font-medium text-carbon/50">(nije obavezno)</span>
+              Napomena za kurira <span className="font-medium text-carbon/70">(nije obavezno)</span>
             </label>
             <textarea
               id="polje-napomena"

@@ -3,6 +3,7 @@ import { KorpaStranica } from "@/components/korpa/KorpaStranica";
 
 export const metadata: Metadata = {
   title: "Korpa | Interhug",
+  description: "Proizvodi u tvojoj korpi, kupon i ukupna cena.",
   robots: { index: false },
 };
 

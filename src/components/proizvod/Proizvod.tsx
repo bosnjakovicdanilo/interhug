@@ -3,13 +3,17 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
 import { SekcijaRecenzija } from "@/components/recenzije/SekcijaRecenzija";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { RatingStars } from "@/components/ui/RatingStars";
 import { PODACI } from "@/lib/chatbot";
 import { formatCena } from "@/lib/format";
+import { jsonLdProizvoda, jsonLdPutanje } from "@/lib/json-ld";
 import { CENA_DOSTAVE } from "@/lib/placanje";
 import { proizvodZaStranicu } from "@/lib/proizvod-server";
 import { oceneProizvoda } from "@/lib/recenzije";
+import { punaAdresa } from "@/lib/seo";
 import { tabelaVelicina } from "@/lib/tabela-velicina";
+import { Deljenje } from "./Deljenje";
 import { Galerija } from "./Galerija";
 import { IzborVarijante } from "./IzborVarijante";
 
@@ -35,7 +39,15 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
 
   return (
     <>
-      <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/60">
+      <JsonLd podaci={jsonLdProizvoda(p, ocena)} />
+      <JsonLd
+        podaci={jsonLdPutanje([
+          { naziv: "Prodavnica", putanja: "/prodavnica" },
+          { naziv: p.kategorija.naziv, putanja: `/prodavnica/${p.kategorija.slug}` },
+          { naziv: p.naziv, putanja: `/proizvodi/${p.slug}` },
+        ])}
+      />
+      <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/70">
         <ol className="flex flex-wrap gap-2">
           <li>
             <Link href="/prodavnica" className="hover:text-wine">Prodavnica</Link>
@@ -50,7 +62,7 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-        <Galerija key={p.id} slike={p.slike} naziv={p.naziv} />
+        <Galerija key={p.id} slike={p.slike} opis={[`Interhug ${p.naziv}`, ...p.boje.map((b) => b.naziv.toLowerCase())].join(", ")} />
 
         <div className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
@@ -95,6 +107,8 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
               <p>Proizvod možeš da vratiš ili zameniš u roku od {PODACI.rokZaPovracaj} od prijema, ako je nenošen i sa etiketom.</p>
             </Odeljak>
           </div>
+
+          <Deljenje adresa={punaAdresa(`/proizvodi/${p.slug}`)} naziv={p.naziv} />
         </div>
       </div>
 
