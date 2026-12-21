@@ -114,6 +114,13 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 | `PUT /api/admin/products/[id]/links` | povezani proizvodi `{ upsell: [id], crossSell: [id] }` |
 | `POST /api/admin/upload` | slika (multipart polje `slika`, JPG/PNG/WebP do 5 MB) |
 
+## Chatbot
+
+Sopstvena implementacija, bez plaćenog API-ja. Dugme je dole desno na svim stranicama prodavnice (`src/app/(shop)/layout.tsx`).
+
+- `src/lib/chatbot.ts`: znanje i logika. 6 osnovnih pitanja i 3 potpitanja, ključne reči za slobodno kucanje, a cena i rok dostave i rok za povraćaj su u objektu `PODACI` na vrhu fajla.
+- `src/components/chatbot/Chatbot.tsx`: prozor razgovora.
+
 ## Struktura foldera
 
 ```
