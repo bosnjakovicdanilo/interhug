@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { RiHeart3Line, RiMenuLine, RiSearchLine, RiShoppingBag3Line, RiUser3Line } from "@remixicon/react";
+import { RiHeart3Line, RiMenuLine, RiSearchLine, RiShoppingBag3Line } from "@remixicon/react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { MeniNaloga, stavkeNaloga } from "@/components/auth/MeniNaloga";
 import { Drawer } from "@/components/ui/Drawer";
 
 const navigacija = [
@@ -18,6 +20,11 @@ export function Header() {
   const putanja = usePathname();
   const [meniOtvoren, setMeniOtvoren] = useState(false);
   const [pretragaOtvorena, setPretragaOtvorena] = useState(false);
+  const { korisnik, odjava } = useAuth();
+  const router = useRouter();
+
+  // Stavke naloga u mobilnom meniju zavise od toga ko je prijavljen (zadatak 12).
+  const nalogStavke = korisnik ? stavkeNaloga(korisnik.uloga) : [{ href: "/prijava", naziv: "Prijava" }];
 
   return (
     <header className="sticky top-0 z-50 border-b border-carbon/15 bg-paper/85 backdrop-blur-md">
@@ -57,9 +64,9 @@ export function Header() {
           >
             <RiSearchLine className="size-[22px]" />
           </button>
-          <Link href="/nalog" className={`${ikonica} hidden sm:grid`} aria-label="Nalog">
-            <RiUser3Line className="size-[22px]" />
-          </Link>
+          <div className="hidden sm:block">
+            <MeniNaloga className={ikonica} />
+          </div>
           <Link href="/lista-zelja" className={ikonica} aria-label="Lista želja">
             <RiHeart3Line className="size-[22px]" />
           </Link>
@@ -91,13 +98,29 @@ export function Header() {
       <Drawer otvoren={meniOtvoren} onClose={() => setMeniOtvoren(false)} naslov="Meni" strana="levo">
         <nav aria-label="Mobilna navigacija">
           <ul className="flex flex-col text-2xl font-black uppercase">
-            {[...navigacija, { href: "/lista-zelja", naziv: "Lista želja" }, { href: "/nalog", naziv: "Nalog" }].map((stavka) => (
+            {[...navigacija, { href: "/lista-zelja", naziv: "Lista želja" }, ...nalogStavke].map((stavka) => (
               <li key={stavka.href} className="border-b border-carbon/10">
                 <Link href={stavka.href} onClick={() => setMeniOtvoren(false)} className="block py-4 hover:text-wine">
                   {stavka.naziv}
                 </Link>
               </li>
             ))}
+            {korisnik && (
+              <li className="border-b border-carbon/10">
+                <button
+                  type="button"
+                  className="block w-full py-4 text-left uppercase hover:text-wine"
+                  onClick={async () => {
+                    setMeniOtvoren(false);
+                    await odjava();
+                    router.replace("/");
+                    router.refresh();
+                  }}
+                >
+                  Odjavi se
+                </button>
+              </li>
+            )}
           </ul>
         </nav>
       </Drawer>
