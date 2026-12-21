@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { CartProvider } from "@/components/korpa/CartProvider";
 import { ListaZeljaProvider } from "@/components/listaZelja/ListaZeljaProvider";
+import { ADRESA_SAJTA, OPEN_GRAPH, OPIS_SAJTA } from "@/lib/seo";
 import "./globals.css";
 
 // Satoshi, brend font iz Brand Guidelines (fajlovi su u public/brand/fonts)
@@ -18,13 +19,16 @@ const satoshi = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(ADRESA_SAJTA),
   title: "Interhug",
-  description: "Interhug, veb prodavnica brenda Interhug.",
+  description: OPIS_SAJTA,
+  openGraph: OPEN_GRAPH,
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr" className={`${satoshi.variable} h-full antialiased`}>
+    <html lang="sr-Latn" className={`${satoshi.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <AuthProvider>
           <CartProvider>

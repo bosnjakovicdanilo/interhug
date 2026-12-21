@@ -1,11 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PricaProizvoda } from "@/components/pocetna/PricaProizvoda";
 import { Traka } from "@/components/pocetna/Traka";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { KosturMreze, MrezaProizvoda } from "@/components/shop/MrezaProizvoda";
 import { ButtonLink } from "@/components/ui";
+import { jsonLdBrenda } from "@/lib/json-ld";
 import { istaknutiProizvodi, KOLEKCIJA } from "@/lib/pocetna";
+import { seo } from "@/lib/seo";
+
+export const metadata: Metadata = seo({
+  naslov: "Interhug: majice, duksevi i dodaci koji grle",
+  opis: "Unisex majice, duksevi i dodaci sa porukama o ljubavi i bliskosti. Pogledaj kolekciju Zima 2026/27 i pronađi komad koji te podseti na nekoga.",
+  putanja: "/",
+});
 
 const okvir = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10";
 const naslov = "text-4xl font-black uppercase leading-[0.95] sm:text-6xl";
@@ -23,6 +33,7 @@ async function Istaknuti() {
 export default function Home() {
   return (
     <main className="flex-1">
+      <JsonLd podaci={jsonLdBrenda} />
       <section className={`${okvir} grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:py-16`}>
         <div className="flex flex-col items-start gap-6">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-wine">Kolekcija {KOLEKCIJA}</p>

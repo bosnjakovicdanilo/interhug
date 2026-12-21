@@ -3,6 +3,7 @@ import { ListaZeljaStranica } from "@/components/listaZelja/ListaZeljaStranica";
 
 export const metadata: Metadata = {
   title: "Lista želja | Interhug",
+  description: "Proizvodi koje si sačuvao za kasnije.",
   robots: { index: false },
 };
 

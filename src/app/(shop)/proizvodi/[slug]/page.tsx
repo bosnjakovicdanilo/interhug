@@ -2,14 +2,25 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { KosturProizvoda } from "@/components/proizvod/KosturProizvoda";
 import { Proizvod } from "@/components/proizvod/Proizvod";
-import { proizvodZaStranicu } from "@/lib/proizvod-server";
+import { ADRESA_ZA_BUILD, proizvodZaNaslov } from "@/lib/katalog-seo";
+import { seo } from "@/lib/seo";
 
 type Props = PageProps<"/proizvodi/[slug]">;
 
+export function generateStaticParams() {
+  return [{ slug: ADRESA_ZA_BUILD }];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await proizvodZaStranicu((await params).slug);
-  if (!p) return { title: "Proizvod ne postoji | Interhug" };
-  return { title: `${p.naziv} | Interhug`, description: p.kratakOpis };
+  const { slug } = await params;
+  const p = await proizvodZaNaslov(slug);
+  if (!p) return { title: "Proizvod ne postoji | Interhug", robots: { index: false } };
+  return seo({
+    naslov: `${p.naziv} | ${p.kategorija}`,
+    opis: p.kratakOpis,
+    putanja: `/proizvodi/${slug}`,
+    slika: p.slike[0] ? { url: p.slike[0], alt: p.naziv } : null,
+  });
 }
 
 export default function ProizvodPage({ params }: Props) {

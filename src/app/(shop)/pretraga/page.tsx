@@ -11,6 +11,8 @@ import { proizvodiZaStranu } from "@/lib/prodavnica-server";
 
 export const metadata: Metadata = {
   title: "Pretraga | Interhug",
+  description: "Pretraži majice, dukseve i dodatke brenda Interhug po nazivu, opisu ili kolekciji.",
+  robots: { index: false, follow: true },
 };
 
 type Upit = PageProps<"/pretraga">["searchParams"];

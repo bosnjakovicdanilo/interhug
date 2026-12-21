@@ -56,6 +56,7 @@ export async function Prodavnica({ params, searchParams }: ProdavnicaProps) {
           </div>
         ) : (
           <>
+            <h2 className="sr-only">Proizvodi</h2>
             <MrezaProizvoda proizvodi={proizvodi} kolone={3} />
             <Paginacija
               strana={meta.page}
