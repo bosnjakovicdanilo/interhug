@@ -11,7 +11,9 @@ import { jsonLdProizvoda, jsonLdPutanje } from "@/lib/json-ld";
 import { CENA_DOSTAVE } from "@/lib/placanje";
 import { proizvodZaStranicu } from "@/lib/proizvod-server";
 import { oceneProizvoda } from "@/lib/recenzije";
+import { punaAdresa } from "@/lib/seo";
 import { tabelaVelicina } from "@/lib/tabela-velicina";
+import { Deljenje } from "./Deljenje";
 import { Galerija } from "./Galerija";
 import { IzborVarijante } from "./IzborVarijante";
 
@@ -105,6 +107,8 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
               <p>Proizvod možeš da vratiš ili zameniš u roku od {PODACI.rokZaPovracaj} od prijema, ako je nenošen i sa etiketom.</p>
             </Odeljak>
           </div>
+
+          <Deljenje adresa={punaAdresa(`/proizvodi/${p.slug}`)} naziv={p.naziv} />
         </div>
       </div>
 

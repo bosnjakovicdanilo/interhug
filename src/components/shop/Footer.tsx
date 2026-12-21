@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RiInstagramLine, RiTiktokLine } from "@remixicon/react";
+import { INSTAGRAM_PROFIL, TIKTOK_PROFIL } from "@/lib/drustvene-mreze";
 
-// Zameniti pravim profilima brenda kad budu otvoreni (zadatak 38)
 const drustveneMreze = [
-  { href: "https://www.instagram.com/", naziv: "Instagram", Ikonica: RiInstagramLine },
-  { href: "https://www.tiktok.com/", naziv: "TikTok", Ikonica: RiTiktokLine },
+  { href: INSTAGRAM_PROFIL || "https://www.instagram.com/", naziv: "Instagram", Ikonica: RiInstagramLine },
+  { href: TIKTOK_PROFIL || "https://www.tiktok.com/", naziv: "TikTok", Ikonica: RiTiktokLine },
 ];
 
 const kolone = [

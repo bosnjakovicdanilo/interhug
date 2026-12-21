@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import { InstagramObjava } from "@/components/pocetna/InstagramObjava";
 import { PricaProizvoda } from "@/components/pocetna/PricaProizvoda";
 import { Traka } from "@/components/pocetna/Traka";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -147,6 +148,8 @@ export default function Home() {
           />
         </div>
       </section>
+
+      <InstagramObjava className={`${okvir} pb-16 sm:pb-24`} />
 
       <section className={`${okvir} pb-8`}>
         <div className="flex flex-col items-start gap-5 rounded-3xl bg-wine p-7 text-snow sm:p-12 lg:flex-row lg:items-center lg:justify-between">

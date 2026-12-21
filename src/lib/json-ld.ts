@@ -1,4 +1,5 @@
 // Strukturirani podaci: brend, sajt, proizvod i putanja (zadatak 36).
+import { PROFILI } from "@/lib/drustvene-mreze";
 import type { ProizvodDetalji } from "@/lib/katalog";
 import { ADRESA_SAJTA, OPIS_SAJTA, punaAdresa, SAJT } from "@/lib/seo";
 
@@ -13,6 +14,7 @@ export const jsonLdBrenda = {
       url: ADRESA_SAJTA,
       logo: punaAdresa("/brand/logo-horizontalni.svg"),
       description: OPIS_SAJTA,
+      ...(PROFILI.length > 0 && { sameAs: PROFILI }),
     },
     {
       "@type": "WebSite",

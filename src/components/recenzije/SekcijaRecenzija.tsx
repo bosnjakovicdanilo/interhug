@@ -118,7 +118,7 @@ export function SekcijaRecenzija({ slug }: { slug: string }) {
                     {r.komentar && <p className="whitespace-pre-line text-carbon/85">{r.komentar}</p>}
                     <p className="flex flex-wrap items-center gap-2 text-sm font-bold">
                       {r.autor}
-                      <span className="text-xs font-medium text-sea-green">✓ Verifikovana kupovina</span>
+                      <span className="text-xs font-medium text-pine-teal">✓ Verifikovana kupovina</span>
                     </p>
                   </li>
                 ))}
