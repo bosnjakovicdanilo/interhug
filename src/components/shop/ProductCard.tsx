@@ -1,0 +1,77 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { RiHeart3Fill, RiHeart3Line } from "@remixicon/react";
+import { Badge } from "@/components/ui/Badge";
+import { RatingStars } from "@/components/ui/RatingStars";
+import { formatCena } from "@/lib/format";
+
+// Samo polja koja kartici trebaju. Pun model proizvoda je u Nikolinom db/schema/katalog.ts (zadatak 4).
+export type ProductCardProizvod = {
+  slug: string;
+  naziv: string;
+  cena: number;
+  slika: string;
+  kolekcija?: string; // npr. "TEE 01"
+  podnaslov?: string; // npr. "Unisex majica"
+  novo?: boolean;
+  prosecnaOcena?: number;
+  brojRecenzija?: number;
+};
+
+type ProductCardProps = {
+  proizvod: ProductCardProizvod;
+  wished?: boolean; // lista želja, Tamarin zadatak 24
+  onToggleWish?: (slug: string) => void;
+};
+
+export function ProductCard({ proizvod, wished = false, onToggleWish }: ProductCardProps) {
+  const href = `/proizvodi/${proizvod.slug}`;
+
+  return (
+    <article className="group relative">
+      <Link href={href} className="block">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-dark">
+          <Image
+            src={proizvod.slika}
+            alt={proizvod.naziv}
+            fill
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            className="object-contain p-4 transition duration-500 group-hover:scale-105"
+          />
+          {proizvod.kolekcija && <Badge className="absolute left-3 top-3">{proizvod.kolekcija}</Badge>}
+          {proizvod.novo && (
+            <Badge ton="crimson" className="absolute bottom-3 left-3">
+              Novo
+            </Badge>
+          )}
+        </div>
+        <div className="flex justify-between gap-3 px-0.5 pt-3.5">
+          <div>
+            <h3 className="text-base font-bold leading-tight">{proizvod.naziv}</h3>
+            {proizvod.podnaslov && <p className="text-sm text-carbon/60">{proizvod.podnaslov}</p>}
+            {proizvod.prosecnaOcena !== undefined && (
+              <div className="mt-1">
+                <RatingStars ocena={proizvod.prosecnaOcena} brojRecenzija={proizvod.brojRecenzija} />
+              </div>
+            )}
+          </div>
+          <p className="whitespace-nowrap font-bold">{formatCena(proizvod.cena)}</p>
+        </div>
+      </Link>
+
+      {onToggleWish && (
+        <button
+          type="button"
+          onClick={() => onToggleWish(proizvod.slug)}
+          aria-pressed={wished}
+          aria-label={wished ? "Ukloni sa liste želja" : "Dodaj na listu želja"}
+          className="absolute right-2.5 top-2.5 grid size-10 place-items-center rounded-full bg-snow transition hover:scale-110"
+        >
+          {wished ? <RiHeart3Fill className="size-5 text-crimson" /> : <RiHeart3Line className="size-5 text-wine" />}
+        </button>
+      )}
+    </article>
+  );
+}
