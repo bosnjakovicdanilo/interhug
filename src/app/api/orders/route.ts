@@ -1,0 +1,51 @@
+import { fail, ok } from "@/lib/api";
+import { getCurrentUser, requireUser } from "@/lib/auth";
+import { kreirajPorudzbinu, NemaNaStanju, porudzbineKorisnika } from "@/lib/porudzbine";
+import { proveriPorudzbinu } from "@/lib/validacija";
+
+// POST /api/orders: nova porudžbina (gost ili prijavljen kupac).
+// Telo: { kupac: { email, ime, prezime, telefon, adresa, grad, postanskiBroj, napomena? },
+//         metodPlacanja: "POUZECEM" | "KARTICA" | "UPLATNICA", stavke: [{ varijantaId, kolicina }] }
+// Cene i zalihe se proveravaju na serveru; cene iz tela se ignorišu.
+export async function POST(request: Request) {
+  let telo: unknown;
+  try {
+    telo = await request.json();
+  } catch {
+    return fail("VALIDATION_ERROR", "Telo zahteva mora biti ispravan JSON.");
+  }
+
+  const provera = proveriPorudzbinu(telo);
+  if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka);
+
+  try {
+    const korisnik = await getCurrentUser();
+    if (!korisnik && !provera.podaci.kupac.email) {
+      return fail("VALIDATION_ERROR", "Email je obavezan.");
+    }
+    const nova = await kreirajPorudzbinu(provera.podaci, korisnik);
+    return ok(nova, { status: 201 });
+  } catch (greska) {
+    if (greska instanceof NemaNaStanju) {
+      return Response.json(
+        { error: { code: "NEMA_NA_STANJU", message: greska.message, stavke: greska.problemi } },
+        { status: 409 },
+      );
+    }
+    console.error("Greška pri kreiranju porudžbine:", greska);
+    return fail("SERVER_ERROR", "Došlo je do greške na serveru.", 500);
+  }
+}
+
+// GET /api/orders: porudžbine prijavljenog korisnika sa stavkama, najnovije prve.
+export async function GET() {
+  const r = await requireUser();
+  if (r.odgovor) return r.odgovor;
+  try {
+    const lista = await porudzbineKorisnika(r.korisnik.id);
+    return ok(lista, undefined, { total: lista.length });
+  } catch (greska) {
+    console.error("Greška pri čitanju porudžbina:", greska);
+    return fail("SERVER_ERROR", "Došlo je do greške na serveru.", 500);
+  }
+}

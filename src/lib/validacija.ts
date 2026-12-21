@@ -81,3 +81,114 @@ export function proveriRegistraciju(telo: unknown): RezultatProvere<PodaciRegist
 
   return { ok: true, podaci: { ime, prezime, email, lozinka } };
 }
+
+// ---------- Porudžbina (zadatak 21) ----------
+
+export const METODE_PLACANJA = ["POUZECEM", "KARTICA", "UPLATNICA"] as const;
+export type MetodPlacanjaUnos = (typeof METODE_PLACANJA)[number];
+
+export const MAKS_STAVKI_PORUDZBINE = 20;
+export const MAKS_KOLICINA_STAVKE = 10;
+
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const TELEFON_REGEX = /^\+?[0-9 /-]{6,20}$/;
+const POSTANSKI_REGEX = /^[0-9]{5}$/;
+
+export type PodaciKupca = {
+  email: string | null; // null: prijavljen korisnik bez email-a u telu (uzima se iz naloga)
+  ime: string;
+  prezime: string;
+  telefon: string;
+  adresa: string;
+  grad: string;
+  postanskiBroj: string;
+  napomena: string | null;
+};
+
+export type PodaciPorudzbine = {
+  kupac: PodaciKupca;
+  metodPlacanja: MetodPlacanjaUnos;
+  stavke: { varijantaId: string; kolicina: number }[];
+};
+
+function obavezanTekst(v: unknown, naziv: string, maks: number): RezultatProvere<string> {
+  const t = tekst(v);
+  if (!t) return { ok: false, poruka: `${naziv} je obavezno polje.` };
+  if (t.length > maks) return { ok: false, poruka: `${naziv} može imati najviše ${maks} znakova.` };
+  return { ok: true, podaci: t };
+}
+
+// Cene se ovde ne primaju: server ih uvek čita iz baze.
+export function proveriPorudzbinu(telo: unknown): RezultatProvere<PodaciPorudzbine> {
+  if (typeof telo !== "object" || telo === null || Array.isArray(telo)) {
+    return { ok: false, poruka: "Telo zahteva mora biti JSON objekat." };
+  }
+  const t = telo as Record<string, unknown>;
+  const k = t.kupac;
+  if (typeof k !== "object" || k === null || Array.isArray(k)) {
+    return { ok: false, poruka: "Podaci o kupcu su obavezni." };
+  }
+  const kp = k as Record<string, unknown>;
+
+  let email: string | null = null;
+  if (kp.email !== undefined && kp.email !== null && kp.email !== "") {
+    email = tekst(kp.email)?.toLowerCase() ?? null;
+    if (!email || !jeIspravanEmail(email)) return { ok: false, poruka: "Email nije ispravan." };
+  }
+
+  const polja: [keyof Omit<PodaciKupca, "email" | "napomena">, string, number][] = [
+    ["ime", "Ime", 100],
+    ["prezime", "Prezime", 100],
+    ["telefon", "Telefon", 30],
+    ["adresa", "Adresa", 200],
+    ["grad", "Grad", 100],
+    ["postanskiBroj", "Poštanski broj", 10],
+  ];
+  const kupac = { email, napomena: null } as PodaciKupca;
+  for (const [kljuc, naziv, maks] of polja) {
+    const r = obavezanTekst(kp[kljuc], naziv, maks);
+    if (!r.ok) return r;
+    kupac[kljuc] = r.podaci;
+  }
+  if (!TELEFON_REGEX.test(kupac.telefon)) return { ok: false, poruka: "Telefon nije ispravan." };
+  if (!POSTANSKI_REGEX.test(kupac.postanskiBroj)) {
+    return { ok: false, poruka: "Poštanski broj mora imati 5 cifara." };
+  }
+  if (kp.napomena !== undefined && kp.napomena !== null && kp.napomena !== "") {
+    if (typeof kp.napomena !== "string") return { ok: false, poruka: "Napomena mora biti tekst." };
+    const n = kp.napomena.trim();
+    if (n.length > 500) return { ok: false, poruka: "Napomena može imati najviše 500 znakova." };
+    kupac.napomena = n || null;
+  }
+
+  const metod = t.metodPlacanja;
+  if (typeof metod !== "string" || !(METODE_PLACANJA as readonly string[]).includes(metod)) {
+    return { ok: false, poruka: "Izaberite način plaćanja: pouzećem, karticom ili uplatnicom." };
+  }
+
+  if (!Array.isArray(t.stavke) || t.stavke.length === 0) {
+    return { ok: false, poruka: "Porudžbina mora imati bar jednu stavku." };
+  }
+  // Ista varijanta navedena više puta se spaja u jednu stavku.
+  const spojeno = new Map<string, number>();
+  for (const s of t.stavke) {
+    const { varijantaId, kolicina } = (s ?? {}) as Record<string, unknown>;
+    if (typeof varijantaId !== "string" || !UUID_REGEX.test(varijantaId)) {
+      return { ok: false, poruka: "Neispravan ID varijante." };
+    }
+    if (typeof kolicina !== "number" || !Number.isInteger(kolicina) || kolicina < 1) {
+      return { ok: false, poruka: "Količina mora biti ceo broj veći od 0." };
+    }
+    const id = varijantaId.toLowerCase();
+    spojeno.set(id, (spojeno.get(id) ?? 0) + kolicina);
+  }
+  if (spojeno.size > MAKS_STAVKI_PORUDZBINE) {
+    return { ok: false, poruka: `Porudžbina može imati najviše ${MAKS_STAVKI_PORUDZBINE} različitih stavki.` };
+  }
+  const stavke = [...spojeno].map(([varijantaId, kolicina]) => ({ varijantaId, kolicina }));
+  if (stavke.some((s) => s.kolicina > MAKS_KOLICINA_STAVKE)) {
+    return { ok: false, poruka: `Najviše ${MAKS_KOLICINA_STAVKE} komada jedne stavke po porudžbini.` };
+  }
+
+  return { ok: true, podaci: { kupac, metodPlacanja: metod as MetodPlacanjaUnos, stavke } };
+}
