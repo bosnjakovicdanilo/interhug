@@ -17,6 +17,20 @@ export function jeIspravanEmail(email: string) {
   return email.length <= 255 && EMAIL_REGEX.test(email);
 }
 
+export type PodaciPrijave = { email: string; lozinka: string };
+
+export function proveriPrijavu(telo: unknown): RezultatProvere<PodaciPrijave> {
+  if (typeof telo !== "object" || telo === null || Array.isArray(telo)) {
+    return { ok: false, poruka: "Telo zahteva mora biti JSON objekat." };
+  }
+  const t = telo as Record<string, unknown>;
+  const email = tekst(t.email)?.toLowerCase();
+  if (!email) return { ok: false, poruka: "Email je obavezan." };
+  const lozinka = typeof t.lozinka === "string" ? t.lozinka : "";
+  if (!lozinka) return { ok: false, poruka: "Lozinka je obavezna." };
+  return { ok: true, podaci: { email, lozinka } };
+}
+
 export type PodaciRegistracije = {
   ime: string;
   prezime: string;
