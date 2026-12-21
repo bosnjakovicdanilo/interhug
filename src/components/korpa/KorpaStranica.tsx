@@ -18,7 +18,7 @@ export function KorpaStranica() {
     if (ucitano) osvezi();
   }, [ucitano, osvezi]);
 
-  if (!ucitano) return <div aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
+  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
 
   if (!stavke.length) {
     return (

@@ -45,7 +45,7 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
           { naziv: p.naziv, putanja: `/proizvodi/${p.slug}` },
         ])}
       />
-      <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/60">
+      <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/70">
         <ol className="flex flex-wrap gap-2">
           <li>
             <Link href="/prodavnica" className="hover:text-wine">Prodavnica</Link>

@@ -15,7 +15,7 @@ export function ZaglavljeProdavnice({ kategorije, aktivna, stanje }: ZaglavljePr
 
   return (
     <header className="flex flex-col gap-6">
-      <nav aria-label="Putanja" className="text-sm text-carbon/60">
+      <nav aria-label="Putanja" className="text-sm text-carbon/70">
         <ol className="flex gap-2">
           <li>
             <Link href="/" className="hover:text-wine">

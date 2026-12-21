@@ -58,7 +58,8 @@ export default function Home() {
             alt="Bordo duks Beskraj sa belim linijskim Interhug znakom preko grudi"
             fill
             preload
-            sizes="(min-width: 1024px) 560px, 100vw"
+            fetchPriority="high"
+            sizes="(min-width: 1280px) 530px, (min-width: 1024px) 45vw, (min-width: 640px) 576px, calc(100vw - 2rem)"
             className="object-cover"
           />
         </Link>
@@ -92,7 +93,7 @@ export default function Home() {
                     src={k.slika}
                     alt=""
                     fill
-                    sizes="(min-width: 640px) 33vw, 96px"
+                    sizes="(min-width: 1280px) 340px, (min-width: 640px) 30vw, 96px"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
                 </span>

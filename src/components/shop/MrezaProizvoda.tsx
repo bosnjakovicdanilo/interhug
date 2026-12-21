@@ -7,13 +7,20 @@ const KOLONE = {
   4: "lg:grid-cols-4",
 };
 
-export async function MrezaProizvoda({ proizvodi, kolone = 4 }: { proizvodi: ProizvodUListi[]; kolone?: keyof typeof KOLONE }) {
+type MrezaProps = {
+  proizvodi: ProizvodUListi[];
+  kolone?: keyof typeof KOLONE;
+  naVrhu?: boolean; // mreža je prva na stranici, pa se slike iz prvog reda ne učitavaju odloženo
+};
+
+export async function MrezaProizvoda({ proizvodi, kolone = 4, naVrhu }: MrezaProps) {
   const ocene = await oceneProizvoda(proizvodi.map((p) => p.id)); // prosečna ocena, zadatak 25
   return (
     <ul className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 ${KOLONE[kolone]}`}>
-      {proizvodi.map((p) => (
+      {proizvodi.map((p, i) => (
         <li key={p.id}>
           <ProductCard
+            slika={!naVrhu || i >= kolone ? undefined : i === 0 ? "prva" : "vidljiva"}
             proizvod={{
               slug: p.slug,
               naziv: p.naziv,

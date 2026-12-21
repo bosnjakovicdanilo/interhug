@@ -15,7 +15,8 @@ export function Galerija({ slike, opis }: { slike: string[]; opis: string }) {
           alt={slike.length > 1 ? `${opis}, slika ${izabrana + 1} od ${slike.length}` : opis}
           fill
           preload
-          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw"
+          fetchPriority="high"
+          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, calc(100vw - 2rem)"
           className={glavna.endsWith(".svg") ? "object-contain p-10" : "object-cover"}
         />
       </div>

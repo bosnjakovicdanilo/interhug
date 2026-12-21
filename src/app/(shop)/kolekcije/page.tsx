@@ -11,7 +11,7 @@ export const metadata: Metadata = seo({
 });
 
 async function Proizvodi() {
-  return <MrezaProizvoda proizvodi={await proizvodiKolekcije(KOLEKCIJA)} />;
+  return <MrezaProizvoda proizvodi={await proizvodiKolekcije(KOLEKCIJA)} naVrhu />;
 }
 
 export default function KolekcijePage() {

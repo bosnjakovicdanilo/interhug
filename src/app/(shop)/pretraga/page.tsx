@@ -63,7 +63,7 @@ async function Rezultati({ searchParams }: { searchParams: Upit }) {
       </h2>
       {proizvodi.length ? (
         <>
-          <MrezaProizvoda proizvodi={proizvodi} />
+          <MrezaProizvoda proizvodi={proizvodi} naVrhu />
           <Paginacija strana={meta.page} ukupnoStrana={meta.totalPages} link={(broj) => linkPretrage(q, broj)} />
         </>
       ) : (

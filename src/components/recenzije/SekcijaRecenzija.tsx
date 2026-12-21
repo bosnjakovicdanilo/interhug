@@ -90,7 +90,7 @@ export function SekcijaRecenzija({ slug }: { slug: string }) {
         greska ? (
           <p className="mt-6 text-carbon/70">{greska}</p>
         ) : (
-          <div aria-hidden className="mt-6 h-40 animate-pulse rounded-3xl bg-snow" />
+          <div key="ucitavanje" aria-hidden className="mt-8 h-96 animate-pulse rounded-3xl bg-snow" />
         )
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-14">

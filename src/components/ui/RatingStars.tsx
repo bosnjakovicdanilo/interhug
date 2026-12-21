@@ -27,7 +27,7 @@ export function RatingStars({ ocena, brojRecenzija, onChange, velicina = "sm" }:
       <div className="flex" role={onChange ? "radiogroup" : "img"} aria-label={`Ocena ${ocena.toFixed(1)} od 5`}>
         {zvezdice}
       </div>
-      {brojRecenzija !== undefined && <span className="text-sm text-carbon/60">({brojRecenzija})</span>}
+      {brojRecenzija !== undefined && <span className="text-sm text-carbon/70">({brojRecenzija})</span>}
     </div>
   );
 }
