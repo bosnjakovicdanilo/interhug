@@ -7,6 +7,8 @@ import { useState } from "react";
 import { RiHeart3Line, RiMenuLine, RiSearchLine, RiShoppingBag3Line } from "@remixicon/react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { MeniNaloga, stavkeNaloga } from "@/components/auth/MeniNaloga";
+import { useKorpa } from "@/components/korpa/CartProvider";
+import { KorpaDrawer } from "@/components/korpa/KorpaDrawer";
 import { Drawer } from "@/components/ui/Drawer";
 
 const navigacija = [
@@ -22,6 +24,7 @@ export function Header() {
   const [pretragaOtvorena, setPretragaOtvorena] = useState(false);
   const { korisnik, odjava } = useAuth();
   const router = useRouter();
+  const korpa = useKorpa();
 
   // Stavke naloga u mobilnom meniju zavise od toga ko je prijavljen (zadatak 12).
   const nalogStavke = korisnik ? stavkeNaloga(korisnik.uloga) : [{ href: "/prijava", naziv: "Prijava" }];
@@ -70,9 +73,21 @@ export function Header() {
           <Link href="/lista-zelja" className={ikonica} aria-label="Lista želja">
             <RiHeart3Line className="size-[22px]" />
           </Link>
-          <Link href="/korpa" className={ikonica} aria-label="Korpa">
+          {/* Korpa (zadatak 19): otvara drawer, brojač se vidi tek kad se korpa učita */}
+          <button
+            type="button"
+            className={ikonica}
+            aria-label={korpa.brojStavki ? `Korpa, ${korpa.brojStavki} kom.` : "Korpa"}
+            aria-expanded={korpa.otvorena}
+            onClick={korpa.otvori}
+          >
             <RiShoppingBag3Line className="size-[22px]" />
-          </Link>
+            {korpa.brojStavki > 0 && (
+              <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-crimson px-1 text-[11px] font-bold leading-[18px] text-snow">
+                {korpa.brojStavki > 99 ? "99+" : korpa.brojStavki}
+              </span>
+            )}
+          </button>
           <button type="button" className={`${ikonica} md:hidden`} aria-label="Meni" onClick={() => setMeniOtvoren(true)}>
             <RiMenuLine className="size-[22px]" />
           </button>
@@ -124,6 +139,7 @@ export function Header() {
           </ul>
         </nav>
       </Drawer>
+      <KorpaDrawer />
     </header>
   );
 }
