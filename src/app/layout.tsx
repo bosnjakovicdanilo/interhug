@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { CartProvider } from "@/components/korpa/CartProvider";
+import { ListaZeljaProvider } from "@/components/listaZelja/ListaZeljaProvider";
 import "./globals.css";
 
 // Satoshi, brend font iz Brand Guidelines (fajlovi su u public/brand/fonts)
@@ -26,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="sr" className={`${satoshi.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <AuthProvider>
-          <CartProvider>{children}</CartProvider>
+          <CartProvider>
+            <ListaZeljaProvider>{children}</ListaZeljaProvider>
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

@@ -1,0 +1,47 @@
+"use client";
+
+import { RiHeart3Fill, RiHeart3Line } from "@remixicon/react";
+import { useListaZelja } from "./ListaZeljaProvider";
+
+type Props = {
+  slug: string;
+  // "ikonica": okruglo dugme sa srcem (kartica proizvoda), "dugme": dugme sa tekstom (stranica proizvoda)
+  prikaz?: "ikonica" | "dugme";
+  className?: string;
+};
+
+// Srce za listu želja (zadatak 24). Radi samo od sebe: zna da li je proizvod na listi,
+// a gosta šalje na prijavu i posle prijave doda proizvod.
+//   <DugmeListaZelja slug={proizvod.slug} />
+//   <DugmeListaZelja slug={proizvod.slug} prikaz="dugme" />
+export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Props) {
+  const { ima, prebaci } = useListaZelja();
+  const naListi = ima(slug);
+  const Srce = naListi ? RiHeart3Fill : RiHeart3Line;
+
+  if (prikaz === "dugme") {
+    return (
+      <button
+        type="button"
+        onClick={() => prebaci(slug)}
+        aria-pressed={naListi}
+        className={`inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-carbon px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] transition hover:border-wine hover:text-wine ${className}`}
+      >
+        <Srce className={`size-5 ${naListi ? "text-crimson" : ""}`} />
+        {naListi ? "Na listi želja" : "Sačuvaj na listi želja"}
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => prebaci(slug)}
+      aria-pressed={naListi}
+      aria-label={naListi ? "Ukloni sa liste želja" : "Dodaj na listu želja"}
+      className={`grid size-10 place-items-center rounded-full bg-snow transition hover:scale-110 ${className}`}
+    >
+      <Srce className={`size-5 ${naListi ? "text-crimson" : "text-wine"}`} />
+    </button>
+  );
+}

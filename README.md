@@ -128,6 +128,14 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 
 Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
 
+## Lista želja
+
+- Srce na kartici proizvoda čuva proizvod na listi želja. Lista je u bazi i vezana za nalog, pa je ista na svakom uređaju.
+- Gost koji klikne srce ide na prijavu, a proizvod se doda na listu čim se prijavi.
+- `/lista-zelja`: sačuvani proizvodi, izbor veličine i dodavanje u korpu, uklanjanje. Broj proizvoda se vidi na srcu u headeru.
+- Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="dugme" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
+- API (samo prijavljen korisnik): `GET /api/lista-zelja`, `POST /api/lista-zelja` sa `{ slug }` ili `{ proizvodId }` (ponovni POST ništa ne duplira), `DELETE /api/lista-zelja/[slug ili id]`.
+
 ## Kuponi i popusti
 
 - Kupac upisuje kod u korpi ili na plaćanju. Popust se prikazuje odmah, a server ga ponovo proverava i računa pri slanju porudžbine (popust poslat sa klijenta se ne prima).
