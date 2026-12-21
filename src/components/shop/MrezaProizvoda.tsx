@@ -1,4 +1,5 @@
 import type { ProizvodUListi } from "@/lib/katalog";
+import { oceneProizvoda } from "@/lib/recenzije";
 import { ProductCard } from "./ProductCard";
 
 const KOLONE = {
@@ -6,7 +7,8 @@ const KOLONE = {
   4: "lg:grid-cols-4",
 };
 
-export function MrezaProizvoda({ proizvodi, kolone = 4 }: { proizvodi: ProizvodUListi[]; kolone?: keyof typeof KOLONE }) {
+export async function MrezaProizvoda({ proizvodi, kolone = 4 }: { proizvodi: ProizvodUListi[]; kolone?: keyof typeof KOLONE }) {
+  const ocene = await oceneProizvoda(proizvodi.map((p) => p.id)); // prosečna ocena, zadatak 25
   return (
     <ul className={`grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 ${KOLONE[kolone]}`}>
       {proizvodi.map((p) => (
@@ -20,6 +22,8 @@ export function MrezaProizvoda({ proizvodi, kolone = 4 }: { proizvodi: ProizvodU
               kolekcija: p.sifra,
               podnaslov: p.kategorija.naziv,
               rasprodato: !p.naStanju,
+              prosecnaOcena: ocene.get(p.id)?.prosek,
+              brojRecenzija: ocene.get(p.id)?.broj,
             }}
           />
         </li>

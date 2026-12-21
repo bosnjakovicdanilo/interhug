@@ -4,3 +4,4 @@ export * from "./katalog";
 export * from "./porudzbine";
 export * from "./kuponi";
 export * from "./listaZelja";
+export * from "./recenzije";

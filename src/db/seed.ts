@@ -1,12 +1,12 @@
-// Puni bazu početnim podacima: kategorije, 12 proizvoda sa varijantama i vezama, test nalozi, demo kuponi.
+// Puni bazu početnim podacima: kategorije, 12 proizvoda sa varijantama i vezama, test nalozi, demo kuponi i recenzije.
 // Pokretanje: npm run db:seed. Može da se pokrene više puta: postojeći zapisi se ažuriraju, ništa se ne duplira.
 // Dira samo seed podatke (po slug-u, SKU-u i email-u); ostali korisnici i proizvodi ostaju.
 import "dotenv/config";
 import bcrypt from "bcrypt";
-import { and, inArray, notInArray, sql } from "drizzle-orm";
+import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import { db } from "./index";
-import { kategorija, korisnik, kupon, proizvod, proizvodVeza, varijanta } from "./schema";
-import { boje, kategorije, KOLEKCIJA, kuponi, proizvodi, testNalozi } from "./seed-podaci";
+import { kategorija, korisnik, kupon, porudzbina, proizvod, proizvodVeza, recenzija, stavkaPorudzbine, varijanta } from "./schema";
+import { boje, DEMO_PORUDZBINA, demoRecenzije, kategorije, KOLEKCIJA, kuponi, proizvodi, testNalozi } from "./seed-podaci";
 
 function napraviSku(sifra: string, velicina: string, kodBoje: string) {
   return `${sifra.replace(/\s+/g, "")}-${velicina}-${kodBoje}`.toUpperCase();
@@ -128,8 +128,74 @@ async function main() {
         .onConflictDoUpdate({ target: kupon.kod, set: { ...podaci, vaziOd: null, korisnikId: null } });
     }
 
+    // 7. Demo recenzije test kupca, uz isporučenu demo porudžbinu (oceniti sme samo kupac koji je poručio)
+    const kupac = testNalozi.find((n) => n.uloga === "KUPAC")!;
+    const [kupacRed] = await tx.select().from(korisnik).where(eq(korisnik.email, kupac.email));
+    const slugovi = demoRecenzije.map((d) => d.slug);
+    const demoProizvodi = await tx.select().from(proizvod).where(inArray(proizvod.slug, slugovi));
+    const demoVarijante = await tx
+      .select()
+      .from(varijanta)
+      .where(inArray(varijanta.proizvodId, demoProizvodi.map((p) => p.id)))
+      .orderBy(varijanta.velicina, varijanta.sku);
+    const stavke = demoRecenzije.map((d) => {
+      const p = demoProizvodi.find((x) => x.slug === d.slug);
+      const v = demoVarijante.find((x) => x.proizvodId === p?.id);
+      if (!p || !v) throw new Error(`Demo recenzija za proizvod kog nema: ${d.slug}`);
+      return { p, v };
+    });
+    const medjuzbir = stavke.reduce((z, { p }) => z + p.cena, 0);
+    const [demo] = await tx
+      .insert(porudzbina)
+      .values({
+        broj: DEMO_PORUDZBINA,
+        korisnikId: kupacRed.id,
+        email: kupacRed.email,
+        ime: kupacRed.ime,
+        prezime: kupacRed.prezime,
+        telefon: "0641234567",
+        adresa: "Knez Mihailova 1",
+        grad: "Beograd",
+        postanskiBroj: "11000",
+        napomena: "Demo porudžbina iz seed-a (za recenzije).",
+        metodPlacanja: "POUZECEM",
+        status: "ISPORUCENA",
+        medjuzbir,
+        popust: 0,
+        dostava: 350,
+        ukupno: medjuzbir + 350,
+      })
+      .onConflictDoNothing({ target: porudzbina.broj })
+      .returning({ id: porudzbina.id });
+    if (demo) {
+      await tx.insert(stavkaPorudzbine).values(
+        stavke.map(({ p, v }) => ({
+          porudzbinaId: demo.id,
+          varijantaId: v.id,
+          proizvodId: p.id,
+          proizvodSlug: p.slug,
+          naziv: p.naziv,
+          sifra: p.sifra,
+          sku: v.sku,
+          velicina: v.velicina,
+          boja: v.boja,
+          slika: p.slike[0] ?? null,
+          cenaPoKomadu: p.cena,
+          kolicina: 1,
+          ukupno: p.cena,
+        })),
+      );
+    }
+    for (const [i, d] of demoRecenzije.entries()) {
+      const podaci = { ocena: d.ocena, komentar: d.komentar, status: "OBJAVLJENA" as const };
+      await tx
+        .insert(recenzija)
+        .values({ ...podaci, korisnikId: kupacRed.id, proizvodId: stavke[i].p.id })
+        .onConflictDoUpdate({ target: [recenzija.korisnikId, recenzija.proizvodId], set: podaci });
+    }
+
     console.log(
-      `Seed gotov: ${kat.length} kategorije, ${pro.length} proizvoda, ${varijante.length} varijanti, ${veze.length} veza, ${testNalozi.length} test naloga, ${kuponi.length} kupona.`,
+      `Seed gotov: ${kat.length} kategorije, ${pro.length} proizvoda, ${varijante.length} varijanti, ${veze.length} veza, ${testNalozi.length} test naloga, ${kuponi.length} kupona, ${demoRecenzije.length} recenzije.`,
     );
   });
 }
