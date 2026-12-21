@@ -15,7 +15,7 @@ export const STAVKE_MENIJA: StavkaMenija[] = [
   { href: "/admin/porudzbine", naziv: "Porudžbine", uloge: ["ADMIN", "MENADZER"], gotovo: true }, // zadatak 28
   { href: "/admin/kuponi", naziv: "Kuponi", uloge: ["ADMIN", "MENADZER"], gotovo: true }, // zadatak 23
   { href: "/admin/recenzije", naziv: "Recenzije", uloge: ["ADMIN", "MENADZER"], gotovo: true }, // zadatak 25
-  { href: "/admin/korisnici", naziv: "Korisnici", uloge: ["ADMIN"], gotovo: false }, // zadatak 27
+  { href: "/admin/korisnici", naziv: "Korisnici", uloge: ["ADMIN"], gotovo: true }, // zadatak 27
   { href: "/admin/analitika", naziv: "Analitika", uloge: ["ADMIN"], gotovo: false }, // zadatak 30
 ];
 

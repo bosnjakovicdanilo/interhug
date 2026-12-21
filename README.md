@@ -142,6 +142,13 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 
 Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
 
+## Upravljanje korisnicima (admin)
+
+- `/admin/korisnici` (samo `ADMIN`): pretraga po imenu, prezimenu i emailu, filter po ulozi i statusu, 20 po strani, broj porudžbina (link na porudžbine tog korisnika) i datum registracije.
+- Promena uloge (`ADMIN`, `MENADZER`, `KUPAC`) i deaktivacija/aktivacija važe odmah, jer se uloga i status čitaju iz baze na svakom zahtevu. Deaktiviran korisnik ne može da se prijavi, a porudžbine mu ostaju.
+- Zaštite: admin ne može sebe da deaktivira ni da sebi oduzme ulogu `ADMIN`, i ne može se ukloniti poslednji aktivan admin (409, i kad dva zahteva stignu istovremeno).
+- API (samo `ADMIN`, inače 401/403): `GET /api/admin/korisnici?q=&uloga=&status=aktivni|neaktivni&page=`, `GET` i `PATCH /api/admin/korisnici/[id]` (`{ uloga?, aktivan? }`). Heš lozinke se nikad ne vraća.
+
 ## Nalog kupca
 
 - `/nalog`: pregled (poslednja porudžbina, kuponi koji važe, broj porudžbina i proizvoda na listi želja).
