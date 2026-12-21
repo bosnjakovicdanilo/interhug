@@ -18,16 +18,20 @@ npm run dev
 
 Aplikacija je na [http://localhost:3000](http://localhost:3000).
 
-### Baza (od zadatka 2)
+### Baza
 
-PostgreSQL se pokreće u Dockeru:
+PostgreSQL se pokreće u Dockeru, na portu **5433** (5432 često zauzima neka druga baza):
 
 ```bash
 docker run --name interhug-postgres -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres \
-  -e POSTGRES_DB=interhug -p 5432:5432 -v interhug_pgdata:/var/lib/postgresql/data -d postgres:17
+  -e POSTGRES_DB=interhug -p 5433:5432 -v interhug_pgdata:/var/lib/postgresql/data -d postgres:17
 ```
 
-Kasnije pokretanje: `docker start interhug-postgres`. Skripte za migracije i seed se dodaju u zadatku 2.
+Kasnije pokretanje: `docker start interhug-postgres`. Zatim primeni migracije:
+
+```bash
+npm run db:migrate
+```
 
 ## Skripte
 
@@ -37,6 +41,10 @@ Kasnije pokretanje: `docker start interhug-postgres`. Skripte za migracije i see
 | `npm run build` | produkcijski build               |
 | `npm start`     | pokreće build                    |
 | `npm run lint`  | ESLint provera                   |
+| `npm run db:generate` | pravi novu migraciju iz šeme (`src/db/migrations`) |
+| `npm run db:migrate`  | primenjuje migracije na bazu |
+| `npm run db:seed`     | puni bazu (`src/db/seed.ts`) |
+| `npm run db:studio`   | Drizzle Studio, pregled baze |
 
 ## Struktura foldera
 
@@ -50,7 +58,9 @@ src/
     ui/              Button, Input, Badge, Modal...
     shop/            ProductCard, Filters, Cart...
   db/
-    schema/          katalog.ts, korisnici.ts, porudzbine.ts (svako svoj fajl)
+    schema/          katalog.ts, korisnici.ts, porudzbine.ts (svako svoj fajl, svi se izvoze u index.ts)
+    migrations/      SQL migracije (drizzle-kit), ne menjaju se ručno
+    index.ts         db klijent: import { db } from "@/db"
     seed.ts          seed podaci
   lib/               api.ts, auth.ts, crm.ts, chatbot.ts
 public/
