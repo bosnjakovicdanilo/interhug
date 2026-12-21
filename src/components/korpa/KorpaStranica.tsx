@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect } from "react";
+import { ButtonLink } from "@/components/ui";
+import { formatCena } from "@/lib/format";
+import { useKorpa } from "./CartProvider";
+import { StavkaKorpe } from "./StavkaKorpe";
+
+export function KorpaStranica() {
+  const { stavke, ucitano, osvezi, ukupno, brojStavki, isprazni, proverava } = useKorpa();
+
+  // Provera cena i zaliha pri otvaranju stranice.
+  useEffect(() => {
+    if (ucitano) osvezi();
+  }, [ucitano, osvezi]);
+
+  if (!ucitano) return <div aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
+
+  if (!stavke.length) {
+    return (
+      <div className="flex flex-col items-start gap-4 rounded-3xl bg-snow p-6 sm:p-10">
+        <p className="text-xl font-bold">Korpa je prazna.</p>
+        <p className="text-carbon/70">Pogledaj kolekciju Zima 2026/27 i pronađi nešto što grli.</p>
+        <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[1fr_360px] lg:items-start">
+      <section aria-label="Stavke u korpi" className="rounded-3xl bg-snow px-5 sm:px-8">
+        <ul className="divide-y divide-carbon/10">
+          {stavke.map((s) => (
+            <StavkaKorpe key={s.varijantaId} stavka={s} />
+          ))}
+        </ul>
+        <div className="flex justify-end border-t border-carbon/10 py-4">
+          <button type="button" onClick={isprazni} className="text-sm font-bold text-carbon/60 hover:text-crimson">
+            Isprazni korpu
+          </button>
+        </div>
+      </section>
+
+      <aside aria-label="Pregled porudžbine" className="flex flex-col gap-4 rounded-3xl bg-snow p-6 sm:p-8 lg:sticky lg:top-24">
+        <h2 className="text-xl font-black uppercase">Pregled</h2>
+        <dl className="flex flex-col gap-2">
+          <div className="flex justify-between">
+            <dt className="text-carbon/70">Proizvodi ({brojStavki})</dt>
+            <dd className="font-bold">{formatCena(ukupno)}</dd>
+          </div>
+          <div className="flex justify-between">
+            <dt className="text-carbon/70">Dostava</dt>
+            <dd className="text-right text-sm text-carbon/70">Računa se na plaćanju</dd>
+          </div>
+        </dl>
+        {/* Kupon: zadatak 23 */}
+        <div className="flex items-baseline justify-between border-t border-carbon/10 pt-4">
+          <span className="font-bold">Međuzbir</span>
+          <span className="text-2xl font-black" aria-live="polite">
+            {formatCena(ukupno)}
+          </span>
+        </div>
+        <ButtonLink href="/placanje" punaSirina aria-disabled={!brojStavki} className={brojStavki ? "" : "pointer-events-none opacity-50"}>
+          Nastavi na plaćanje
+        </ButtonLink>
+        <ButtonLink href="/prodavnica" varijanta="ghost" punaSirina>
+          Nastavi kupovinu
+        </ButtonLink>
+        {proverava && <p className="text-sm text-carbon/60">Proveravam cene i zalihe…</p>}
+      </aside>
+    </div>
+  );
+}
