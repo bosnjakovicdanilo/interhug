@@ -97,6 +97,9 @@ Na `/admin` ulaze samo `ADMIN` i `MENADZER` (test nalozi iz tabele gore). Za sad
 
 - **Pregled**: broj proizvoda i varijanti bez zalihe ili pri kraju.
 - **Proizvodi** (`/admin/proizvodi`): lista sa pretragom, pravljenje i izmena proizvoda (podaci, boje, slike, aktivan/istaknut), varijante sa zalihama, upsell i cross-sell, brisanje.
+- **Porudžbine** (`/admin/porudzbine`): lista sa filterom po statusu, pretragom i stranama, detalji porudžbine i promena statusa. Otkazivanje vraća komade na zalihu, oslobađa iskorišćen kupon i gasi nagradni kupon dobijen za tu porudžbinu.
+
+Statusi porudžbine idu ovim redom: `NOVA` → `PLACENA` → `POSLATA` → `ISPORUCENA`, a pouzećem može odmah `NOVA` → `POSLATA`. Otkazati (`OTKAZANA`) može samo nova ili plaćena porudžbina. Isporučena i otkazana se više ne menjaju. Pravila su u `DOZVOLJENI_PRELAZI` u `src/lib/admin-porudzbine.ts`.
 
 Meni je u `src/components/admin/meni.ts`. Kad završiš svoju admin stranicu (porudžbine, kuponi, korisnici, analitika), tamo stavi `gotovo: true` i stavka postaje link. `Korisnici` i `Analitika` vidi samo `ADMIN`.
 
@@ -112,6 +115,8 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 | `POST /api/admin/products/[id]/variants` | nova varijanta `{ velicina, boja, zaliha }`, SKU se pravi sam |
 | `PATCH`, `DELETE /api/admin/variants/[id]` | izmena zalihe `{ zaliha }`, brisanje |
 | `PUT /api/admin/products/[id]/links` | povezani proizvodi `{ upsell: [id], crossSell: [id] }` |
+| `GET /api/admin/orders?status=&q=&page=` | porudžbine, 20 po strani; `meta.poStatusu` ima broj po statusu |
+| `GET`, `PATCH /api/admin/orders/[id]` | porudžbina sa stavkama, promena statusa `{ status }` |
 | `POST /api/admin/upload` | slika (multipart polje `slika`, JPG/PNG/WebP do 5 MB) |
 
 ## Porudžbine i plaćanje
