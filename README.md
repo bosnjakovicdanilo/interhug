@@ -64,6 +64,33 @@ Samo za razvoj i odbranu projekta, prave se sa `npm run db:seed`:
 | `npm run db:seed`     | puni bazu (`src/db/seed.ts`) |
 | `npm run db:studio`   | Drizzle Studio, pregled baze |
 
+## API kataloga
+
+Svi odgovori su u formatu `{ data, meta? }` ili `{ error: { code, message } }`. Isti upiti su u `src/lib/katalog.ts`, pa serverske stranice mogu da ih pozovu direktno (`pretraziProizvode`, `proizvodPoSlugu`, `sveKategorije`, `dostupniFilteri`), bez HTTP poziva.
+
+| Ruta | Šta vraća |
+| ---- | --------- |
+| `GET /api/products` | aktivni proizvodi; `meta` ima `page`, `limit`, `total`, `totalPages` i `filteri` (sve veličine, boje i raspon cena za prikaz filtera) |
+| `GET /api/products/[slug]` | jedan proizvod sa opisom, materijalom i varijantama (veličina, boja, zaliha, SKU); 404 ako ne postoji |
+| `GET /api/categories` | kategorije sa brojem aktivnih proizvoda |
+
+Parametri za `/api/products` (svi opcioni, više vrednosti ide zarezom ili ponavljanjem: `?velicina=M,L`):
+
+| Parametar | Primer | Napomena |
+| --------- | ------ | -------- |
+| `q` | `?q=ljubav majica` | traži u nazivu, opisima, kolekciji, šifri i kategoriji; svaka reč mora da se nađe; kvačice nisu bitne (`bez` nalazi „Bež“) |
+| `kategorija` | `?kategorija=majice,duksevi` | slug kategorije |
+| `velicina` | `?velicina=M,L` | `XS`, `S`, `M`, `L`, `XL`, `2XL`, `UNI`, `36-40`, `41-46` |
+| `boja` | `?boja=Crna` | naziv boje; sa `velicina` važi za istu varijantu |
+| `cenaOd`, `cenaDo` | `?cenaOd=2000&cenaDo=4000` | RSD |
+| `kolekcija` | `?kolekcija=Zima 2026/27` | |
+| `istaknut` | `?istaknut=true` | za početnu stranu |
+| `naStanju` | `?naStanju=true` | samo ono što ima na zalihi |
+| `sort` | `?sort=cena-rastuce` | `preporuceno` (podrazumevano), `najnovije`, `cena-rastuce`, `cena-opadajuce`, `naziv` |
+| `page`, `limit` | `?page=2&limit=24` | podrazumevano 1 i 12, `limit` najviše 48 |
+
+Neispravan parametar vraća 400 sa porukom šta nije u redu.
+
 ## Struktura foldera
 
 ```
