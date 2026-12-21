@@ -1,6 +1,6 @@
 // Porudžbine (zadatak 21): kreiranje i čitanje. Rute u app/api/orders samo pozivaju ove funkcije.
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
 import {
   porudzbina,
@@ -11,10 +11,11 @@ import {
   type StavkaPorudzbine,
 } from "@/db/schema";
 import type { TrenutniKorisnik } from "@/lib/auth";
+import { CENA_DOSTAVE } from "@/lib/placanje";
+import { stripe, uPare } from "@/lib/stripe";
 import type { PodaciPorudzbine } from "@/lib/validacija";
 
-// Cena dostave u RSD. Dostavu plaća kupac; kupon (zadatak 23) može da je poništi.
-export const CENA_DOSTAVE = 350;
+export { CENA_DOSTAVE } from "@/lib/placanje";
 
 export type ProblemStavke = {
   varijantaId: string;
@@ -218,4 +219,65 @@ function isti(a: string, b: string) {
   const x = Buffer.from(a);
   const y = Buffer.from(b);
   return x.length === y.length && timingSafeEqual(x, y);
+}
+
+// ---------- Plaćanje karticom (zadatak 22, Stripe Checkout u test modu) ----------
+// Bez webhooka: posle povratka sa Stripe-a stranica potvrde pita Stripe za status sesije.
+
+const adresaPotvrde = (origin: string, id: string, token: string | null) =>
+  `${origin}/porudzbina/${id}${token ? `?token=${encodeURIComponent(token)}` : ""}`;
+
+// Pravi Stripe Checkout sesiju za porudžbinu i vraća adresu na koju se kupac šalje.
+// Iznosi su iz porudžbine (a one iz baze), nikad od klijenta.
+export async function napraviStripeSesiju(p: PorudzbinaSaStavkama, origin: string, token: string | null) {
+  const stavke =
+    p.popust > 0
+      ? // Sa popustom (kupon, zadatak 23) šaljemo jednu stavku sa konačnim iznosom.
+        [{ naziv: `Porudžbina ${p.broj}`, cena: p.ukupno, kolicina: 1 }]
+      : [
+          ...p.stavke.map((s) => ({
+            naziv: `${s.naziv} (${s.velicina}, ${s.boja})`,
+            cena: s.cenaPoKomadu,
+            kolicina: s.kolicina,
+          })),
+          ...(p.dostava > 0 ? [{ naziv: "Dostava", cena: p.dostava, kolicina: 1 }] : []),
+        ];
+
+  const potvrda = adresaPotvrde(origin, p.id, token);
+  const sesija = await stripe().checkout.sessions.create({
+    mode: "payment",
+    customer_email: p.email,
+    client_reference_id: p.id,
+    metadata: { porudzbinaId: p.id, broj: p.broj },
+    line_items: stavke.map((s) => ({
+      quantity: s.kolicina,
+      price_data: { currency: "rsd", unit_amount: uPare(s.cena), product_data: { name: s.naziv } },
+    })),
+    // {CHECKOUT_SESSION_ID} Stripe sam zameni pravim ID-jem sesije.
+    success_url: `${potvrda}${token ? "&" : "?"}stripe_session={CHECKOUT_SESSION_ID}`,
+    cancel_url: potvrda,
+  });
+  if (!sesija.url) throw new Error("Stripe nije vratio adresu za plaćanje.");
+  return sesija.url;
+}
+
+// Proverava kod Stripe-a da li je sesija plaćena i odgovara ovoj porudžbini.
+// Ako jeste, porudžbina prelazi iz NOVA u PLACENA (više poziva ne menja ništa).
+export async function potvrdiPlacanjeKarticom(p: PorudzbinaSaStavkama, sessionId: string) {
+  if (p.metodPlacanja !== "KARTICA" || p.status !== "NOVA") return p.status;
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return p.status;
+
+  const sesija = await stripe().checkout.sessions.retrieve(sessionId);
+  const odgovara =
+    sesija.metadata?.porudzbinaId === p.id &&
+    sesija.payment_status === "paid" &&
+    sesija.currency === "rsd" &&
+    sesija.amount_total === uPare(p.ukupno);
+  if (!odgovara) return p.status;
+
+  await db
+    .update(porudzbina)
+    .set({ status: "PLACENA" })
+    .where(and(eq(porudzbina.id, p.id), eq(porudzbina.status, "NOVA")));
+  return "PLACENA" as const;
 }
