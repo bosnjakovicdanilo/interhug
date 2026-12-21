@@ -15,6 +15,13 @@
       "when": 1797873512694,
       "tag": "0001_katalog",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797874833999,
+      "tag": "0002_katalog_dopune",
+      "breakpoints": true
     }
   ]
 }

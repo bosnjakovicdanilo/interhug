@@ -33,6 +33,24 @@ Kasnije pokretanje: `docker start interhug-postgres`. Zatim primeni migracije:
 npm run db:migrate
 ```
 
+Početni podaci (3 kategorije, 12 proizvoda kolekcije Zima 2026/27 sa varijantama i povezanim proizvodima, test nalozi):
+
+```bash
+npm run db:seed
+```
+
+Seed može da se pokrene više puta, ništa se ne duplira. Slike proizvoda su u `public/images/proizvodi/`.
+
+### Test nalozi
+
+Samo za razvoj i odbranu projekta, prave se sa `npm run db:seed`:
+
+| Uloga    | Email                  | Lozinka        |
+| -------- | ---------------------- | -------------- |
+| Admin    | `admin@interhug.rs`    | `Admin123!`    |
+| Menadžer | `menadzer@interhug.rs` | `Menadzer123!` |
+| Kupac    | `kupac@interhug.rs`    | `Kupac123!`    |
+
 ## Skripte
 
 | Komanda         | Šta radi                         |
@@ -61,10 +79,12 @@ src/
     schema/          katalog.ts, korisnici.ts, porudzbine.ts (svako svoj fajl, svi se izvoze u index.ts)
     migrations/      SQL migracije (drizzle-kit), ne menjaju se ručno
     index.ts         db klijent: import { db } from "@/db"
-    seed.ts          seed podaci
+    seed.ts          seed skripta (npm run db:seed)
+    seed-podaci.ts   katalog proizvoda i test nalozi za seed
   lib/               api.ts, auth.ts, crm.ts, chatbot.ts
 public/
   brand/             logo, favicon, fontovi
+  images/proizvodi/  slike proizvoda (<slug>.jpg)
 ```
 
 ## Brend i komponente
