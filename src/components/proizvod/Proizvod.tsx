@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
+import { SekcijaRecenzija } from "@/components/recenzije/SekcijaRecenzija";
+import { RatingStars } from "@/components/ui/RatingStars";
 import { PODACI } from "@/lib/chatbot";
 import { formatCena } from "@/lib/format";
 import { CENA_DOSTAVE } from "@/lib/placanje";
 import { proizvodZaStranicu } from "@/lib/proizvod-server";
+import { oceneProizvoda } from "@/lib/recenzije";
 import { tabelaVelicina } from "@/lib/tabela-velicina";
 import { Galerija } from "./Galerija";
 import { IzborVarijante } from "./IzborVarijante";
@@ -26,6 +30,7 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
   const p = await proizvodZaStranicu(slug);
   if (!p) notFound();
 
+  const ocena = (await oceneProizvoda([p.id])).get(p.id); // zadatak 25
   const jeTekstil = p.varijante.some((v) => v.velicina !== "UNI");
 
   return (
@@ -54,7 +59,11 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
               {p.kolekcija && ` · ${p.kolekcija}`}
             </p>
             <h1 className="text-4xl font-black uppercase leading-[0.95] sm:text-5xl xl:text-6xl">{p.naziv}</h1>
-            {/* Prosečna ocena (RatingStars): Tamarin zadatak 25 */}
+            {ocena && (
+              <a href="#recenzije" className="self-start hover:opacity-80">
+                <RatingStars ocena={ocena.prosek} brojRecenzija={ocena.broj} />
+              </a>
+            )}
             <p className="text-2xl font-black">{formatCena(p.cena)}</p>
           </header>
 
@@ -67,6 +76,7 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
             varijante={p.varijante}
             tabela={tabelaVelicina(p.kategorija.slug)}
           />
+          <DugmeListaZelja slug={p.slug} prikaz="dugme" className="-mt-2 w-full" />
 
           <div className="border-t border-carbon/15">
             <Odeljak naslov="Priča" otvoren>
@@ -88,7 +98,8 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
         </div>
       </div>
 
-      {/* Povezani proizvodi (RelatedProducts): Nikolin zadatak 18. Recenzije: Tamarin zadatak 25. */}
+      <SekcijaRecenzija key={p.id} slug={p.slug} />
+      {/* Povezani proizvodi (RelatedProducts): Nikolin zadatak 18. */}
     </>
   );
 }

@@ -43,6 +43,13 @@
       "when": 1797884920942,
       "tag": "0005_lista_zelja",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797886484340,
+      "tag": "0006_recenzije",
+      "breakpoints": true
     }
   ]
 }

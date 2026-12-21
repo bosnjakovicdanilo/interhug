@@ -133,6 +133,14 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 
 Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
 
+## Recenzije
+
+- Ocenu (1 do 5 zvezdica, komentar nije obavezan) može da ostavi samo prijavljen kupac koji je poručio proizvod (porudžbina koja nije otkazana). Jedna recenzija po proizvodu, koju kupac može da izmeni ili obriše.
+- Recenzija se objavljuje odmah. Admin i menadžer na `/admin/recenzije` mogu da je sakriju i ponovo objave.
+- Prosečna ocena se vidi na kartici proizvoda i na stranici proizvoda, a recenzije su na dnu stranice proizvoda (`src/components/recenzije/SekcijaRecenzija.tsx`).
+- Seed za test kupca pravi isporučenu demo porudžbinu `IH-DEMO-000001` i 3 demo recenzije.
+- API: `GET`/`POST /api/proizvodi/[slug]/recenzije`, `PATCH`/`DELETE /api/recenzije/[id]` (samo svoja), `GET /api/admin/recenzije`, `PATCH /api/admin/recenzije/[id]` sa `{ status: "OBJAVLJENA" | "SKRIVENA" }`.
+
 ## Lista želja
 
 - Srce na kartici proizvoda čuva proizvod na listi želja. Lista je u bazi i vezana za nalog, pa je ista na svakom uređaju.

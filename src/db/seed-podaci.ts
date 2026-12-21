@@ -271,3 +271,24 @@ export const kuponi = [
     maxPoKorisniku: null,
   },
 ] as const;
+
+// Demo recenzije (zadatak 25). Recenziju sme da ostavi samo kupac koji je poručio proizvod, pa seed
+// za test kupca pravi i jednu isporučenu demo porudžbinu sa ovim proizvodima (broj IH-DEMO-000001).
+export const DEMO_PORUDZBINA = "IH-DEMO-000001";
+export const demoRecenzije = [
+  {
+    slug: "hde-01-voli-me-ne-voli-me",
+    ocena: 5,
+    komentar: "Duks je debeo i mekan, a štampa je ostala ista i posle nekoliko pranja. Uzela sam M i lepo pada.",
+  },
+  {
+    slug: "tee-01-mamina-ljubav",
+    ocena: 4,
+    komentar: "Kupila sam je mami za rođendan i oduševila se. Majica je malo šira, pa uzmite broj manje ako volite uže.",
+  },
+  {
+    slug: "mug-01-ti-plus-ja",
+    ocena: 5,
+    komentar: null,
+  },
+] as const;
