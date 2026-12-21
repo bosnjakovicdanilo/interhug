@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { ProductCard } from "@/components/shop/ProductCard";
+import { MrezaProizvoda } from "@/components/shop/MrezaProizvoda";
 import { ButtonLink } from "@/components/ui";
 import { brojAktivnih, linkProdavnice, PRAZNI_FILTERI } from "@/lib/prodavnica";
 import {
@@ -56,23 +56,7 @@ export async function Prodavnica({ params, searchParams }: ProdavnicaProps) {
           </div>
         ) : (
           <>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-3">
-              {proizvodi.map((p) => (
-                <li key={p.id}>
-                  <ProductCard
-                    proizvod={{
-                      slug: p.slug,
-                      naziv: p.naziv,
-                      cena: p.cena,
-                      slika: p.slika ?? "/brand/znak-crni.svg",
-                      kolekcija: p.sifra,
-                      podnaslov: p.kategorija.naziv,
-                      rasprodato: !p.naStanju,
-                    }}
-                  />
-                </li>
-              ))}
-            </ul>
+            <MrezaProizvoda proizvodi={proizvodi} kolone={3} />
             <Paginacija kategorija={slug} stanje={stanje} strana={meta.page} ukupnoStrana={meta.totalPages} />
           </>
         )}

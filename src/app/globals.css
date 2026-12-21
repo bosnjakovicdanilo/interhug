@@ -28,6 +28,15 @@
   --color-old-rose: #de92a7;
   --color-spicy-paprika: #df5d26;
   --color-tangerine: #f7945d; /* Tangerine Dream */
+
+  /* Traka na početnoj */
+  --animate-traka: traka 40s linear infinite;
+
+  @keyframes traka {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @theme inline {
