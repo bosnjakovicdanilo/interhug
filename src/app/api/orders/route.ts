@@ -1,12 +1,13 @@
 import { fail, ok } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
+import { GreskaKupona } from "@/lib/kuponi";
 import { kreirajPorudzbinu, NemaNaStanju, porudzbineKorisnika } from "@/lib/porudzbine";
 import { stripeJePodesen } from "@/lib/stripe";
 import { proveriPorudzbinu } from "@/lib/validacija";
 
 // POST /api/orders: nova porudžbina (gost ili prijavljen kupac).
 // Telo: { kupac: { email, ime, prezime, telefon, adresa, grad, postanskiBroj, napomena? },
-//         metodPlacanja: "POUZECEM" | "KARTICA" | "UPLATNICA", stavke: [{ varijantaId, kolicina }] }
+//         metodPlacanja: "POUZECEM" | "KARTICA" | "UPLATNICA", stavke: [{ varijantaId, kolicina }], kuponKod? }
 // Cene i zalihe se proveravaju na serveru; cene iz tela se ignorišu.
 export async function POST(request: Request) {
   let telo: unknown;
@@ -30,6 +31,7 @@ export async function POST(request: Request) {
     const nova = await kreirajPorudzbinu(provera.podaci, korisnik);
     return ok(nova, { status: 201 });
   } catch (greska) {
+    if (greska instanceof GreskaKupona) return fail(greska.code, greska.message, 400);
     if (greska instanceof NemaNaStanju) {
       return Response.json(
         { error: { code: "NEMA_NA_STANJU", message: greska.message, stavke: greska.problemi } },

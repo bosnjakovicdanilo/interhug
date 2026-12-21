@@ -11,6 +11,7 @@ import {
   type StavkaPorudzbine,
 } from "@/db/schema";
 import type { TrenutniKorisnik } from "@/lib/auth";
+import { dodeliNagradniKupon, proveriKupon, zabeleziIskoriscenje } from "@/lib/kuponi";
 import { CENA_DOSTAVE } from "@/lib/placanje";
 import { stripe, uPare } from "@/lib/stripe";
 import type { PodaciPorudzbine } from "@/lib/validacija";
@@ -40,6 +41,8 @@ export type KreiranaPorudzbina = {
   // Samo za gosta: tajni token za pregled potvrde (GET /api/orders/[id]?token=...).
   // U bazi se čuva samo njegov heš, pa se ne može ponovo dobiti.
   tokenGosta?: string;
+  // Prijavljenom kupcu: lični kupon za sledeću kupovinu (program lojalnosti).
+  nagradniKupon?: { kod: string; vrednost: number; vaziDo: Date | null };
 };
 
 const hesTokena = (token: string) => createHash("sha256").update(token).digest("hex");
@@ -109,8 +112,23 @@ export async function kreirajPorudzbinu(
       };
     });
     const medjuzbir = stavke.reduce((zbir, s) => zbir + s.ukupno, 0);
-    const popust = 0; // kuponi dolaze u zadatku 23
-    const dostava = CENA_DOSTAVE;
+    // Kupon se proverava ponovo ovde, sa zaključanim redom, da se poslednje korišćenje
+    // ne potroši dvaput. Popust od klijenta se nikad ne prima.
+    const primenjen = podaci.kuponKod
+      ? await proveriKupon(
+          {
+            kod: podaci.kuponKod,
+            medjuzbir,
+            dostava: CENA_DOSTAVE,
+            korisnikId: korisnik?.id ?? null,
+            email,
+            zakljucaj: true,
+          },
+          tx,
+        )
+      : null;
+    const popust = primenjen?.popust ?? 0;
+    const dostava = primenjen?.dostava ?? CENA_DOSTAVE;
     const ukupno = Math.max(0, medjuzbir - popust) + dostava;
 
     const [nova] = await tx
@@ -131,6 +149,8 @@ export async function kreirajPorudzbinu(
         popust,
         dostava,
         ukupno,
+        kuponId: primenjen?.kupon.id ?? null,
+        kuponKod: primenjen?.kupon.kod ?? null,
       })
       .returning({
         id: porudzbina.id,
@@ -151,7 +171,19 @@ export async function kreirajPorudzbinu(
         .where(eq(varijanta.id, s.varijantaId));
     }
 
-    return tokenGosta ? { ...nova, tokenGosta } : nova;
+    if (primenjen) {
+      await zabeleziIskoriscenje(tx, {
+        kuponId: primenjen.kupon.id,
+        porudzbinaId: nova.id,
+        korisnikId: korisnik?.id ?? null,
+        email,
+      });
+    }
+
+    if (tokenGosta) return { ...nova, tokenGosta };
+    // Gost nema nalog, pa nagradni kupon dobija samo prijavljen kupac.
+    const nagrada = await dodeliNagradniKupon(tx, korisnik!.id, nova.id);
+    return { ...nova, nagradniKupon: { kod: nagrada.kod, vrednost: nagrada.vrednost, vaziDo: nagrada.vaziDo } };
   });
 }
 

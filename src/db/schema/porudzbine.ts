@@ -11,8 +11,10 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
+import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { proizvod, varijanta } from "./katalog";
 import { korisnik } from "./korisnici";
+import { kupon } from "./kuponi";
 
 // Porudžbine (zadatak 21). Sve cene su u dinarima (RSD), celi brojevi.
 
@@ -55,7 +57,8 @@ export const porudzbina = pgTable(
     popust: integer("popust").notNull().default(0),
     dostava: integer("dostava").notNull(),
     ukupno: integer("ukupno").notNull(),
-    // Kod kupona (zadatak 23), bez FK da porudžbina ostane i kad se kupon obriše.
+    // Kupon (zadatak 23): kod se čuva i kao tekst, da ostane zapisan i ako se kupon obriše.
+    kuponId: uuid("kupon_id").references((): AnyPgColumn => kupon.id, { onDelete: "set null" }),
     kuponKod: varchar("kupon_kod", { length: 40 }),
     datumKreiranja: timestamp("datum_kreiranja").notNull().defaultNow(),
     datumAzuriranja: timestamp("datum_azuriranja")
@@ -109,6 +112,7 @@ export const stavkaPorudzbine = pgTable(
 
 export const porudzbinaRelations = relations(porudzbina, ({ one, many }) => ({
   korisnik: one(korisnik, { fields: [porudzbina.korisnikId], references: [korisnik.id] }),
+  kupon: one(kupon, { fields: [porudzbina.kuponId], references: [kupon.id] }),
   stavke: many(stavkaPorudzbine),
 }));
 

@@ -5,6 +5,7 @@ import { DugmePlatiKarticom } from "@/components/placanje/DugmePlatiKarticom";
 import { ButtonLink } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
+import { nagradniKuponPorudzbine } from "@/lib/kuponi";
 import { NAZIV_METODA, PODACI_ZA_UPLATU } from "@/lib/placanje";
 import { porudzbinaZaPrikaz, potvrdiPlacanjeKarticom } from "@/lib/porudzbine";
 import { stripeJePodesen } from "@/lib/stripe";
@@ -57,6 +58,8 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
     }
   }
   const s = STATUS[status];
+  // Lični kupon za sledeću kupovinu vidi samo vlasnik porudžbine.
+  const nagrada = korisnik && p.korisnikId === korisnik.id ? await nagradniKuponPorudzbine(p.id) : null;
   const neplacenaKartica = p.metodPlacanja === "KARTICA" && status === "NOVA";
 
   return (
@@ -112,6 +115,26 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
         )}
       </section>
 
+      {nagrada && (
+        <section
+          className="flex flex-col gap-3 rounded-3xl bg-wine p-6 text-snow sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          aria-labelledby="naslov-nagrada"
+        >
+          <div>
+            <h2 id="naslov-nagrada" className="text-xl font-black uppercase">
+              Poklon za sledeću kupovinu
+            </h2>
+            <p className="mt-1 text-snow/80">
+              {nagrada.vrednost}% popusta na sledeću porudžbinu. Kupon je vezan za tvoj nalog
+              {nagrada.vaziDo ? ` i važi do ${nagrada.vaziDo.toLocaleDateString("sr-Latn-RS")}` : "."}
+            </p>
+          </div>
+          <span className="self-start rounded-2xl border-2 border-dashed border-snow/60 px-5 py-3 font-mono text-xl font-bold tracking-wider whitespace-nowrap sm:self-auto">
+            {nagrada.kod}
+          </span>
+        </section>
+      )}
+
       <div className="grid gap-6 md:grid-cols-[1fr_280px]">
         <section className="rounded-3xl bg-snow p-6 sm:p-8" aria-labelledby="naslov-stavke">
           <h2 id="naslov-stavke" className="text-xl font-black uppercase">
@@ -146,7 +169,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
             )}
             <div className="flex justify-between">
               <dt className="text-carbon/70">Dostava</dt>
-              <dd className="font-bold">{formatCena(p.dostava)}</dd>
+              <dd className="font-bold">{p.dostava === 0 ? "Besplatna" : formatCena(p.dostava)}</dd>
             </div>
             <div className="flex items-baseline justify-between border-t border-carbon/10 pt-3">
               <dt className="font-bold">Ukupno</dt>

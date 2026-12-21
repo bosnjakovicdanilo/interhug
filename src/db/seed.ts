@@ -1,12 +1,12 @@
-// Puni bazu početnim podacima: kategorije, 12 proizvoda sa varijantama i vezama, test nalozi.
+// Puni bazu početnim podacima: kategorije, 12 proizvoda sa varijantama i vezama, test nalozi, demo kuponi.
 // Pokretanje: npm run db:seed. Može da se pokrene više puta: postojeći zapisi se ažuriraju, ništa se ne duplira.
 // Dira samo seed podatke (po slug-u, SKU-u i email-u); ostali korisnici i proizvodi ostaju.
 import "dotenv/config";
 import bcrypt from "bcrypt";
 import { and, inArray, notInArray, sql } from "drizzle-orm";
 import { db } from "./index";
-import { kategorija, korisnik, proizvod, proizvodVeza, varijanta } from "./schema";
-import { boje, kategorije, KOLEKCIJA, proizvodi, testNalozi } from "./seed-podaci";
+import { kategorija, korisnik, kupon, proizvod, proizvodVeza, varijanta } from "./schema";
+import { boje, kategorije, KOLEKCIJA, kuponi, proizvodi, testNalozi } from "./seed-podaci";
 
 function napraviSku(sifra: string, velicina: string, kodBoje: string) {
   return `${sifra.replace(/\s+/g, "")}-${velicina}-${kodBoje}`.toUpperCase();
@@ -119,8 +119,17 @@ async function main() {
         });
     }
 
+    // 6. Demo kuponi (broj korišćenja se ne dira)
+    for (const k of kuponi) {
+      const podaci = { ...k, vaziDo: k.vaziDo ? new Date(k.vaziDo) : null, aktivan: true };
+      await tx
+        .insert(kupon)
+        .values(podaci)
+        .onConflictDoUpdate({ target: kupon.kod, set: { ...podaci, vaziOd: null, korisnikId: null } });
+    }
+
     console.log(
-      `Seed gotov: ${kat.length} kategorije, ${pro.length} proizvoda, ${varijante.length} varijanti, ${veze.length} veza, ${testNalozi.length} test naloga.`,
+      `Seed gotov: ${kat.length} kategorije, ${pro.length} proizvoda, ${varijante.length} varijanti, ${veze.length} veza, ${testNalozi.length} test naloga, ${kuponi.length} kupona.`,
     );
   });
 }

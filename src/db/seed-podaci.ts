@@ -227,3 +227,47 @@ export const testNalozi: { ime: string; prezime: string; email: string; lozinka:
   { ime: "Marko", prezime: "Menadžer", email: "menadzer@interhug.rs", lozinka: "Menadzer123!", uloga: "MENADZER" },
   { ime: "Kaća", prezime: "Kupac", email: "kupac@interhug.rs", lozinka: "Kupac123!", uloga: "KUPAC" },
 ];
+
+// Demo kuponi (zadatak 23). Kupci ih upisuju u korpi ili na plaćanju.
+export const kuponi = [
+  {
+    kod: "DOBRODOSLI10",
+    opis: "Dobrodošlica za nove kupce",
+    tip: "PROCENAT",
+    vrednost: 10,
+    minIznosPorudzbine: 0,
+    vaziDo: null,
+    maxKoriscenja: null,
+    maxPoKorisniku: 1,
+  },
+  {
+    kod: "STUDENT15",
+    opis: "Studentski kupon iz newslettera",
+    tip: "PROCENAT",
+    vrednost: 15,
+    minIznosPorudzbine: 2000,
+    vaziDo: null,
+    maxKoriscenja: null,
+    maxPoKorisniku: 1,
+  },
+  {
+    kod: "ZIMA500",
+    opis: "Zimska kampanja 2026/27",
+    tip: "IZNOS",
+    vrednost: 500,
+    minIznosPorudzbine: 3000,
+    vaziDo: "2027-03-01T23:59:59",
+    maxKoriscenja: 200,
+    maxPoKorisniku: 2,
+  },
+  {
+    kod: "DOSTAVA",
+    opis: "Promocija na društvenim mrežama",
+    tip: "BESPLATNA_DOSTAVA",
+    vrednost: 0,
+    minIznosPorudzbine: 0,
+    vaziDo: null,
+    maxKoriscenja: null,
+    maxPoKorisniku: null,
+  },
+] as const;

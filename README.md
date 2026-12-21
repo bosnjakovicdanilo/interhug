@@ -97,6 +97,9 @@ Na `/admin` ulaze samo `ADMIN` i `MENADZER` (test nalozi iz tabele gore). Za sad
 
 - **Pregled**: broj proizvoda i varijanti bez zalihe ili pri kraju.
 - **Proizvodi** (`/admin/proizvodi`): lista sa pretragom, pravljenje i izmena proizvoda (podaci, boje, slike, aktivan/istaknut), varijante sa zalihama, upsell i cross-sell, brisanje.
+- **Porudžbine** (`/admin/porudzbine`): lista sa filterom po statusu, pretragom i stranama, detalji porudžbine i promena statusa. Otkazivanje vraća komade na zalihu, oslobađa iskorišćen kupon i gasi nagradni kupon dobijen za tu porudžbinu.
+
+Statusi porudžbine idu ovim redom: `NOVA` → `PLACENA` → `POSLATA` → `ISPORUCENA`, a pouzećem može odmah `NOVA` → `POSLATA`. Otkazati (`OTKAZANA`) može samo nova ili plaćena porudžbina. Isporučena i otkazana se više ne menjaju. Pravila su u `DOZVOLJENI_PRELAZI` u `src/lib/admin-porudzbine.ts`.
 
 Meni je u `src/components/admin/meni.ts`. Kad završiš svoju admin stranicu (porudžbine, kuponi, korisnici, analitika), tamo stavi `gotovo: true` i stavka postaje link. `Korisnici` i `Analitika` vidi samo `ADMIN`.
 
@@ -112,6 +115,8 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 | `POST /api/admin/products/[id]/variants` | nova varijanta `{ velicina, boja, zaliha }`, SKU se pravi sam |
 | `PATCH`, `DELETE /api/admin/variants/[id]` | izmena zalihe `{ zaliha }`, brisanje |
 | `PUT /api/admin/products/[id]/links` | povezani proizvodi `{ upsell: [id], crossSell: [id] }` |
+| `GET /api/admin/orders?status=&q=&page=` | porudžbine, 20 po strani; `meta.poStatusu` ima broj po statusu |
+| `GET`, `PATCH /api/admin/orders/[id]` | porudžbina sa stavkama, promena statusa `{ status }` |
 | `POST /api/admin/upload` | slika (multipart polje `slika`, JPG/PNG/WebP do 5 MB) |
 
 ## Porudžbine i plaćanje
@@ -127,6 +132,15 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 3. Na plaćanju koristi test karticu `4242 4242 4242 4242`, bilo koji budući datum i bilo koji CVC.
 
 Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
+
+## Kuponi i popusti
+
+- Kupac upisuje kod u korpi ili na plaćanju. Popust se prikazuje odmah, a server ga ponovo proverava i računa pri slanju porudžbine (popust poslat sa klijenta se ne prima).
+- Vrste: procenat od cene proizvoda, fiksan iznos u dinarima i besplatna dostava. Uslovi: rok važenja, minimalan iznos, ukupan broj korišćenja i broj korišćenja po kupcu (po nalogu ili email-u).
+- Lojalnost: posle svake kupovine prijavljen kupac dobija lični kupon od 10% (jedno korišćenje, važi 60 dana). Vidi ga na stranici potvrde i može da ga iskoristi samo sa svog naloga.
+- Admin i menadžer na `/admin/kuponi` prave kupone i uključuju ili isključuju ih.
+- Demo kuponi iz seed-a: `DOBRODOSLI10` (10%), `STUDENT15` (15% od 2.000 RSD), `ZIMA500` (500 RSD od 3.000 RSD), `DOSTAVA` (besplatna dostava).
+- API: `POST /api/kuponi/provera` (proverava kod za korpu, ništa ne troši), `GET`/`POST /api/admin/kuponi`, `PATCH /api/admin/kuponi/[id]`. Porudžbina prima opcioni `kuponKod`.
 
 ## Chatbot
 

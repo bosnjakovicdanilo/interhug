@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui";
 import { pregledKataloga } from "@/lib/admin-katalog";
+import { brojNovihPorudzbina } from "@/lib/admin-porudzbine";
 import { zahtevajUlogu } from "@/lib/auth";
 
 export const instant = false;
 
 export default async function AdminPregledPage() {
   const korisnik = await zahtevajUlogu("/admin", "ADMIN", "MENADZER");
-  const p = await pregledKataloga();
+  const [p, nove] = await Promise.all([pregledKataloga(), brojNovihPorudzbina()]);
 
   const kartice = [
+    { naziv: "Nove porudžbine", vrednost: nove, opis: "čekaju obradu", href: "/admin/porudzbine?status=NOVA" },
     { naziv: "Aktivnih proizvoda", vrednost: p.aktivnih, opis: `od ukupno ${p.ukupno}`, href: "/admin/proizvodi?status=aktivni" },
     { naziv: "Istaknuto na početnoj", vrednost: p.istaknutih, opis: "aktivni i istaknuti", href: "/admin/proizvodi" },
     { naziv: "Varijanti bez zalihe", vrednost: p.nemaNaStanju, opis: "zaliha je 0", href: "/admin/proizvodi" },
@@ -20,10 +22,10 @@ export default async function AdminPregledPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-black uppercase leading-none sm:text-4xl">Zdravo, {korisnik.ime}</h1>
-        <p className="mt-2 text-carbon/70">Pregled kataloga prodavnice. Porudžbine, kuponi i analitika stižu uskoro.</p>
+        <p className="mt-2 text-carbon/70">Pregled prodavnice. Kuponi i analitika stižu uskoro.</p>
       </div>
 
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {kartice.map((k) => (
           <li key={k.naziv}>
             <Link href={k.href} className="block h-full rounded-2xl bg-snow p-5 transition hover:-translate-y-0.5 hover:shadow-md">

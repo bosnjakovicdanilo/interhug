@@ -4,10 +4,14 @@ import { useEffect } from "react";
 import { ButtonLink } from "@/components/ui";
 import { formatCena } from "@/lib/format";
 import { useKorpa } from "./CartProvider";
+import { PoljeKupona } from "./PoljeKupona";
 import { StavkaKorpe } from "./StavkaKorpe";
+import { useKupon } from "./useKupon";
 
 export function KorpaStranica() {
   const { stavke, ucitano, osvezi, ukupno, brojStavki, isprazni, proverava } = useKorpa();
+  const kupon = useKupon();
+  const popust = kupon.vazi?.popust ?? 0;
 
   // Provera cena i zaliha pri otvaranju stranice.
   useEffect(() => {
@@ -48,16 +52,24 @@ export function KorpaStranica() {
             <dt className="text-carbon/70">Proizvodi ({brojStavki})</dt>
             <dd className="font-bold">{formatCena(ukupno)}</dd>
           </div>
+          {popust > 0 && (
+            <div className="flex justify-between text-wine">
+              <dt>Popust ({kupon.vazi?.kod})</dt>
+              <dd className="font-bold">−{formatCena(popust)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
             <dt className="text-carbon/70">Dostava</dt>
-            <dd className="text-right text-sm text-carbon/70">Računa se na plaćanju</dd>
+            <dd className="text-right text-sm text-carbon/70">
+              {kupon.vazi?.tip === "BESPLATNA_DOSTAVA" ? "Besplatna" : "Računa se na plaćanju"}
+            </dd>
           </div>
         </dl>
-        {/* Kupon: zadatak 23 */}
+        <PoljeKupona kupon={kupon} />
         <div className="flex items-baseline justify-between border-t border-carbon/10 pt-4">
           <span className="font-bold">Međuzbir</span>
           <span className="text-2xl font-black" aria-live="polite">
-            {formatCena(ukupno)}
+            {formatCena(Math.max(0, ukupno - popust))}
           </span>
         </div>
         <ButtonLink href="/placanje" punaSirina aria-disabled={!brojStavki} className={brojStavki ? "" : "pointer-events-none opacity-50"}>
