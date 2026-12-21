@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+  Interhug brend tema (zadatak 3), vrednosti iz Brand Guidelines.
+  Primarne boje: wine, crimson, carbon, snow.
+  Sekundarne boje su samo za akcente kolekcija i bedževe.
+  Primer: bg-wine, text-crimson, border-carbon/10, bg-pacific-cyan.
+*/
+@theme {
+  /* Primarne */
+  --color-wine: #7f1416; /* Dark Wine */
+  --color-crimson: #d31f3d; /* Classic Crimson */
+  --color-carbon: #171717; /* Carbon Black */
+  --color-snow: #fafafa; /* Bright Snow */
+
+  /* Pozadine iz prototipa (topli papir) */
+  --color-paper: #efe8dc;
+  --color-paper-dark: #e5dccc;
+
+  /* Sekundarne (parovi tamna / svetla) */
+  --color-dark-teal: #1b494e;
+  --color-pacific-cyan: #228796;
+  --color-pine-teal: #1f4b37;
+  --color-sea-green: #268c60;
+  --color-midnight-violet: #3c2746;
+  --color-velvet-orchid: #72388a;
+  --color-rosewood: #a4576f;
+  --color-old-rose: #de92a7;
+  --color-spicy-paprika: #df5d26;
+  --color-tangerine: #f7945d; /* Tangerine Dream */
+}
+
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-carbon);
+  --font-sans: var(--font-satoshi), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-carbon);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--color-wine);
+    color: var(--color-snow);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-crimson);
+    outline-offset: 2px;
+  }
+}
