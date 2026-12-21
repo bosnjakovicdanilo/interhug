@@ -23,3 +23,12 @@ export const PODACI_ZA_UPLATU = {
   sifraPlacanja: "289",
   svrha: "Uplata za porudžbinu",
 };
+
+// Status porudžbine kako ga vidi kupac (potvrda porudžbine i nalog).
+export const STATUS_PORUDZBINE = {
+  NOVA: { naziv: "Primljena", boja: "bg-pacific-cyan" },
+  PLACENA: { naziv: "Plaćena", boja: "bg-sea-green" },
+  POSLATA: { naziv: "Poslata", boja: "bg-velvet-orchid" },
+  ISPORUCENA: { naziv: "Isporučena", boja: "bg-pine-teal" },
+  OTKAZANA: { naziv: "Otkazana", boja: "bg-crimson" },
+} as const;
