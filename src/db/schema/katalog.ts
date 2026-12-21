@@ -21,6 +21,10 @@ export const velicinaEnum = pgEnum("velicina", [
   "L",
   "XL",
   "2XL",
+  // Dodaci: jedna veličina (kapa, ceger, šolja) i veličine čarapa
+  "UNI",
+  "36-40",
+  "41-46",
 ]);
 export const tipVezeEnum = pgEnum("tip_veze", ["UPSELL", "CROSS_SELL"]);
 
@@ -37,6 +41,8 @@ export const proizvod = pgTable(
   {
     id: uuid("id").primaryKey().defaultRandom(),
     slug: varchar("slug", { length: 160 }).notNull().unique(),
+    // Šifra iz kataloga, npr. „TEE 01“
+    sifra: varchar("sifra", { length: 20 }).notNull().unique(),
     naziv: varchar("naziv", { length: 150 }).notNull(),
     kratakOpis: varchar("kratak_opis", { length: 300 }).notNull(),
     opis: text("opis").notNull(),
@@ -48,6 +54,9 @@ export const proizvod = pgTable(
     kolekcija: varchar("kolekcija", { length: 100 }),
     slike: text("slike").array().notNull().default([]),
     boje: jsonb("boje").$type<BojaProizvoda[]>().notNull().default([]),
+    materijal: varchar("materijal", { length: 200 }),
+    // Istaknuti proizvodi idu na početnu stranicu
+    istaknut: boolean("istaknut").notNull().default(false),
     aktivan: boolean("aktivan").notNull().default(true),
     datumKreiranja: timestamp("datum_kreiranja").notNull().defaultNow(),
   },
