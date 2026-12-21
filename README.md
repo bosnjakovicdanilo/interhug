@@ -106,6 +106,7 @@ Na `/admin` ulaze samo `ADMIN` i `MENADZER` (test nalozi iz tabele gore). Za sad
 
 - **Pregled**: broj proizvoda i varijanti bez zalihe ili pri kraju.
 - **Proizvodi** (`/admin/proizvodi`): lista sa pretragom, pravljenje i izmena proizvoda (podaci, boje, slike, aktivan/istaknut), varijante sa zalihama, upsell i cross-sell, brisanje.
+- **Analitika** (`/admin/analitika`, samo `ADMIN`): prihod, broj porudžbina, prosečna korpa i prodati komadi (uz poređenje sa prethodnim periodom), prihod po danima i mesecima, najprodavaniji proizvodi, porudžbine po statusu i način plaćanja. Period 7, 30 ili 90 dana ili sve. Otkazane porudžbine se ne računaju u prihod. Grafikoni su `recharts`, a za probne podatke pokreni `npm run db:seed:porudzbine`.
 - **Porudžbine** (`/admin/porudzbine`): lista sa filterom po statusu, pretragom i stranama, detalji porudžbine i promena statusa. Otkazivanje vraća komade na zalihu, oslobađa iskorišćen kupon i gasi nagradni kupon dobijen za tu porudžbinu.
 
 Statusi porudžbine idu ovim redom: `NOVA` → `PLACENA` → `POSLATA` → `ISPORUCENA`, a pouzećem može odmah `NOVA` → `POSLATA`. Otkazati (`OTKAZANA`) može samo nova ili plaćena porudžbina. Isporučena i otkazana se više ne menjaju. Pravila su u `DOZVOLJENI_PRELAZI` u `src/lib/admin-porudzbine.ts`.
@@ -126,6 +127,7 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 | `PUT /api/admin/products/[id]/links` | povezani proizvodi `{ upsell: [id], crossSell: [id] }` |
 | `GET /api/admin/orders?status=&q=&page=` | porudžbine, 20 po strani; `meta.poStatusu` ima broj po statusu |
 | `GET`, `PATCH /api/admin/orders/[id]` | porudžbina sa stavkama, promena statusa `{ status }` |
+| `GET /api/admin/analytics?period=7\|30\|90\|sve` | analitika prodaje, samo `ADMIN` |
 | `POST /api/admin/upload` | slika (multipart polje `slika`, JPG/PNG/WebP do 5 MB) |
 
 ## Porudžbine i plaćanje
