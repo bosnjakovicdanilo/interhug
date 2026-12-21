@@ -109,6 +109,7 @@ export type PodaciPorudzbine = {
   kupac: PodaciKupca;
   metodPlacanja: MetodPlacanjaUnos;
   stavke: { varijantaId: string; kolicina: number }[];
+  kuponKod: string | null; // proverava se na serveru u src/lib/kuponi.ts
 };
 
 function obavezanTekst(v: unknown, naziv: string, maks: number): RezultatProvere<string> {
@@ -190,5 +191,13 @@ export function proveriPorudzbinu(telo: unknown): RezultatProvere<PodaciPorudzbi
     return { ok: false, poruka: `Najviše ${MAKS_KOLICINA_STAVKE} komada jedne stavke po porudžbini.` };
   }
 
-  return { ok: true, podaci: { kupac, metodPlacanja: metod as MetodPlacanjaUnos, stavke } };
+  let kuponKod: string | null = null;
+  if (t.kuponKod !== undefined && t.kuponKod !== null && t.kuponKod !== "") {
+    if (typeof t.kuponKod !== "string" || t.kuponKod.trim().length > 40) {
+      return { ok: false, poruka: "Kod kupona nije ispravan." };
+    }
+    kuponKod = t.kuponKod.trim().toUpperCase() || null;
+  }
+
+  return { ok: true, podaci: { kupac, metodPlacanja: metod as MetodPlacanjaUnos, stavke, kuponKod } };
 }

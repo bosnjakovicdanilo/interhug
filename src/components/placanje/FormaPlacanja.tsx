@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { useKorpa } from "@/components/korpa/CartProvider";
+import { PoljeKupona } from "@/components/korpa/PoljeKupona";
+import { useKupon } from "@/components/korpa/useKupon";
 import { Button, ButtonLink, Input } from "@/components/ui";
 import { formatCena } from "@/lib/format";
 import { CENA_DOSTAVE, NAZIV_METODA, OPIS_METODA } from "@/lib/placanje";
@@ -59,6 +61,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
   const router = useRouter();
   const { status, korisnik } = useAuth();
   const { stavke, ucitano, osvezi, proverava, isprazni } = useKorpa();
+  const kupon = useKupon();
   // Samo ono što je kupac sam upisao; prazna polja prijavljenom kupcu popunjavamo iz naloga.
   const [unos, setUnos] = useState<Partial<Polja>>({});
   const [metod, setMetod] = useState<Metod | null>(null);
@@ -82,7 +85,10 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
   const zaPorudzbinu = stavke.filter((s) => s.dostupno !== false && s.kolicina > 0);
   const nedostupne = stavke.filter((s) => s.dostupno === false);
   const medjuzbir = zaPorudzbinu.reduce((z, s) => z + s.cena * s.kolicina, 0);
-  const ukupno = medjuzbir + CENA_DOSTAVE;
+  // Popust je samo prikaz: server ga ponovo računa pri slanju porudžbine.
+  const popust = kupon.vazi?.popust ?? 0;
+  const dostava = kupon.vazi?.dostava ?? CENA_DOSTAVE;
+  const ukupno = Math.max(0, medjuzbir - popust) + dostava;
 
   function promeni(kljuc: keyof Polja, vrednost: string) {
     setUnos((u) => ({ ...u, [kljuc]: vrednost }));
@@ -124,6 +130,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
           },
           metodPlacanja: metod,
           stavke: zaPorudzbinu.map((s) => ({ varijantaId: s.varijantaId, kolicina: s.kolicina })),
+          kuponKod: kupon.vazi?.kod,
         }),
       });
       const telo = (await odgovor.json().catch(() => ({}))) as OdgovorGreske & {
@@ -151,6 +158,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
       // Porudžbina je napravljena i zalihe su rezervisane, pa korpa više nije potrebna,
       // i kad se plaća karticom: ako plaćanje ne uspe, ponovni pokušaj je na stranici potvrde.
       isprazni();
+      kupon.ukloni();
 
       if (metod === "KARTICA") {
         const r = await fetch(`/api/orders/${id}/kartica`, {
@@ -342,15 +350,21 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
         <Link href="/korpa" className="text-sm font-bold text-wine underline-offset-4 hover:underline">
           Izmeni korpu
         </Link>
-        {/* Kupon: zadatak 23 */}
+        <PoljeKupona kupon={kupon} />
         <dl className="flex flex-col gap-2 border-t border-carbon/10 pt-4">
           <div className="flex justify-between">
             <dt className="text-carbon/70">Međuzbir</dt>
             <dd className="font-bold">{formatCena(medjuzbir)}</dd>
           </div>
+          {popust > 0 && (
+            <div className="flex justify-between text-wine">
+              <dt>Popust ({kupon.vazi?.kod})</dt>
+              <dd className="font-bold">−{formatCena(popust)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
             <dt className="text-carbon/70">Dostava</dt>
-            <dd className="font-bold">{formatCena(CENA_DOSTAVE)}</dd>
+            <dd className="font-bold">{dostava === 0 ? "Besplatna" : formatCena(dostava)}</dd>
           </div>
         </dl>
         <div className="flex items-baseline justify-between border-t border-carbon/10 pt-4">
@@ -359,7 +373,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
             {formatCena(ukupno)}
           </span>
         </div>
-        <Button type="submit" punaSirina disabled={salje || proverava || !zaPorudzbinu.length}>
+        <Button type="submit" punaSirina disabled={salje || proverava || kupon.proverava || !zaPorudzbinu.length}>
           {salje ? "Šaljem…" : metod === "KARTICA" ? "Nastavi na plaćanje karticom" : "Poruči"}
         </Button>
         <p className="text-xs text-carbon/60">Cene i zalihe se još jednom proveravaju pri slanju porudžbine.</p>

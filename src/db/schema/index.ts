@@ -2,3 +2,4 @@
 export * from "./korisnici";
 export * from "./katalog";
 export * from "./porudzbine";
+export * from "./kuponi";

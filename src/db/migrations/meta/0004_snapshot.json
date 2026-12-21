@@ -1,0 +1,1309 @@
+{
+  "id": "2f221dd4-944d-45aa-b8ff-9c9082fa5e94",
+  "prevId": "bcecff15-73c7-4887-b2b8-469dc59d6554",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.korisnik": {
+      "name": "korisnik",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ime": {
+          "name": "ime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prezime": {
+          "name": "prezime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lozinka_hes": {
+          "name": "lozinka_hes",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uloga": {
+          "name": "uloga",
+          "type": "uloga",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'KUPAC'"
+        },
+        "aktivan": {
+          "name": "aktivan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "datum_kreiranja": {
+          "name": "datum_kreiranja",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "korisnik_email_unique": {
+          "name": "korisnik_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kategorija": {
+      "name": "kategorija",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slug": {
+          "name": "slug",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "kategorija_slug_unique": {
+          "name": "kategorija_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.proizvod": {
+      "name": "proizvod",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kratak_opis": {
+          "name": "kratak_opis",
+          "type": "varchar(300)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cena": {
+          "name": "cena",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kategorija_id": {
+          "name": "kategorija_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kolekcija": {
+          "name": "kolekcija",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "slike": {
+          "name": "slike",
+          "type": "text[]",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'"
+        },
+        "boje": {
+          "name": "boje",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "materijal": {
+          "name": "materijal",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "istaknut": {
+          "name": "istaknut",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "aktivan": {
+          "name": "aktivan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "datum_kreiranja": {
+          "name": "datum_kreiranja",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "proizvod_kategorija_idx": {
+          "name": "proizvod_kategorija_idx",
+          "columns": [
+            {
+              "expression": "kategorija_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "proizvod_kategorija_id_kategorija_id_fk": {
+          "name": "proizvod_kategorija_id_kategorija_id_fk",
+          "tableFrom": "proizvod",
+          "tableTo": "kategorija",
+          "columnsFrom": [
+            "kategorija_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "proizvod_slug_unique": {
+          "name": "proizvod_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "slug"
+          ]
+        },
+        "proizvod_sifra_unique": {
+          "name": "proizvod_sifra_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sifra"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "proizvod_cena_pozitivna": {
+          "name": "proizvod_cena_pozitivna",
+          "value": "\"proizvod\".\"cena\" > 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.proizvod_veza": {
+      "name": "proizvod_veza",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "proizvod_id": {
+          "name": "proizvod_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "povezan_id": {
+          "name": "povezan_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tip": {
+          "name": "tip",
+          "type": "tip_veze",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "proizvod_veza_proizvod_id_proizvod_id_fk": {
+          "name": "proizvod_veza_proizvod_id_proizvod_id_fk",
+          "tableFrom": "proizvod_veza",
+          "tableTo": "proizvod",
+          "columnsFrom": [
+            "proizvod_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "proizvod_veza_povezan_id_proizvod_id_fk": {
+          "name": "proizvod_veza_povezan_id_proizvod_id_fk",
+          "tableFrom": "proizvod_veza",
+          "tableTo": "proizvod",
+          "columnsFrom": [
+            "povezan_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "proizvod_veza_jedinstvena": {
+          "name": "proizvod_veza_jedinstvena",
+          "nullsNotDistinct": false,
+          "columns": [
+            "proizvod_id",
+            "povezan_id",
+            "tip"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "proizvod_veza_ne_sa_sobom": {
+          "name": "proizvod_veza_ne_sa_sobom",
+          "value": "\"proizvod_veza\".\"proizvod_id\" <> \"proizvod_veza\".\"povezan_id\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.varijanta": {
+      "name": "varijanta",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "proizvod_id": {
+          "name": "proizvod_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "velicina": {
+          "name": "velicina",
+          "type": "velicina",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "boja": {
+          "name": "boja",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "zaliha": {
+          "name": "zaliha",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "sku": {
+          "name": "sku",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "varijanta_proizvod_id_proizvod_id_fk": {
+          "name": "varijanta_proizvod_id_proizvod_id_fk",
+          "tableFrom": "varijanta",
+          "tableTo": "proizvod",
+          "columnsFrom": [
+            "proizvod_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "varijanta_sku_unique": {
+          "name": "varijanta_sku_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "sku"
+          ]
+        },
+        "varijanta_proizvod_velicina_boja": {
+          "name": "varijanta_proizvod_velicina_boja",
+          "nullsNotDistinct": false,
+          "columns": [
+            "proizvod_id",
+            "velicina",
+            "boja"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "varijanta_zaliha_nenegativna": {
+          "name": "varijanta_zaliha_nenegativna",
+          "value": "\"varijanta\".\"zaliha\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.porudzbina": {
+      "name": "porudzbina",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "broj": {
+          "name": "broj",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'IH-' || to_char(now(), 'YYYY') || '-' || lpad(nextval('porudzbina_broj_seq')::text, 6, '0')"
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "token_gosta_hes": {
+          "name": "token_gosta_hes",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ime": {
+          "name": "ime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prezime": {
+          "name": "prezime",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "telefon": {
+          "name": "telefon",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "adresa": {
+          "name": "adresa",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grad": {
+          "name": "grad",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "postanski_broj": {
+          "name": "postanski_broj",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "napomena": {
+          "name": "napomena",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "metod_placanja": {
+          "name": "metod_placanja",
+          "type": "metod_placanja",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "status_porudzbine",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'NOVA'"
+        },
+        "medjuzbir": {
+          "name": "medjuzbir",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "popust": {
+          "name": "popust",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "dostava": {
+          "name": "dostava",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ukupno": {
+          "name": "ukupno",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kupon_id": {
+          "name": "kupon_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kupon_kod": {
+          "name": "kupon_kod",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "datum_kreiranja": {
+          "name": "datum_kreiranja",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "datum_azuriranja": {
+          "name": "datum_azuriranja",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "porudzbina_korisnik_idx": {
+          "name": "porudzbina_korisnik_idx",
+          "columns": [
+            {
+              "expression": "korisnik_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "porudzbina_status_idx": {
+          "name": "porudzbina_status_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "porudzbina_datum_idx": {
+          "name": "porudzbina_datum_idx",
+          "columns": [
+            {
+              "expression": "datum_kreiranja",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "porudzbina_korisnik_id_korisnik_id_fk": {
+          "name": "porudzbina_korisnik_id_korisnik_id_fk",
+          "tableFrom": "porudzbina",
+          "tableTo": "korisnik",
+          "columnsFrom": [
+            "korisnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "porudzbina_kupon_id_kupon_id_fk": {
+          "name": "porudzbina_kupon_id_kupon_id_fk",
+          "tableFrom": "porudzbina",
+          "tableTo": "kupon",
+          "columnsFrom": [
+            "kupon_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "porudzbina_broj_unique": {
+          "name": "porudzbina_broj_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "broj"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "porudzbina_ukupno_nenegativno": {
+          "name": "porudzbina_ukupno_nenegativno",
+          "value": "\"porudzbina\".\"ukupno\" >= 0"
+        },
+        "porudzbina_iznosi_nenegativni": {
+          "name": "porudzbina_iznosi_nenegativni",
+          "value": "\"porudzbina\".\"medjuzbir\" >= 0 and \"porudzbina\".\"popust\" >= 0 and \"porudzbina\".\"dostava\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.stavka_porudzbine": {
+      "name": "stavka_porudzbine",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "porudzbina_id": {
+          "name": "porudzbina_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "varijanta_id": {
+          "name": "varijanta_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proizvod_id": {
+          "name": "proizvod_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "proizvod_slug": {
+          "name": "proizvod_slug",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "naziv": {
+          "name": "naziv",
+          "type": "varchar(150)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sifra": {
+          "name": "sifra",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sku": {
+          "name": "sku",
+          "type": "varchar(60)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "velicina": {
+          "name": "velicina",
+          "type": "varchar(10)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "boja": {
+          "name": "boja",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "slika": {
+          "name": "slika",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cena_po_komadu": {
+          "name": "cena_po_komadu",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kolicina": {
+          "name": "kolicina",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ukupno": {
+          "name": "ukupno",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "stavka_porudzbina_idx": {
+          "name": "stavka_porudzbina_idx",
+          "columns": [
+            {
+              "expression": "porudzbina_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "stavka_proizvod_idx": {
+          "name": "stavka_proizvod_idx",
+          "columns": [
+            {
+              "expression": "proizvod_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "stavka_porudzbine_porudzbina_id_porudzbina_id_fk": {
+          "name": "stavka_porudzbine_porudzbina_id_porudzbina_id_fk",
+          "tableFrom": "stavka_porudzbine",
+          "tableTo": "porudzbina",
+          "columnsFrom": [
+            "porudzbina_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "stavka_porudzbine_varijanta_id_varijanta_id_fk": {
+          "name": "stavka_porudzbine_varijanta_id_varijanta_id_fk",
+          "tableFrom": "stavka_porudzbine",
+          "tableTo": "varijanta",
+          "columnsFrom": [
+            "varijanta_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "stavka_porudzbine_proizvod_id_proizvod_id_fk": {
+          "name": "stavka_porudzbine_proizvod_id_proizvod_id_fk",
+          "tableFrom": "stavka_porudzbine",
+          "tableTo": "proizvod",
+          "columnsFrom": [
+            "proizvod_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "stavka_kolicina_pozitivna": {
+          "name": "stavka_kolicina_pozitivna",
+          "value": "\"stavka_porudzbine\".\"kolicina\" > 0"
+        },
+        "stavka_cena_nenegativna": {
+          "name": "stavka_cena_nenegativna",
+          "value": "\"stavka_porudzbine\".\"cena_po_komadu\" >= 0 and \"stavka_porudzbine\".\"ukupno\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.iskoriscenje_kupona": {
+      "name": "iskoriscenje_kupona",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kupon_id": {
+          "name": "kupon_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "porudzbina_id": {
+          "name": "porudzbina_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "datum": {
+          "name": "datum",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "iskoriscenje_kupon_idx": {
+          "name": "iskoriscenje_kupon_idx",
+          "columns": [
+            {
+              "expression": "kupon_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "iskoriscenje_korisnik_idx": {
+          "name": "iskoriscenje_korisnik_idx",
+          "columns": [
+            {
+              "expression": "korisnik_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "iskoriscenje_kupona_kupon_id_kupon_id_fk": {
+          "name": "iskoriscenje_kupona_kupon_id_kupon_id_fk",
+          "tableFrom": "iskoriscenje_kupona",
+          "tableTo": "kupon",
+          "columnsFrom": [
+            "kupon_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "iskoriscenje_kupona_porudzbina_id_porudzbina_id_fk": {
+          "name": "iskoriscenje_kupona_porudzbina_id_porudzbina_id_fk",
+          "tableFrom": "iskoriscenje_kupona",
+          "tableTo": "porudzbina",
+          "columnsFrom": [
+            "porudzbina_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "iskoriscenje_kupona_korisnik_id_korisnik_id_fk": {
+          "name": "iskoriscenje_kupona_korisnik_id_korisnik_id_fk",
+          "tableFrom": "iskoriscenje_kupona",
+          "tableTo": "korisnik",
+          "columnsFrom": [
+            "korisnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "iskoriscenje_jednom_po_porudzbini": {
+          "name": "iskoriscenje_jednom_po_porudzbini",
+          "nullsNotDistinct": false,
+          "columns": [
+            "porudzbina_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.kupon": {
+      "name": "kupon",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kod": {
+          "name": "kod",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "opis": {
+          "name": "opis",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tip": {
+          "name": "tip",
+          "type": "tip_kupona",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "vrednost": {
+          "name": "vrednost",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "min_iznos_porudzbine": {
+          "name": "min_iznos_porudzbine",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "vazi_od": {
+          "name": "vazi_od",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "vazi_do": {
+          "name": "vazi_do",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "max_koriscenja": {
+          "name": "max_koriscenja",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "broj_koriscenja": {
+          "name": "broj_koriscenja",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "max_po_korisniku": {
+          "name": "max_po_korisniku",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "korisnik_id": {
+          "name": "korisnik_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "aktivan": {
+          "name": "aktivan",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "iz_porudzbine_id": {
+          "name": "iz_porudzbine_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kreirao_id": {
+          "name": "kreirao_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "datum_kreiranja": {
+          "name": "datum_kreiranja",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "kupon_korisnik_idx": {
+          "name": "kupon_korisnik_idx",
+          "columns": [
+            {
+              "expression": "korisnik_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "kupon_iz_porudzbine_idx": {
+          "name": "kupon_iz_porudzbine_idx",
+          "columns": [
+            {
+              "expression": "iz_porudzbine_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "kupon_korisnik_id_korisnik_id_fk": {
+          "name": "kupon_korisnik_id_korisnik_id_fk",
+          "tableFrom": "kupon",
+          "tableTo": "korisnik",
+          "columnsFrom": [
+            "korisnik_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "kupon_iz_porudzbine_id_porudzbina_id_fk": {
+          "name": "kupon_iz_porudzbine_id_porudzbina_id_fk",
+          "tableFrom": "kupon",
+          "tableTo": "porudzbina",
+          "columnsFrom": [
+            "iz_porudzbine_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        },
+        "kupon_kreirao_id_korisnik_id_fk": {
+          "name": "kupon_kreirao_id_korisnik_id_fk",
+          "tableFrom": "kupon",
+          "tableTo": "korisnik",
+          "columnsFrom": [
+            "kreirao_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "kupon_kod_unique": {
+          "name": "kupon_kod_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "kod"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "kupon_kod_velika_slova": {
+          "name": "kupon_kod_velika_slova",
+          "value": "\"kupon\".\"kod\" = upper(\"kupon\".\"kod\")"
+        },
+        "kupon_vrednost_ispravna": {
+          "name": "kupon_vrednost_ispravna",
+          "value": "(\"kupon\".\"tip\" = 'PROCENAT' and \"kupon\".\"vrednost\" between 1 and 100)\n        or (\"kupon\".\"tip\" = 'IZNOS' and \"kupon\".\"vrednost\" > 0)\n        or (\"kupon\".\"tip\" = 'BESPLATNA_DOSTAVA' and \"kupon\".\"vrednost\" = 0)"
+        },
+        "kupon_min_iznos_nenegativan": {
+          "name": "kupon_min_iznos_nenegativan",
+          "value": "\"kupon\".\"min_iznos_porudzbine\" >= 0"
+        },
+        "kupon_limit_pozitivan": {
+          "name": "kupon_limit_pozitivan",
+          "value": "\"kupon\".\"max_koriscenja\" is null or \"kupon\".\"max_koriscenja\" > 0"
+        },
+        "kupon_limit_po_korisniku_pozitivan": {
+          "name": "kupon_limit_po_korisniku_pozitivan",
+          "value": "\"kupon\".\"max_po_korisniku\" is null or \"kupon\".\"max_po_korisniku\" > 0"
+        },
+        "kupon_broj_koriscenja_u_limitu": {
+          "name": "kupon_broj_koriscenja_u_limitu",
+          "value": "\"kupon\".\"broj_koriscenja\" >= 0 and (\"kupon\".\"max_koriscenja\" is null or \"kupon\".\"broj_koriscenja\" <= \"kupon\".\"max_koriscenja\")"
+        },
+        "kupon_datumi": {
+          "name": "kupon_datumi",
+          "value": "\"kupon\".\"vazi_od\" is null or \"kupon\".\"vazi_do\" is null or \"kupon\".\"vazi_od\" < \"kupon\".\"vazi_do\""
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {
+    "public.uloga": {
+      "name": "uloga",
+      "schema": "public",
+      "values": [
+        "ADMIN",
+        "MENADZER",
+        "KUPAC"
+      ]
+    },
+    "public.tip_veze": {
+      "name": "tip_veze",
+      "schema": "public",
+      "values": [
+        "UPSELL",
+        "CROSS_SELL"
+      ]
+    },
+    "public.velicina": {
+      "name": "velicina",
+      "schema": "public",
+      "values": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "UNI",
+        "36-40",
+        "41-46"
+      ]
+    },
+    "public.metod_placanja": {
+      "name": "metod_placanja",
+      "schema": "public",
+      "values": [
+        "POUZECEM",
+        "KARTICA",
+        "UPLATNICA"
+      ]
+    },
+    "public.status_porudzbine": {
+      "name": "status_porudzbine",
+      "schema": "public",
+      "values": [
+        "NOVA",
+        "PLACENA",
+        "POSLATA",
+        "ISPORUCENA",
+        "OTKAZANA"
+      ]
+    },
+    "public.tip_kupona": {
+      "name": "tip_kupona",
+      "schema": "public",
+      "values": [
+        "PROCENAT",
+        "IZNOS",
+        "BESPLATNA_DOSTAVA"
+      ]
+    }
+  },
+  "schemas": {},
+  "sequences": {
+    "public.porudzbina_broj_seq": {
+      "name": "porudzbina_broj_seq",
+      "schema": "public",
+      "increment": "1",
+      "startWith": "1",
+      "minValue": "1",
+      "maxValue": "9223372036854775807",
+      "cache": "1",
+      "cycle": false
+    }
+  },
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -128,6 +128,15 @@ Admin API (sve traži prijavu kao `ADMIN` ili `MENADZER`, inače 401/403):
 
 Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje kad se kupac vrati sa Stripe-a (bez webhooka). Ako kupac odustane, porudžbina ostaje „Primljena“, roba ostaje rezervisana, a na stranici potvrde može ponovo da plati.
 
+## Kuponi i popusti
+
+- Kupac upisuje kod u korpi ili na plaćanju. Popust se prikazuje odmah, a server ga ponovo proverava i računa pri slanju porudžbine (popust poslat sa klijenta se ne prima).
+- Vrste: procenat od cene proizvoda, fiksan iznos u dinarima i besplatna dostava. Uslovi: rok važenja, minimalan iznos, ukupan broj korišćenja i broj korišćenja po kupcu (po nalogu ili email-u).
+- Lojalnost: posle svake kupovine prijavljen kupac dobija lični kupon od 10% (jedno korišćenje, važi 60 dana). Vidi ga na stranici potvrde i može da ga iskoristi samo sa svog naloga.
+- Admin i menadžer na `/admin/kuponi` prave kupone i uključuju ili isključuju ih.
+- Demo kuponi iz seed-a: `DOBRODOSLI10` (10%), `STUDENT15` (15% od 2.000 RSD), `ZIMA500` (500 RSD od 3.000 RSD), `DOSTAVA` (besplatna dostava).
+- API: `POST /api/kuponi/provera` (proverava kod za korpu, ništa ne troši), `GET`/`POST /api/admin/kuponi`, `PATCH /api/admin/kuponi/[id]`. Porudžbina prima opcioni `kuponKod`.
+
 ## Chatbot
 
 Sopstvena implementacija, bez plaćenog API-ja. Dugme je dole desno na svim stranicama prodavnice (`src/app/(shop)/layout.tsx`).
