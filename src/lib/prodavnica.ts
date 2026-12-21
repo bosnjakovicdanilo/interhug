@@ -1,0 +1,54 @@
+// Filteri prodavnice u URL-u (zadatak 15). Fajl ne uvozi bazu, pa sme i u klijentske komponente.
+// Nazivi parametara su isti kao za GET /api/products:
+//   /prodavnica/majice?velicina=M,L&boja=crna&cenaDo=3000&sort=cena-rastuce
+import type { Sortiranje } from "@/lib/katalog";
+
+export type StanjeFiltera = {
+  velicine: string[];
+  boje: string[]; // mala slova bez kvačica: „Bež“ -> „bez“
+  cenaOd?: number;
+  cenaDo?: number;
+  sort: Sortiranje;
+};
+
+export type OpcijaBoje = { vrednost: string; naziv: string; hex: string };
+
+export type OpcijeFiltera = {
+  velicine: string[];
+  boje: OpcijaBoje[];
+  cena: { min: number; max: number } | null;
+};
+
+export const PRAZNI_FILTERI: StanjeFiltera = { velicine: [], boje: [], sort: "preporuceno" };
+
+export const OPCIJE_SORTIRANJA: { vrednost: Sortiranje; naziv: string }[] = [
+  { vrednost: "preporuceno", naziv: "Preporučeno" },
+  { vrednost: "najnovije", naziv: "Najnovije" },
+  { vrednost: "cena-rastuce", naziv: "Cena: rastuće" },
+  { vrednost: "cena-opadajuce", naziv: "Cena: opadajuće" },
+  { vrednost: "naziv", naziv: "Naziv: A–Š" },
+];
+
+export function brojAktivnih(f: StanjeFiltera) {
+  const cena = f.cenaOd !== undefined || f.cenaDo !== undefined ? 1 : 0;
+  return f.velicine.length + f.boje.length + cena;
+}
+
+export function linkProdavnice(kategorija: string | undefined, f: StanjeFiltera, strana = 1) {
+  const lista = (vrednosti: string[]) => vrednosti.map(encodeURIComponent).join(",");
+  const delovi: string[] = [];
+  if (f.velicine.length) delovi.push(`velicina=${lista(f.velicine)}`);
+  if (f.boje.length) delovi.push(`boja=${lista(f.boje)}`);
+  if (f.cenaOd !== undefined) delovi.push(`cenaOd=${f.cenaOd}`);
+  if (f.cenaDo !== undefined) delovi.push(`cenaDo=${f.cenaDo}`);
+  if (f.sort !== "preporuceno") delovi.push(`sort=${f.sort}`);
+  if (strana > 1) delovi.push(`page=${strana}`);
+
+  const putanja = kategorija ? `/prodavnica/${encodeURIComponent(kategorija)}` : "/prodavnica";
+  return delovi.length ? `${putanja}?${delovi.join("&")}` : putanja;
+}
+
+// 1 proizvod, 2 proizvoda, 11 proizvoda, 21 proizvod
+export function brojProizvoda(n: number) {
+  return `${n} ${n % 10 === 1 && n % 100 !== 11 ? "proizvod" : "proizvoda"}`;
+}

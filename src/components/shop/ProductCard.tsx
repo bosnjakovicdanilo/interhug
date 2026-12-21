@@ -16,6 +16,7 @@ export type ProductCardProizvod = {
   kolekcija?: string; // npr. "TEE 01"
   podnaslov?: string; // npr. "Unisex majica"
   novo?: boolean;
+  rasprodato?: boolean;
   prosecnaOcena?: number;
   brojRecenzija?: number;
 };
@@ -38,16 +39,23 @@ export function ProductCard({ proizvod, wished = false, onToggleWish }: ProductC
             alt={proizvod.naziv}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-contain p-4 transition duration-500 group-hover:scale-105"
+            className={`transition duration-500 group-hover:scale-105 ${
+              proizvod.slika.endsWith(".svg") ? "object-contain p-4" : "object-cover"
+            }`}
           />
           {proizvod.kolekcija && <Badge className="absolute left-3 top-3">{proizvod.kolekcija}</Badge>}
-          {proizvod.novo && (
+          {proizvod.rasprodato && (
+            <Badge ton="carbon" className="absolute bottom-3 left-3">
+              Rasprodato
+            </Badge>
+          )}
+          {proizvod.novo && !proizvod.rasprodato && (
             <Badge ton="crimson" className="absolute bottom-3 left-3">
               Novo
             </Badge>
           )}
         </div>
-        <div className="flex justify-between gap-3 px-0.5 pt-3.5">
+        <div className="flex flex-col gap-1 px-0.5 pt-3.5 sm:flex-row sm:justify-between sm:gap-3">
           <div>
             <h3 className="text-base font-bold leading-tight">{proizvod.naziv}</h3>
             {proizvod.podnaslov && <p className="text-sm text-carbon/60">{proizvod.podnaslov}</p>}
