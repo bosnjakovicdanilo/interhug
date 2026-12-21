@@ -5,6 +5,7 @@ import Link from "next/link";
 import { RiHeart3Fill, RiHeart3Line } from "@remixicon/react";
 import { Badge } from "@/components/ui/Badge";
 import { RatingStars } from "@/components/ui/RatingStars";
+import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
 import { formatCena } from "@/lib/format";
 
 // Samo polja koja kartici trebaju. Pun model proizvoda je u Nikolinom db/schema/katalog.ts (zadatak 4).
@@ -23,7 +24,8 @@ export type ProductCardProizvod = {
 
 type ProductCardProps = {
   proizvod: ProductCardProizvod;
-  wished?: boolean; // lista želja, Tamarin zadatak 24
+  // Lista želja (zadatak 24): bez ovih props-a kartica sama koristi listu želja prijavljenog kupca.
+  wished?: boolean;
   onToggleWish?: (slug: string) => void;
 };
 
@@ -69,7 +71,10 @@ export function ProductCard({ proizvod, wished = false, onToggleWish }: ProductC
         </div>
       </Link>
 
-      {onToggleWish && (
+      {/* Bez onToggleWish srce samo radi sa listom želja prijavljenog kupca (zadatak 24) */}
+      {!onToggleWish ? (
+        <DugmeListaZelja slug={proizvod.slug} className="absolute right-2.5 top-2.5" />
+      ) : (
         <button
           type="button"
           onClick={() => onToggleWish(proizvod.slug)}

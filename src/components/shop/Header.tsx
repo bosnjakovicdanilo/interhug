@@ -9,6 +9,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { MeniNaloga, stavkeNaloga } from "@/components/auth/MeniNaloga";
 import { useKorpa } from "@/components/korpa/CartProvider";
 import { KorpaDrawer } from "@/components/korpa/KorpaDrawer";
+import { useListaZelja } from "@/components/listaZelja/ListaZeljaProvider";
 import { Drawer } from "@/components/ui/Drawer";
 
 const navigacija = [
@@ -51,6 +52,7 @@ export function Header() {
   const { korisnik, odjava } = useAuth();
   const router = useRouter();
   const korpa = useKorpa();
+  const zelje = useListaZelja();
 
   // Stavke naloga u mobilnom meniju zavise od toga ko je prijavljen (zadatak 12).
   const nalogStavke = korisnik ? stavkeNaloga(korisnik.uloga) : [{ href: "/prijava", naziv: "Prijava" }];
@@ -84,8 +86,13 @@ export function Header() {
               <MeniNaloga className={ikonica} />
             </Suspense>
           </div>
-          <Link href="/lista-zelja" className={ikonica} aria-label="Lista želja">
+          <Link href="/lista-zelja" className={ikonica} aria-label={zelje.broj ? `Lista želja, ${zelje.broj}` : "Lista želja"}>
             <RiHeart3Line className="size-[22px]" />
+            {zelje.broj > 0 && (
+              <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-crimson px-1 text-[11px] font-bold leading-[18px] text-snow">
+                {zelje.broj > 99 ? "99+" : zelje.broj}
+              </span>
+            )}
           </Link>
           {/* Korpa (zadatak 19): otvara drawer, brojač se vidi tek kad se korpa učita */}
           <button
