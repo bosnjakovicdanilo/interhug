@@ -22,7 +22,7 @@ export default async function AdminPregledPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="text-3xl font-black uppercase leading-none sm:text-4xl">Zdravo, {korisnik.ime}</h1>
-        <p className="mt-2 text-carbon/70">Pregled prodavnice. Kuponi i analitika stižu uskoro.</p>
+        <p className="mt-2 text-carbon/70">Pregled porudžbina, proizvoda i zaliha.</p>
       </div>
 
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
