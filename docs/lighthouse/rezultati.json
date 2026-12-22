@@ -1,6 +1,6 @@
 {
-  "datum": "2026-12-21T22:46:05.803Z",
-  "ponavljanja": 5,
+  "datum": "2026-12-22T16:25:08.642Z",
+  "ponavljanja": 3,
   "lighthouse": "13.9.1",
   "pre": {
     "pocetna-mobilni": {
@@ -8,9 +8,9 @@
       "pristupacnost": 96,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 911,
+      "FCPms": 913,
       "LCPms": 1441,
-      "TBTms": 115,
+      "TBTms": 108,
       "CLS": 0,
       "tezinaKB": 403
     },
@@ -20,7 +20,7 @@
       "dobrePrakse": 100,
       "seo": 100,
       "FCPms": 250,
-      "LCPms": 332,
+      "LCPms": 333,
       "TBTms": 0,
       "CLS": 0,
       "tezinaKB": 447
@@ -30,112 +30,112 @@
       "pristupacnost": 95,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 909,
-      "LCPms": 2674,
-      "TBTms": 100,
+      "FCPms": 910,
+      "LCPms": 2665,
+      "TBTms": 108,
       "CLS": 0,
-      "tezinaKB": 422
+      "tezinaKB": 421
     },
     "prodavnica-desktop": {
       "performanse": 100,
       "pristupacnost": 95,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 249,
-      "LCPms": 608,
-      "TBTms": 0,
+      "FCPms": 251,
+      "LCPms": 618,
+      "TBTms": 1,
       "CLS": 0,
       "tezinaKB": 422
     },
     "proizvod-mobilni": {
-      "performanse": 91,
+      "performanse": 90,
       "pristupacnost": 96,
       "dobrePrakse": 100,
       "seo": 91,
-      "FCPms": 909,
-      "LCPms": 2037,
-      "TBTms": 104,
+      "FCPms": 911,
+      "LCPms": 2042,
+      "TBTms": 138,
       "CLS": 0.179,
       "tezinaKB": 359
     },
     "proizvod-desktop": {
-      "performanse": 100,
+      "performanse": 94,
       "pristupacnost": 96,
       "dobrePrakse": 100,
       "seo": 91,
-      "FCPms": 250,
-      "LCPms": 560,
+      "FCPms": 249,
+      "LCPms": 454,
       "TBTms": 0,
-      "CLS": 0,
+      "CLS": 0.153,
       "tezinaKB": 355
     }
   },
   "posle": {
     "pocetna-mobilni": {
-      "performanse": 99,
+      "performanse": 100,
       "pristupacnost": 100,
-      "dobrePrakse": 100,
+      "dobrePrakse": 77,
       "seo": 100,
-      "FCPms": 908,
-      "LCPms": 1210,
-      "TBTms": 118,
+      "FCPms": 911,
+      "LCPms": 1436,
+      "TBTms": 86,
       "CLS": 0,
-      "tezinaKB": 391
+      "tezinaKB": 1993
     },
     "pocetna-desktop": {
       "performanse": 100,
       "pristupacnost": 100,
-      "dobrePrakse": 100,
+      "dobrePrakse": 77,
       "seo": 100,
-      "FCPms": 250,
-      "LCPms": 310,
-      "TBTms": 0,
+      "FCPms": 251,
+      "LCPms": 351,
+      "TBTms": 2,
       "CLS": 0,
-      "tezinaKB": 400
+      "tezinaKB": 1922
     },
     "prodavnica-mobilni": {
-      "performanse": 96,
+      "performanse": 95,
       "pristupacnost": 100,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 908,
-      "LCPms": 2674,
-      "TBTms": 108,
+      "FCPms": 909,
+      "LCPms": 2735,
+      "TBTms": 120,
       "CLS": 0,
-      "tezinaKB": 411
+      "tezinaKB": 478
     },
     "prodavnica-desktop": {
       "performanse": 100,
       "pristupacnost": 100,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 248,
-      "LCPms": 557,
+      "FCPms": 249,
+      "LCPms": 289,
       "TBTms": 0,
       "CLS": 0,
-      "tezinaKB": 411
+      "tezinaKB": 425
     },
     "proizvod-mobilni": {
-      "performanse": 96,
+      "performanse": 99,
       "pristupacnost": 100,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 910,
-      "LCPms": 1286,
-      "TBTms": 179,
+      "FCPms": 909,
+      "LCPms": 1509,
+      "TBTms": 104,
       "CLS": 0,
-      "tezinaKB": 361
+      "tezinaKB": 421
     },
     "proizvod-desktop": {
       "performanse": 100,
       "pristupacnost": 100,
       "dobrePrakse": 100,
       "seo": 100,
-      "FCPms": 249,
-      "LCPms": 310,
+      "FCPms": 248,
+      "LCPms": 534,
       "TBTms": 0,
       "CLS": 0,
-      "tezinaKB": 358
+      "tezinaKB": 396
     }
   }
 }
