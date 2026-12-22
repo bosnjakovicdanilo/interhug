@@ -50,6 +50,7 @@
   --color-foreground: var(--color-carbon);
   --font-sans: var(--font-satoshi), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-rukopis: var(--font-caveat-brush), cursive;
+  --font-interhug: var(--font-interhug-rukopis), cursive;
 }
 
 @layer base {
