@@ -24,7 +24,7 @@ const nalog = [
 
 function Linkovi({ naziv, linkovi }: { naziv: string; linkovi: typeof prodavnica }) {
   return (
-    <nav aria-label={naziv}>
+    <nav aria-label={`${naziv} (podnožje)`}>
       <ul className="grid gap-0.5">
         {linkovi.map((l) => (
           <li key={l.href}>
