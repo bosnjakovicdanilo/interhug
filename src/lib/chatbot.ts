@@ -4,6 +4,8 @@
 // Fajl ne koristi bazu ni server, pa radi u browseru (widget, zadatak 32) i na serveru.
 
 import { INSTAGRAM_PROFIL } from "@/lib/drustvene-mreze";
+import { formatCena } from "@/lib/format";
+import { CENA_DOSTAVE } from "@/lib/placanje";
 
 export type Link = { naziv: string; href: string };
 
@@ -25,7 +27,7 @@ export type OdgovorBota = {
 
 // Podaci o poslovanju na jednom mestu, da se lako promene.
 export const PODACI = {
-  dostavaCena: "390 RSD",
+  dostavaCena: formatCena(CENA_DOSTAVE), // ista cena kao na plaćanju, iz lib/placanje.ts
   dostavaRok: "2 do 4 radna dana",
   rokZaPovracaj: "14 dana",
   instagram: INSTAGRAM_PROFIL || "https://www.instagram.com/", // adresa se menja u lib/drustvene-mreze.ts

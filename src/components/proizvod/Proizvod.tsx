@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
+import { PovezaniProizvodi } from "@/components/shop/PovezaniProizvodi";
 import { SekcijaRecenzija } from "@/components/recenzije/SekcijaRecenzija";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RatingStars } from "@/components/ui/RatingStars";
@@ -9,6 +10,7 @@ import { PODACI } from "@/lib/chatbot";
 import { formatCena } from "@/lib/format";
 import { jsonLdProizvoda, jsonLdPutanje } from "@/lib/json-ld";
 import { CENA_DOSTAVE } from "@/lib/placanje";
+import { povezaniProizvodi } from "@/lib/povezani";
 import { proizvodZaStranicu } from "@/lib/proizvod-server";
 import { oceneProizvoda } from "@/lib/recenzije";
 import { punaAdresa } from "@/lib/seo";
@@ -27,6 +29,10 @@ function Odeljak({ naslov, otvoren, children }: { naslov: string; otvoren?: bool
       <div className="mt-3 flex flex-col gap-2 text-carbon/75">{children}</div>
     </details>
   );
+}
+
+async function Povezani({ slug }: { slug: string }) {
+  return <PovezaniProizvodi {...await povezaniProizvodi([slug])} className="mt-16 sm:mt-24" />;
 }
 
 export async function Proizvod({ params }: { params: Promise<{ slug: string }> }) {
@@ -108,8 +114,11 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
         </div>
       </div>
 
+      <Suspense fallback={null}>
+        <Povezani slug={p.slug} />
+      </Suspense>
+
       <SekcijaRecenzija key={p.id} slug={p.slug} />
-      {/* Povezani proizvodi (RelatedProducts): Nikolin zadatak 18. */}
     </>
   );
 }

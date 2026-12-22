@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FilmskaTraka } from "@/components/pocetna/FilmskaTraka";
+import { FormaNewsletter } from "@/components/pocetna/FormaNewsletter";
 import { FotoAutomat } from "@/components/pocetna/FotoAutomat";
 import { Hero } from "@/components/pocetna/Hero";
 import { InstagramObjava } from "@/components/pocetna/InstagramObjava";
@@ -72,7 +73,7 @@ export default function Home() {
         <div className="rounded-3xl bg-wine px-6 py-12 text-center text-snow sm:py-20">
           <h2 className={naslov}>Ostani blizu</h2>
           <p className="mx-auto mt-4 max-w-xl text-balance text-lg text-snow/85">Prvi saznaj za nove kolekcije i kupone.</p>
-          {/* Ovde ide forma za prijavu na newsletter: Nikolin zadatak 33 */}
+          <FormaNewsletter />
         </div>
       </section>
     </main>

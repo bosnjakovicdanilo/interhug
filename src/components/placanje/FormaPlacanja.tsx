@@ -67,6 +67,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
   const [metod, setMetod] = useState<Metod | null>(null);
   const [greske, setGreske] = useState<Greske>({});
   const [poruka, setPoruka] = useState<string | null>(null);
+  const [newsletter, setNewsletter] = useState(false);
   const [salje, setSalje] = useState(false);
   const porukaRef = useRef<HTMLDivElement>(null);
 
@@ -131,6 +132,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
           metodPlacanja: metod,
           stavke: zaPorudzbinu.map((s) => ({ varijantaId: s.varijantaId, kolicina: s.kolicina })),
           kuponKod: kupon.vazi?.kod,
+          newsletter: newsletter || undefined,
         }),
       });
       const telo = (await odgovor.json().catch(() => ({}))) as OdgovorGreske & {
@@ -373,6 +375,15 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
             {formatCena(ukupno)}
           </span>
         </div>
+        <label className="flex cursor-pointer gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={newsletter}
+            onChange={(e) => setNewsletter(e.target.checked)}
+            className="mt-0.5 size-4 shrink-0 accent-wine"
+          />
+          Javite mi za nove kolekcije i kupone na email.
+        </label>
         <Button type="submit" punaSirina disabled={salje || proverava || kupon.proverava || !zaPorudzbinu.length}>
           {salje ? "Šaljem…" : metod === "KARTICA" ? "Nastavi na plaćanje karticom" : "Poruči"}
         </Button>
