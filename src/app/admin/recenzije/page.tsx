@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui";
 import { RatingStars } from "@/components/ui/RatingStars";
 import { zahtevajUlogu } from "@/lib/auth";
 import { recenzijeZaAdmin, type FilterRecenzija } from "@/lib/recenzije";
+import { FilterLink } from "@/components/admin/FilterLink";
 
 export const metadata: Metadata = { title: "Recenzije" };
 export const instant = false;
@@ -31,16 +32,14 @@ export default async function AdminRecenzijePage({ searchParams }: PageProps<"/a
         </p>
       </div>
 
-      <div className="flex gap-1" role="group" aria-label="Prikaži">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Prikaži">
         {FILTERI.map((f) => (
-          <Link
+          <FilterLink
             key={f.vrednost}
             href={f.vrednost === "sve" ? "/admin/recenzije" : `/admin/recenzije?filter=${f.vrednost}`}
-            aria-current={filter === f.vrednost ? "true" : undefined}
-            className={`rounded-full px-4 py-2 text-sm font-bold ${filter === f.vrednost ? "bg-carbon text-snow" : "hover:bg-paper-dark"}`}
-          >
-            {f.naziv}
-          </Link>
+            aktivan={filter === f.vrednost}
+            naziv={f.naziv}
+          />
         ))}
       </div>
 
@@ -61,9 +60,9 @@ export default async function AdminRecenzijePage({ searchParams }: PageProps<"/a
                 {r.komentar ? (
                   <p className="whitespace-pre-line text-sm text-carbon/80">{r.komentar}</p>
                 ) : (
-                  <p className="text-sm italic text-carbon/50">Bez komentara</p>
+                  <p className="text-sm italic text-carbon/70">Bez komentara</p>
                 )}
-                <p className="text-xs text-carbon/60">
+                <p className="text-xs text-carbon/70">
                   {r.autor} · {r.email} · {r.datumKreiranja.toLocaleDateString("sr-Latn-RS")}
                 </p>
               </div>

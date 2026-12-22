@@ -13,7 +13,7 @@ export default async function AdminPregledPage() {
   const kartice = [
     { naziv: "Nove porudžbine", vrednost: nove, opis: "čekaju obradu", href: "/admin/porudzbine?status=NOVA" },
     { naziv: "Aktivnih proizvoda", vrednost: p.aktivnih, opis: `od ukupno ${p.ukupno}`, href: "/admin/proizvodi?status=aktivni" },
-    { naziv: "Istaknuto na početnoj", vrednost: p.istaknutih, opis: "aktivni i istaknuti", href: "/admin/proizvodi" },
+    { naziv: "Istaknuti proizvodi", vrednost: p.istaknutih, opis: "aktivni i istaknuti", href: "/admin/proizvodi" },
     { naziv: "Varijanti bez zalihe", vrednost: p.nemaNaStanju, opis: "zaliha je 0", href: "/admin/proizvodi" },
     { naziv: "Pri kraju", vrednost: p.malo, opis: "varijanti sa 1 do 5 komada", href: "/admin/proizvodi" },
   ];
@@ -29,9 +29,9 @@ export default async function AdminPregledPage() {
         {kartice.map((k) => (
           <li key={k.naziv}>
             <Link href={k.href} className="block h-full rounded-2xl bg-snow p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-              <span className="text-sm font-bold text-carbon/60">{k.naziv}</span>
+              <span className="text-sm font-bold text-carbon/70">{k.naziv}</span>
               <span className="mt-1 block text-4xl font-black text-wine">{k.vrednost}</span>
-              <span className="text-sm text-carbon/60">{k.opis}</span>
+              <span className="text-sm text-carbon/70">{k.opis}</span>
             </Link>
           </li>
         ))}

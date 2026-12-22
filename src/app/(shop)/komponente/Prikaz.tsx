@@ -12,7 +12,7 @@ const primeri: ProductCardProizvod[] = [
 function Odeljak({ naslov, children }: { naslov: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-carbon/15 py-10">
-      <h2 className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-carbon/60">{naslov}</h2>
+      <h2 className="mb-6 text-xs font-bold uppercase tracking-[0.18em] text-carbon/70">{naslov}</h2>
       {children}
     </section>
   );

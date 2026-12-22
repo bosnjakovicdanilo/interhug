@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Moj nalog | Interhug", robots: { ind
 export const instant = false;
 
 const kartica = "flex flex-col gap-2 rounded-3xl bg-snow p-6 transition hover:-translate-y-0.5 hover:shadow-md";
-const naslov = "text-xs font-bold uppercase tracking-[0.14em] text-carbon/60";
+const naslov = "text-xs font-bold uppercase tracking-[0.14em] text-carbon/70";
 
 export default async function NalogPage() {
   const korisnik = await zahtevajUlogu("/nalog");
@@ -35,7 +35,7 @@ export default async function NalogPage() {
             <span className={naslov}>Poslednja porudžbina</span>
             <span className="text-xl font-black">{p.poslednja.broj}</span>
             <span className="flex flex-wrap items-center gap-2 text-sm text-carbon/70">
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold text-snow ${STATUS_PORUDZBINE[p.poslednja.status].boja}`}>
+              <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${STATUS_PORUDZBINE[p.poslednja.status].boja}`}>
                 {STATUS_PORUDZBINE[p.poslednja.status].naziv}
               </span>
               {datumSr(p.poslednja.datum)} · {formatCena(p.poslednja.ukupno)}

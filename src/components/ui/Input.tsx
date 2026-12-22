@@ -1,4 +1,5 @@
 import { useId, type ComponentProps } from "react";
+import { poljeKlase } from "./polje";
 
 type InputProps = ComponentProps<"input"> & {
   label?: string;
@@ -21,9 +22,7 @@ export function Input({ label, greska, id, className = "", ...props }: InputProp
         id={inputId}
         aria-invalid={greska ? true : undefined}
         aria-describedby={greska ? greskaId : undefined}
-        className={`rounded-xl border-[1.5px] bg-snow px-4 py-3 text-base font-medium outline-none transition placeholder:text-carbon/40 focus:border-wine ${
-          greska ? "border-crimson" : "border-carbon/15"
-        }`}
+        className={poljeKlase({ greska: !!greska })}
         {...props}
       />
       {greska && (

@@ -34,7 +34,7 @@ export function StavkaKorpe({ stavka, onNavigacija }: { stavka: Stavka; onNaviga
           </Link>
           <p className="whitespace-nowrap font-bold">{formatCena(stavka.cena * (nedostupno ? 1 : stavka.kolicina))}</p>
         </div>
-        <p className="text-sm text-carbon/60">
+        <p className="text-sm text-carbon/70">
           {stavka.velicina === "UNI" ? "Jedna veličina" : `Veličina ${stavka.velicina}`} · {stavka.boja}
           {stavka.kolicina > 1 && !nedostupno && <> · {formatCena(stavka.cena)} po komadu</>}
         </p>
@@ -46,7 +46,7 @@ export function StavkaKorpe({ stavka, onNavigacija }: { stavka: Stavka; onNaviga
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           {nedostupno ? (
-            <span className="text-sm text-carbon/60">Ukloni iz korpe da nastaviš.</span>
+            <span className="text-sm text-carbon/70">Ukloni iz korpe da nastaviš.</span>
           ) : (
             <div className="flex items-center rounded-full border-[1.5px] border-carbon/15" role="group" aria-label={`Količina, ${stavka.naziv}`}>
               <button
@@ -75,7 +75,7 @@ export function StavkaKorpe({ stavka, onNavigacija }: { stavka: Stavka; onNaviga
           <button
             type="button"
             onClick={() => ukloni(stavka.varijantaId)}
-            className="inline-flex items-center gap-1 text-sm font-bold text-carbon/60 hover:text-crimson"
+            className="inline-flex items-center gap-1 text-sm font-bold text-carbon/70 hover:text-crimson"
           >
             <RiDeleteBin6Line className="size-4" /> Ukloni
           </button>

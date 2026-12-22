@@ -5,6 +5,8 @@ import { Badge, ButtonLink } from "@/components/ui";
 import { listaZaAdmin, type StatusFiltera } from "@/lib/admin-katalog";
 import { zahtevajUlogu } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
+import { FilterLink } from "@/components/admin/FilterLink";
+import { PretragaAdmina } from "@/components/admin/PretragaAdmina";
 
 export const metadata: Metadata = { title: "Proizvodi" };
 export const instant = false;
@@ -44,32 +46,15 @@ export default async function AdminProizvodiPage({ searchParams }: PageProps<"/a
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <form role="search" className="flex w-full max-w-md gap-2">
-          {status !== "svi" && <input type="hidden" name="status" value={status} />}
-          <input
-            name="q"
-            type="search"
-            defaultValue={q}
-            placeholder="Traži po nazivu ili šifri"
-            aria-label="Traži proizvode"
-            className="w-full rounded-xl border-[1.5px] border-carbon/15 bg-snow px-4 py-2.5 font-medium outline-none focus:border-wine"
-          />
-          <button type="submit" className="rounded-xl bg-carbon px-4 font-bold text-snow">
-            Traži
-          </button>
-        </form>
-        <div className="flex gap-1" role="group" aria-label="Prikaži">
+        <PretragaAdmina
+          q={q}
+          placeholder="Traži po nazivu ili šifri"
+          naziv="Traži proizvode"
+          filteri={{ status: status === "svi" ? undefined : status }}
+        />
+        <div className="flex gap-1.5" role="group" aria-label="Prikaži">
           {STATUSI.map((s) => (
-            <Link
-              key={s.vrednost}
-              href={link(s.vrednost)}
-              aria-current={status === s.vrednost ? "true" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-bold ${
-                status === s.vrednost ? "bg-carbon text-snow" : "hover:bg-paper-dark"
-              }`}
-            >
-              {s.naziv}
-            </Link>
+            <FilterLink key={s.vrednost} href={link(s.vrednost)} aktivan={status === s.vrednost} naziv={s.naziv} />
           ))}
         </div>
       </div>
@@ -89,20 +74,20 @@ export default async function AdminProizvodiPage({ searchParams }: PageProps<"/a
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate font-bold">{p.naziv}</span>
-                  <span className="flex flex-wrap items-center gap-1.5 text-sm text-carbon/60">
+                  <span className="flex flex-wrap items-center gap-1.5 text-sm text-carbon/70">
                     {p.sifra} · {p.kategorija}
                     {!p.aktivan && <Badge ton="carbon">Sakriven</Badge>}
                     {p.istaknut && p.aktivan && <Badge ton="wine">Istaknut</Badge>}
                   </span>
                 </span>
                 <span className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Zaliha</span>
+                  <span className="block text-carbon/70">Zaliha</span>
                   <span className={`font-bold ${p.ukupnaZaliha === 0 ? "text-crimson" : ""}`}>
                     {p.ukupnaZaliha} kom · {p.brojVarijanti} var.
                   </span>
                 </span>
                 <span className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Cena</span>
+                  <span className="block text-carbon/70">Cena</span>
                   <span className="font-bold">{formatCena(p.cena)}</span>
                 </span>
                 <span className="text-right text-sm font-bold text-wine">Izmeni →</span>

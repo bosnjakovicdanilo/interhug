@@ -29,7 +29,7 @@ export function KorpaDrawer() {
               <span className="font-bold">Međuzbir</span>
               <span className="text-xl font-black">{formatCena(ukupno)}</span>
             </div>
-            <p className="text-sm text-carbon/60">Dostava se računa na plaćanju.</p>
+            <p className="text-sm text-carbon/70">Dostava se računa na plaćanju.</p>
             <ButtonLink href="/placanje" punaSirina onClick={zatvori} aria-disabled={!brojStavki}>
               Nastavi na plaćanje
             </ButtonLink>

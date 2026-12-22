@@ -87,7 +87,7 @@ export function MeniNaloga({ className }: { className: string }) {
             <span className="block font-bold">
               {korisnik.ime} {korisnik.prezime}
             </span>
-            <span className="block truncate text-carbon/60">{korisnik.email}</span>
+            <span className="block truncate text-carbon/70">{korisnik.email}</span>
           </p>
           <ul className="py-1 text-sm font-bold">
             {stavkeNaloga(korisnik.uloga).map((s) => (

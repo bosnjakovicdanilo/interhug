@@ -37,8 +37,8 @@ export function PromenaStatusa({ id, broj, sledeci }: { id: string; broj: string
   if (sledeci.length === 0) {
     return (
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-carbon/60">Porudžbina je završena i status se više ne menja.</p>
-        {poruka && <p className="text-sm font-bold text-sea-green">{poruka.tekst}</p>}
+        <p className="text-sm text-carbon/70">Porudžbina je završena i status se više ne menja.</p>
+        {poruka && <p className="text-sm font-bold text-pine-teal">{poruka.tekst}</p>}
       </div>
     );
   }
@@ -59,7 +59,7 @@ export function PromenaStatusa({ id, broj, sledeci }: { id: string; broj: string
         )}
       </div>
       {poruka && (
-        <p role={poruka.tip === "greska" ? "alert" : "status"} className={`text-sm font-bold ${poruka.tip === "greska" ? "text-crimson" : "text-sea-green"}`}>
+        <p role={poruka.tip === "greska" ? "alert" : "status"} className={`text-sm font-bold ${poruka.tip === "greska" ? "text-crimson" : "text-pine-teal"}`}>
           {poruka.tekst}
         </p>
       )}

@@ -1,5 +1,6 @@
 import { useId, type ComponentProps } from "react";
 import { RiArrowDownSLine } from "@remixicon/react";
+import { poljeKlase, type VelicinaPolja } from "./polje";
 
 type Opcija = { vrednost: string; naziv: string };
 
@@ -8,9 +9,12 @@ type SelectProps = ComponentProps<"select"> & {
   greska?: string;
   opcije: Opcija[];
   prazno?: string;
+  velicina?: VelicinaPolja;
 };
 
-export function Select({ label, greska, opcije, prazno, id, className = "", ...props }: SelectProps) {
+// Otvorena lista izgleda kao meni naloga (klasa .padajuca-lista u globals.css).
+// Browser koji to ne podržava prikazuje svoju običnu listu.
+export function Select({ label, greska, opcije, prazno, velicina, id, className = "", ...props }: SelectProps) {
   const autoId = useId();
   const selectId = id ?? autoId;
   const greskaId = `${selectId}-greska`;
@@ -27,9 +31,7 @@ export function Select({ label, greska, opcije, prazno, id, className = "", ...p
           id={selectId}
           aria-invalid={greska ? true : undefined}
           aria-describedby={greska ? greskaId : undefined}
-          className={`w-full appearance-none rounded-xl border-[1.5px] bg-snow py-3 pl-4 pr-10 text-base font-medium outline-none transition focus:border-wine ${
-            greska ? "border-crimson" : "border-carbon/15"
-          }`}
+          className={`padajuca-lista pr-10! ${poljeKlase({ greska: !!greska, velicina })}`}
           {...props}
         >
           {prazno && <option value="">{prazno}</option>}
@@ -39,7 +41,7 @@ export function Select({ label, greska, opcije, prazno, id, className = "", ...p
             </option>
           ))}
         </select>
-        <RiArrowDownSLine className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2" aria-hidden />
+        <RiArrowDownSLine className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 transition" aria-hidden />
       </div>
       {greska && (
         <p id={greskaId} className="text-sm font-medium text-crimson">

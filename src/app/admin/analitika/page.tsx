@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Najprodavaniji, PrihodPoDanima, PrihodPoMesecima } from "@/components/admin/analitika/Grafikoni";
 import { METOD_PLACANJA, STATUS_INFO } from "@/components/admin/statusi";
 import { analitika, PERIODI, PODRAZUMEVAN_PERIOD, type Kpi } from "@/lib/analitika";
+import { FilterLink } from "@/components/admin/FilterLink";
 import { zahtevajUlogu } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
 
@@ -25,12 +26,12 @@ const datum = (d: string) => {
 function Promena({ sada, pre }: { sada: number; pre: number | undefined }) {
   if (pre === undefined) return null;
   // Bez prodaje u prethodnom periodu procenat nema smisla.
-  if (pre === 0) return <span className="text-sm text-carbon/50">nema podataka za prethodni period</span>;
+  if (pre === 0) return <span className="text-sm text-carbon/70">nema podataka za prethodni period</span>;
   const p = Math.round(((sada - pre) / pre) * 100);
   const gore = p >= 0;
   return (
-    <span className={`text-sm font-bold ${gore ? "text-sea-green" : "text-crimson"}`}>
-      {gore ? "▲" : "▼"} {Math.abs(p)}% <span className="font-medium text-carbon/60">u odnosu na prethodni period</span>
+    <span className={`text-sm font-bold ${gore ? "text-pine-teal" : "text-crimson"}`}>
+      {gore ? "▲" : "▼"} {Math.abs(p)}% <span className="font-medium text-carbon/70">u odnosu na prethodni period</span>
     </span>
   );
 }
@@ -38,7 +39,7 @@ function Promena({ sada, pre }: { sada: number; pre: number | undefined }) {
 function Kartica({ naziv, vrednost, sada, pre }: { naziv: string; vrednost: string; sada: number; pre?: number }) {
   return (
     <div className="flex flex-col gap-1 rounded-2xl bg-snow p-5">
-      <span className="text-sm font-bold text-carbon/60">{naziv}</span>
+      <span className="text-sm font-bold text-carbon/70">{naziv}</span>
       <span className="text-3xl font-black">{vrednost}</span>
       <Promena sada={sada} pre={pre} />
     </div>
@@ -49,7 +50,7 @@ function Odeljak({ naslov, opis, children, className = "" }: { naslov: string; o
   return (
     <section className={`rounded-2xl bg-snow p-5 sm:p-6 ${className}`}>
       <h2 className="text-lg font-black uppercase">{naslov}</h2>
-      {opis && <p className="mt-1 text-sm text-carbon/60">{opis}</p>}
+      {opis && <p className="mt-1 text-sm text-carbon/70">{opis}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -57,8 +58,11 @@ function Odeljak({ naslov, opis, children, className = "" }: { naslov: string; o
 
 function Tabela({ zaglavlje, redovi }: { zaglavlje: string[]; redovi: (string | number)[][] }) {
   return (
-    <details className="mt-3 text-sm">
-      <summary className="cursor-pointer font-bold text-wine">Prikaži kao tabelu</summary>
+    <details className="group mt-3 text-sm">
+      <summary className="flex cursor-pointer list-none items-center gap-2 font-bold text-wine [&::-webkit-details-marker]:hidden">
+        Prikaži kao tabelu
+        <span aria-hidden className="text-lg leading-none transition group-open:rotate-45">+</span>
+      </summary>
       <div className="mt-2 max-h-72 overflow-auto rounded-xl border border-carbon/10">
         <table className="w-full">
           <thead className="sticky top-0 bg-paper text-left">
@@ -106,16 +110,14 @@ export default async function AnalitikaPage({ searchParams }: PageProps<"/admin/
             {datum(a.od)} – {datum(a.do)} · otkazane porudžbine se ne računaju u prihod
           </p>
         </div>
-        <nav aria-label="Period" className="flex gap-1 rounded-full bg-snow p-1">
+        <nav aria-label="Period" className="flex flex-wrap gap-1.5">
           {PERIODI.map((p) => (
-            <Link
+            <FilterLink
               key={p.vrednost}
               href={p.vrednost === PODRAZUMEVAN_PERIOD ? "/admin/analitika" : `/admin/analitika?period=${p.vrednost}`}
-              aria-current={p.vrednost === period ? "true" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-bold ${p.vrednost === period ? "bg-carbon text-snow" : "hover:bg-paper-dark"}`}
-            >
-              {p.naziv}
-            </Link>
+              aktivan={p.vrednost === period}
+              naziv={p.naziv}
+            />
           ))}
         </nav>
       </div>
@@ -179,7 +181,7 @@ export default async function AnalitikaPage({ searchParams }: PageProps<"/admin/
                   <span className="block h-3 rounded-full bg-wine" style={{ width: `${(p.prihod / prihodPlacanja) * 100}%` }} />
                 </span>
                 <span className="text-right tabular-nums">
-                  <b>{formatCena(p.prihod)}</b> <span className="text-carbon/60">· {p.broj}</span>
+                  <b>{formatCena(p.prihod)}</b> <span className="text-carbon/70">· {p.broj}</span>
                 </span>
               </li>
             ))}

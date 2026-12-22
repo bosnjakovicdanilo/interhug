@@ -38,7 +38,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
               <span className="block font-bold">
                 {korisnik.ime} {korisnik.prezime}
               </span>
-              <span className="block text-carbon/60">{NAZIV_ULOGE[korisnik.uloga]}</span>
+              <span className="block text-carbon/70">{NAZIV_ULOGE[korisnik.uloga]}</span>
             </span>
             <Link href="/" className="hidden rounded-full px-3 py-2 font-bold hover:bg-paper-dark md:block">
               Prodavnica ↗

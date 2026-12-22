@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Button } from "@/components/ui";
+import { poljeKlase } from "@/components/ui/polje";
 import type { useKupon } from "./useKupon";
 
 type Kupon = ReturnType<typeof useKupon>;
@@ -27,7 +29,7 @@ export function PoljeKupona({ kupon }: { kupon: Kupon }) {
               {kupon.proverava ? "Proveravam…" : kupon.vazi ? kupon.vazi.opis : "Ne važi"}
             </span>
           </span>
-          <button type="button" onClick={kupon.ukloni} className="text-sm font-bold text-carbon/60 hover:text-crimson">
+          <button type="button" onClick={kupon.ukloni} className="text-sm font-bold text-carbon/70 hover:text-crimson">
             Ukloni
           </button>
         </div>
@@ -54,16 +56,11 @@ export function PoljeKupona({ kupon }: { kupon: Kupon }) {
           maxLength={40}
           autoComplete="off"
           placeholder="npr. DOBRODOSLI10"
-          className="min-w-0 flex-1 rounded-xl border-[1.5px] border-carbon/15 bg-snow px-4 py-2.5 font-medium uppercase outline-none transition placeholder:normal-case placeholder:text-carbon/40 focus:border-wine"
+          className={`min-w-0 flex-1 uppercase placeholder:normal-case ${poljeKlase()}`}
         />
-        <button
-          type="button"
-          onClick={() => primeni()}
-          disabled={!unos.trim()}
-          className="rounded-xl bg-carbon px-4 text-sm font-bold uppercase tracking-wider text-snow transition hover:bg-wine disabled:opacity-40"
-        >
+        <Button varijanta="secondary" velicina="sm" onClick={() => primeni()} disabled={!unos.trim()}>
           Primeni
-        </button>
+        </Button>
       </div>
     </div>
   );

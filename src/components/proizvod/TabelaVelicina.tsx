@@ -5,7 +5,7 @@ export function TabelaVelicina({ redovi, izabrana }: { redovi: RedTabele[]; izab
     <div className="flex flex-col gap-4">
       <table className="w-full text-left">
         <thead>
-          <tr className="border-b border-carbon/15 text-sm text-carbon/60">
+          <tr className="border-b border-carbon/15 text-sm text-carbon/70">
             <th scope="col" className="px-3 py-2.5 font-medium">Veličina</th>
             <th scope="col" className="px-3 py-2.5 font-medium">Širina</th>
             <th scope="col" className="px-3 py-2.5 font-medium">Dužina</th>

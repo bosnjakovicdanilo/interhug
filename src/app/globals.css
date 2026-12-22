@@ -178,6 +178,67 @@
     }
   }
 
+  /* Padajuća lista (components/ui/Select). Otvorena izgleda kao meni naloga u headeru. */
+  .padajuca-lista {
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+
+  @supports (appearance: base-select) {
+    .padajuca-lista,
+    .padajuca-lista::picker(select) {
+      appearance: base-select;
+    }
+
+    .padajuca-lista {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .padajuca-lista::picker-icon {
+      display: none;
+    }
+
+    .padajuca-lista:open + svg {
+      rotate: 180deg;
+    }
+
+    .padajuca-lista::picker(select) {
+      max-height: min(22rem, 60vh);
+      margin-block: 8px;
+      padding: 4px 0;
+      border: 1px solid rgb(23 23 23 / 0.15);
+      border-radius: 1rem;
+      background-color: var(--color-snow);
+      color: var(--color-carbon);
+      box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.1),
+        0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+
+    .padajuca-lista option {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .padajuca-lista option:hover,
+    .padajuca-lista option:focus-visible {
+      outline: none;
+      background-color: var(--color-paper);
+      color: var(--color-wine);
+    }
+
+    .padajuca-lista option::checkmark {
+      order: 1;
+      color: var(--color-wine);
+    }
+  }
+
   /* Filmska traka: perforacija gore i dole */
   .film {
     overflow-x: auto;

@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useId, useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { RiAddLine, RiArrowLeftLine, RiCloseLine, RiUploadCloud2Line } from "@remixicon/react";
-import { Button, Input, Select } from "@/components/ui";
+import { Button, Input, Select, Textarea } from "@/components/ui";
 import { napraviSlug } from "@/lib/slug";
 import { adminApi, porukaGreske } from "./api";
 
@@ -33,26 +33,11 @@ type Props = {
   proizvod?: PocetniProizvod; // bez ovoga forma pravi nov proizvod
 };
 
-const polje = "rounded-xl border-[1.5px] border-carbon/15 bg-snow px-4 py-3 text-base font-medium outline-none transition focus:border-wine";
-
-function Tekst({ label, opis, ...props }: { label: string; opis?: string } & ComponentProps<"textarea">) {
-  const id = useId();
-  return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-bold">
-        {label}
-      </label>
-      <textarea id={id} className={`${polje} min-h-24 resize-y`} {...props} />
-      {opis && <p className="text-sm text-carbon/60">{opis}</p>}
-    </div>
-  );
-}
-
 function Odeljak({ naslov, opis, children }: { naslov: string; opis?: string; children: ReactNode }) {
   return (
     <section className="rounded-2xl bg-snow p-5 sm:p-6">
       <h2 className="text-lg font-black uppercase">{naslov}</h2>
-      {opis && <p className="mt-1 text-sm text-carbon/60">{opis}</p>}
+      {opis && <p className="mt-1 text-sm text-carbon/70">{opis}</p>}
       <div className="mt-4 flex flex-col gap-4">{children}</div>
     </section>
   );
@@ -177,7 +162,7 @@ export function FormaProizvoda({ kategorije, poznateBoje, proizvod }: Props) {
             }}
             maxLength={160}
           />
-          <p className="text-sm text-carbon/60">
+          <p className="text-sm text-carbon/70">
             Stranica proizvoda: <code>/proizvodi/{slugZaPrikaz || "…"}</code>
             {!izmena && !slugRucno && " · pravi se sam iz naziva"}
           </p>
@@ -206,7 +191,7 @@ export function FormaProizvoda({ kategorije, poznateBoje, proizvod }: Props) {
       </Odeljak>
 
       <Odeljak naslov="Opis">
-        <Tekst
+        <Textarea
           label="Kratak opis"
           value={kratakOpis}
           onChange={(e) => setKratakOpis(e.target.value)}
@@ -214,7 +199,7 @@ export function FormaProizvoda({ kategorije, poznateBoje, proizvod }: Props) {
           rows={2}
           opis={`Ide na karticu proizvoda. ${kratakOpis.length}/300`}
         />
-        <Tekst label="Opis" value={opis} onChange={(e) => setOpis(e.target.value)} maxLength={5000} rows={6} />
+        <Textarea label="Opis" value={opis} onChange={(e) => setOpis(e.target.value)} maxLength={5000} rows={6} />
       </Odeljak>
 
       <Odeljak naslov="Boje" opis="Bar jedna. Varijante (veličina × boja) se prave od ovih boja.">
@@ -238,7 +223,7 @@ export function FormaProizvoda({ kategorije, poznateBoje, proizvod }: Props) {
         )}
         {ponudjeneBoje.length > 0 && (
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="text-carbon/60">Brzo dodaj:</span>
+            <span className="text-carbon/70">Brzo dodaj:</span>
             {ponudjeneBoje.map((b) => (
               <button
                 key={b.naziv}
@@ -335,17 +320,17 @@ export function FormaProizvoda({ kategorije, poznateBoje, proizvod }: Props) {
 
       <Odeljak naslov="Prikaz u prodavnici">
         <label className="flex items-start gap-3">
-          <input type="checkbox" checked={aktivan} onChange={(e) => setAktivan(e.target.checked)} className="mt-1 size-5 accent-wine" />
+          <input type="checkbox" checked={aktivan} onChange={(e) => setAktivan(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-wine" />
           <span>
             <span className="block font-bold">Aktivan</span>
-            <span className="text-sm text-carbon/60">Sakriven proizvod se ne vidi u prodavnici, ali ostaje u bazi.</span>
+            <span className="text-sm text-carbon/70">Sakriven proizvod se ne vidi u prodavnici, ali ostaje u bazi.</span>
           </span>
         </label>
         <label className="flex items-start gap-3">
-          <input type="checkbox" checked={istaknut} onChange={(e) => setIstaknut(e.target.checked)} className="mt-1 size-5 accent-wine" />
+          <input type="checkbox" checked={istaknut} onChange={(e) => setIstaknut(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-wine" />
           <span>
             <span className="block font-bold">Istaknut</span>
-            <span className="text-sm text-carbon/60">Prikazuje se na početnoj strani.</span>
+            <span className="text-sm text-carbon/70">Stoji među prvima u prodavnici.</span>
           </span>
         </label>
       </Odeljak>
@@ -360,7 +345,7 @@ export function FormaProizvoda({ kategorije, poznateBoje, proizvod }: Props) {
         {poruka && (
           <p
             role={poruka.tip === "greska" ? "alert" : "status"}
-            className={`text-sm font-bold ${poruka.tip === "greska" ? "text-crimson" : "text-sea-green"}`}
+            className={`text-sm font-bold ${poruka.tip === "greska" ? "text-crimson" : "text-pine-teal"}`}
           >
             {poruka.tekst}
           </p>

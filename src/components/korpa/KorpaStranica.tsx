@@ -39,7 +39,7 @@ export function KorpaStranica() {
           ))}
         </ul>
         <div className="flex justify-end border-t border-carbon/10 py-4">
-          <button type="button" onClick={isprazni} className="text-sm font-bold text-carbon/60 hover:text-crimson">
+          <button type="button" onClick={isprazni} className="text-sm font-bold text-carbon/70 hover:text-crimson">
             Isprazni korpu
           </button>
         </div>
@@ -78,7 +78,7 @@ export function KorpaStranica() {
         <ButtonLink href="/prodavnica" varijanta="ghost" punaSirina>
           Nastavi kupovinu
         </ButtonLink>
-        {proverava && <p className="text-sm text-carbon/60">Proveravam cene i zalihe…</p>}
+        {proverava && <p className="text-sm text-carbon/70">Proveravam cene i zalihe…</p>}
       </aside>
     </div>
   );

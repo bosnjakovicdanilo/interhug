@@ -16,7 +16,7 @@ function Poruke({ greska, uspeh }: { greska: string | null; uspeh: string | null
         </p>
       )}
       {uspeh && (
-        <p role="status" className="text-sm font-medium text-sea-green">
+        <p role="status" className="text-sm font-medium text-pine-teal">
           {uspeh}
         </p>
       )}
@@ -141,7 +141,7 @@ export function FormaLozinke() {
         <Input label="Nova lozinka" type="password" required minLength={8} autoComplete="new-password" value={p.novaLozinka} onChange={polje("novaLozinka")} />
         <Input label="Ponovi novu lozinku" type="password" required minLength={8} autoComplete="new-password" value={p.potvrdaLozinke} onChange={polje("potvrdaLozinke")} />
       </div>
-      <p className="-mt-2 text-sm text-carbon/60">Najmanje 8 znakova.</p>
+      <p className="-mt-2 text-sm text-carbon/70">Najmanje 8 znakova.</p>
       <Poruke greska={greska} uspeh={uspeh} />
       <div>
         <Button type="submit" disabled={salje}>

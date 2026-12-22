@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FormaKupona } from "@/components/admin/kuponi/FormaKupona";
 import { PrekidacKupona } from "@/components/admin/kuponi/PrekidacKupona";
 import { Badge } from "@/components/ui";
@@ -7,6 +6,7 @@ import { listaKupona, type VrstaKupona } from "@/lib/admin-kuponi";
 import { zahtevajUlogu } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
 import { opisPopusta } from "@/lib/kuponi";
+import { FilterLink } from "@/components/admin/FilterLink";
 
 export const metadata: Metadata = { title: "Kuponi" };
 export const instant = false;
@@ -37,16 +37,14 @@ export default async function AdminKuponiPage({ searchParams }: PageProps<"/admi
 
       <FormaKupona />
 
-      <div className="flex gap-1" role="group" aria-label="Prikaži">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Prikaži">
         {VRSTE.map((v) => (
-          <Link
+          <FilterLink
             key={v.vrednost}
             href={v.vrednost === "opsti" ? "/admin/kuponi" : `/admin/kuponi?vrsta=${v.vrednost}`}
-            aria-current={vrsta === v.vrednost ? "true" : undefined}
-            className={`rounded-full px-4 py-2 text-sm font-bold ${vrsta === v.vrednost ? "bg-carbon text-snow" : "hover:bg-paper-dark"}`}
-          >
-            {v.naziv}
-          </Link>
+            aktivan={vrsta === v.vrednost}
+            naziv={v.naziv}
+          />
         ))}
       </div>
 
@@ -70,20 +68,20 @@ export default async function AdminKuponiPage({ searchParams }: PageProps<"/admi
                     {potrosen && <Badge ton="old-rose">Iskorišćen</Badge>}
                     {k.korisnikId && <Badge ton="velvet-orchid">Lični</Badge>}
                   </div>
-                  <p className="text-sm text-carbon/60">
+                  <p className="text-sm text-carbon/70">
                     {opisPopusta(k)}
                     {k.minIznosPorudzbine > 0 && ` · od ${formatCena(k.minIznosPorudzbine)}`}
                     {k.opis && ` · ${k.opis}`}
                   </p>
                 </div>
                 <div className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Važi</span>
+                  <span className="block text-carbon/70">Važi</span>
                   <span className="font-bold">
                     {k.vaziOd || k.vaziDo ? `${datum(k.vaziOd) ?? "odmah"} – ${datum(k.vaziDo) ?? "bez roka"}` : "bez roka"}
                   </span>
                 </div>
                 <div className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Iskorišćeno</span>
+                  <span className="block text-carbon/70">Iskorišćeno</span>
                   <span className="font-bold">
                     {k.brojKoriscenja}
                     {k.maxKoriscenja !== null ? ` / ${k.maxKoriscenja}` : ""}
