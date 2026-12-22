@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { SlikaProizvoda } from "@/components/shop/SlikaProizvoda";
 import type { Zagrljaj } from "@/lib/zagrljaji";
 import type { ProizvodUListi } from "@/shared/types";
@@ -15,6 +16,20 @@ export function Komad({ proizvod: p }: { proizvod: Pick<ProizvodUListi, "slug" |
   );
 }
 
+// Fotografije proizvoda su 3:4. Slika je najveća moguća, a da natpis ipak ceo stane u kadar bilo kog oblika.
+function polozajNatpisa(natpis: Zagrljaj["kadar"]["natpis"]): CSSProperties | undefined {
+  if (!natpis) return undefined;
+  const { x, y, sirina, visina } = natpis;
+  const w = `min(${100 / sirina}cqw, ${75 / visina}cqh)`;
+  return {
+    width: w,
+    maxWidth: "none",
+    height: `calc(${w} * 4 / 3)`,
+    left: `calc(50cqw - ${x} * ${w})`,
+    top: `calc(50cqh - ${(y * 4) / 3} * ${w})`,
+  };
+}
+
 type PoglavljeProps = {
   zagrljaj: Zagrljaj;
   redni: number;
@@ -26,16 +41,9 @@ type PoglavljeProps = {
 export function Poglavlje({ zagrljaj: z, redni, ukupno, proizvodi }: PoglavljeProps) {
   const glavni = proizvodi.find((p) => p.slug === z.komadi[0]);
   const kadar = (
-    <Image
-      src={z.kadar.slika}
-      alt={z.kadar.opis}
-      fill
-      sizes="(min-width: 1024px) 80vw, 150vw"
-      className="object-cover"
-      style={{ transform: `scale(${z.kadar.uvecanje ?? 1})`, transformOrigin: z.kadar.polozaj, objectPosition: z.kadar.polozaj }}
-    />
+    <Image src={z.kadar.slika} alt={z.kadar.opis} fill sizes="(min-width: 1024px) 80vw, 150vw" className="object-cover" style={polozajNatpisa(z.kadar.natpis)} />
   );
-  const okvirKadra = "relative block h-[88vw] max-h-[60svh] overflow-hidden bg-foto lg:h-full lg:max-h-none";
+  const okvirKadra = "@container-size relative block h-[88vw] max-h-[60svh] overflow-hidden bg-foto lg:h-full lg:max-h-none";
 
   return (
     <section className={`poglavlje grid lg:grid-cols-2 ${z.podloga}`}>

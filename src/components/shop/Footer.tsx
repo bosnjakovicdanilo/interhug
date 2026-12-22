@@ -9,12 +9,11 @@ const drustveneMreze = [
   { href: TIKTOK_PROFIL || "https://www.tiktok.com/", naziv: "TikTok", Ikonica: RiTiktokLine },
 ];
 
-const prodavnica = [
-  { href: "/prodavnica", naziv: "Svi proizvodi" },
-  { href: "/prodavnica/majice", naziv: "Majice" },
-  { href: "/prodavnica/duksevi", naziv: "Duksevi" },
-  { href: "/prodavnica/dodaci", naziv: "Dodaci" },
-  { href: "/kolekcije", naziv: "Kolekcije" },
+const odeljenja = [
+  { href: "/prodavnica/majice", naziv: "Majice", slika: "/images/pocetna/detalj-grli.jpg" },
+  { href: "/prodavnica/duksevi", naziv: "Duksevi", slika: "/images/pocetna/detalj-beskraj.jpg" },
+  { href: "/prodavnica/dodaci", naziv: "Dodaci", slika: "/images/pocetna/detalj-bre-volim-te.jpg" },
+  { href: "/kolekcije", naziv: "Kolekcije", slika: "/images/pocetna/polaroid-mamina-ljubav.jpg" },
 ];
 
 const nalog = [
@@ -27,28 +26,11 @@ const nalog = [
 
 const okvir = "mx-auto w-full max-w-[2200px] px-[var(--ivica-headera)]";
 
-function Linkovi({ naziv, linkovi }: { naziv: string; linkovi: typeof prodavnica }) {
-  return (
-    <nav aria-label={`${naziv} (podnožje)`}>
-      <h2 className="mb-2 text-sm font-black uppercase tracking-[0.08em] text-wine">{naziv}</h2>
-      <ul>
-        {linkovi.map((l) => (
-          <li key={l.href} className={l.href === SACUVANO ? "samo-prijavljeni" : undefined}>
-            <Link href={l.href} className="inline-flex min-h-9 items-center font-medium underline-offset-4 hover:text-wine hover:underline">
-              {l.naziv}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-// Podnožje na istoj mreži kao ostatak sajta: poruka levo, linkovi desno, a na dnu crvena traka kao na početnoj.
+// Podnožje na istoj mreži kao ostatak sajta: poruka levo, prodavnica u slikama desno, a na dnu crvena traka kao na početnoj.
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-carbon/10">
-      <div className={`${okvir} grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.5fr_1fr] lg:gap-16`}>
+      <div className={`${okvir} grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16`}>
         <div className="flex flex-col items-start gap-5">
           <p className="text-[clamp(34px,4.2vw,68px)] font-black uppercase leading-[0.89] tracking-[-0.03em]">
             Zagrli nekoga <span className="block text-wine">danas</span>
@@ -73,9 +55,38 @@ export function Footer() {
           </ul>
         </div>
 
-        <div className="grid grid-cols-2 gap-8 lg:justify-self-end lg:gap-24">
-          <Linkovi naziv="Prodavnica" linkovi={prodavnica} />
-          <Linkovi naziv="Nalog" linkovi={nalog} />
+        <div className="flex flex-col justify-between gap-8">
+          <nav aria-label="Prodavnica (podnožje)">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+              {odeljenja.map((o) => (
+                <li key={o.href}>
+                  <Link href={o.href} className="group block">
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-square">
+                      <Image
+                        src={o.slika}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1024px) 14vw, (min-width: 640px) 24vw, 46vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                      />
+                    </span>
+                    <span className="mt-2.5 block font-black uppercase leading-none group-hover:text-wine">{o.naziv}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Nalog (podnožje)" className="border-t border-carbon/15 pt-3">
+            <ul className="flex flex-wrap gap-x-7">
+              {nalog.map((l) => (
+                <li key={l.href} className={l.href === SACUVANO ? "samo-prijavljeni" : undefined}>
+                  <Link href={l.href} className="inline-flex min-h-11 items-center text-[15px] font-bold underline-offset-4 hover:text-wine hover:underline">
+                    {l.naziv}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
 

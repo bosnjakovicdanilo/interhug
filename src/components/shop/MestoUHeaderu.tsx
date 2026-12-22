@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
+import { useStranicaIspod } from "@/components/proizvod/ListanjeProizvoda";
 
 type Kontekst = { kliknuto: string | null; klikni: (href: string | null) => void };
 
@@ -26,8 +27,9 @@ export function MestoUHeaderu({ children }: { children: ReactNode }) {
   );
 }
 
-// Adresa koju treba zaokružiti: ono na šta je kliknuto, inače trenutna stranica.
+// Adresa koju treba zaokružiti: ono na šta je kliknuto, inače trenutna stranica (za proizvod ona ispod njega).
 export function useMesto(putanja: string) {
   const { kliknuto, klikni } = useContext(Mesto);
-  return { mesto: kliknuto ?? putanja, klikni };
+  const stranica = useStranicaIspod(putanja);
+  return { mesto: kliknuto ?? stranica, klikni };
 }

@@ -45,6 +45,12 @@ export function useListanje() {
   return k;
 }
 
+// Dok je proizvod otvoren, posetilac je i dalje na stranici sa koje ga je otvorio (npr. u kolekcijama).
+export function useStranicaIspod(putanja: string) {
+  const ispod = useContext(Listanje)?.ispod;
+  return jeProizvod(putanja) && ispod ? ispod.split("?")[0] : putanja;
+}
+
 // Stoji na stranici sa listom proizvoda (vrsta „lista“) i uz sam proizvod (vrsta „svi“).
 export function RedosledListanja({ proizvodi, vrsta = "lista" }: { proizvodi: ProizvodURedu[]; vrsta?: "lista" | "svi" }) {
   const { postavi } = useListanje();

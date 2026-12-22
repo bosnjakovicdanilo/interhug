@@ -72,6 +72,7 @@ export function Chatbot() {
 
   return (
     <>
+      {/* Na telefonu je prozor proizvoda širok kao ekran, pa se jezičak tada sklanja da ne prekrije dugmad uz ivicu */}
       <button
         ref={dugme}
         type="button"
@@ -79,7 +80,7 @@ export function Chatbot() {
         aria-expanded={otvoren}
         aria-controls="interhug-chat"
         aria-label="Otvori chat, pitaj nas nešto"
-        className={`group fixed bottom-[15svh] right-0 z-[43] flex h-16 translate-x-[calc(100%-14px)] items-stretch transition-transform duration-300 ease-out before:absolute before:-inset-y-2 before:-left-5 before:right-0 hover:translate-x-0 focus-visible:translate-x-0 motion-reduce:transition-none ${
+        className={`group fixed bottom-[15svh] right-0 z-[43] flex h-16 translate-x-[calc(100%-14px)] items-stretch transition-transform duration-300 ease-out before:absolute before:-inset-y-2 before:-left-5 before:right-0 hover:translate-x-0 focus-visible:translate-x-0 motion-reduce:transition-none max-md:[body:has([data-prozor])_&]:hidden ${
           otvoren ? "invisible" : ""
         }`}
       >

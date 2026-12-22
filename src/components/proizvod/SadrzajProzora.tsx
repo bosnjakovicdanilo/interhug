@@ -14,13 +14,14 @@ import { LinkCelaStranica } from "./LinkCelaStranica";
 import { RedosledListanja } from "./ListanjeProizvoda";
 import { OdeljciProizvoda } from "./OdeljciProizvoda";
 
-// Levo slika, desno podaci. Na većem ekranu slika stoji, a desna strana se skroluje samo ako se otvori neki odeljak.
+// Levo slika, desno podaci. Na telefonu slika dobija visinu koja ostane posle podataka, da sve stane bez skrolovanja.
+// Na većem ekranu slika stoji, a desna strana se skroluje samo ako se otvori neki odeljak.
 function Raspored({ slika, children }: { slika: ReactNode; children: ReactNode }) {
   return (
     <div className="lg:grid lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-      <div className="h-[33svh] min-h-48 bg-foto lg:h-full lg:min-h-0">{slika}</div>
-      <div className="skrol flex min-w-0 flex-col px-4 py-4 sm:px-6 lg:h-full lg:px-9">
-        <div className="my-auto flex flex-col gap-4">{children}</div>
+      <div className="h-[clamp(160px,calc(100svh-var(--visina-headera)-506px),33svh)] bg-foto lg:h-full lg:min-h-0">{slika}</div>
+      <div className="skrol flex min-w-0 flex-col px-4 py-3 sm:px-6 lg:py-4 lg:h-full lg:px-9">
+        <div className="my-auto flex flex-col gap-3 lg:gap-4">{children}</div>
       </div>
     </div>
   );

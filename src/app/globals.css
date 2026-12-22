@@ -108,7 +108,7 @@
     }
   }
 
-  /* Sitna mreža kao u svesci na kvadratiće. Ista je na stranici i u headeru, pa se linije nastavljaju. */
+  /* Sitna mreža kao u svesci na kvadratiće. Počinje ispod headera, koji je čista površina. */
   body,
   .mreza {
     background:

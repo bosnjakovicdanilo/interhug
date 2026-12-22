@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Zaokruzeno } from "@/components/ui/Zaokruzeno";
 import { useMesto } from "./MestoUHeaderu";
 
-// „Prodavnica“ je označena i dok je otvoren neki proizvod.
+// „Prodavnica“ je označena i kad se stranica proizvoda otvori direktno.
 export const navigacija = [
   { href: "/", naziv: "Početna", delovi: [] },
   { href: "/prodavnica", naziv: "Prodavnica", delovi: ["/prodavnica", "/proizvodi"] },
