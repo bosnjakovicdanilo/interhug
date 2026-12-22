@@ -1,20 +1,14 @@
 "use client";
 
 import Form from "next/form";
-import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { ProizvodUListi } from "@/lib/katalog";
-import { formatCena } from "@/lib/format";
-import { brojProizvoda } from "@/lib/prodavnica";
-import { linkPretrage, MAKS_PRETRAGA } from "@/lib/pretraga";
+import { MAKS_PRETRAGA } from "@/lib/pretraga";
+import { ListaPredloga, type Predlozi } from "./ListaPredloga";
 
 const CEKANJE = 250; // ms od poslednjeg slova do upita
 const NAJMANJE_SLOVA = 2;
 const BROJ_PREDLOGA = 5;
-
-type Predlozi = { q: string; proizvodi: ProizvodUListi[]; ukupno: number };
 
 // Pretraga u headeru sa predlozima dok kucaš (zadatak 16).
 // Strelice biraju predlog, Enter ga otvara, a Enter bez izbora vodi na sve rezultate.
@@ -80,7 +74,7 @@ export function PoljePretrage({ onZatvori }: { onZatvori: () => void }) {
 
   return (
     <div className="absolute inset-x-0 top-full border-b border-carbon/15 bg-paper shadow-lg shadow-carbon/10">
-      <div className="mx-auto max-h-[calc(100dvh-4rem)] max-w-7xl overflow-y-auto px-4 py-3.5 sm:px-6 lg:px-10">
+      <div className="mx-auto max-h-[calc(100dvh-var(--visina-headera))] max-w-2xl overflow-y-auto px-4 py-5">
         <Form
           action="/pretraga"
           role="search"
@@ -105,48 +99,11 @@ export function PoljePretrage({ onZatvori }: { onZatvori: () => void }) {
             aria-controls="predlozi-pretrage"
             aria-autocomplete="list"
             aria-activedescendant={izabran >= 0 ? `predlog-${izabran}` : undefined}
-            className="w-full border-b-2 border-carbon bg-transparent py-2.5 text-xl font-bold outline-none placeholder:text-carbon/60"
+            className="h-14 w-full rounded-full border-[1.5px] border-carbon bg-snow px-6 text-center text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/60"
           />
         </Form>
 
-        <p role="status" className="sr-only">
-          {predlozi && (predlozi.ukupno ? `Pronađeno: ${brojProizvoda(predlozi.ukupno)}` : "Nema rezultata")}
-        </p>
-
-        <ul id="predlozi-pretrage" role="listbox" aria-label="Predlozi" hidden={!predlozi?.proizvodi.length} className="mt-3">
-          {predlozi?.proizvodi.map((p, i) => (
-            <li key={p.id} id={`predlog-${i}`} role="option" aria-selected={i === izabran}>
-              <Link
-                href={`/proizvodi/${p.slug}`}
-                tabIndex={-1}
-                onClick={onZatvori}
-                className={`flex items-center gap-4 rounded-2xl p-2 hover:bg-paper-dark ${i === izabran ? "bg-paper-dark" : ""}`}
-              >
-                <span className="relative h-16 w-13 shrink-0 overflow-hidden rounded-xl bg-snow">
-                  <Image src={p.slika ?? "/brand/znak-crni.svg"} alt="" fill sizes="52px" className="object-cover" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold">{p.naziv}</span>
-                  <span className="block text-sm text-carbon/70">{p.kategorija.naziv}</span>
-                </span>
-                <span className="whitespace-nowrap font-bold">{formatCena(p.cena)}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        {predlozi && predlozi.ukupno > 0 && (
-          <Link
-            href={linkPretrage(predlozi.q)}
-            onClick={onZatvori}
-            className="mt-2 block rounded-2xl px-2 py-3 font-bold text-wine hover:bg-paper-dark"
-          >
-            Prikaži sve ({brojProizvoda(predlozi.ukupno)})
-          </Link>
-        )}
-        {predlozi?.ukupno === 0 && (
-          <p className="px-2 pb-2 pt-5 text-carbon/70">Nema ničega za „{predlozi.q}“. Probaj „duks“ ili „majica“.</p>
-        )}
+        <ListaPredloga predlozi={predlozi} izabran={izabran} onZatvori={onZatvori} />
       </div>
     </div>
   );

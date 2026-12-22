@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
+import { PovezaniProizvodi } from "@/components/shop/PovezaniProizvodi";
 import { SekcijaRecenzija } from "@/components/recenzije/SekcijaRecenzija";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { RatingStars } from "@/components/ui/RatingStars";
@@ -9,6 +10,7 @@ import { PODACI } from "@/lib/chatbot";
 import { formatCena } from "@/lib/format";
 import { jsonLdProizvoda, jsonLdPutanje } from "@/lib/json-ld";
 import { CENA_DOSTAVE } from "@/lib/placanje";
+import { povezaniProizvodi } from "@/lib/povezani";
 import { proizvodZaStranicu } from "@/lib/proizvod-server";
 import { oceneProizvoda } from "@/lib/recenzije";
 import { punaAdresa } from "@/lib/seo";
@@ -27,6 +29,10 @@ function Odeljak({ naslov, otvoren, children }: { naslov: string; otvoren?: bool
       <div className="mt-3 flex flex-col gap-2 text-carbon/75">{children}</div>
     </details>
   );
+}
+
+async function Povezani({ slug }: { slug: string }) {
+  return <PovezaniProizvodi {...await povezaniProizvodi([slug])} className="mt-16 sm:mt-24" />;
 }
 
 export async function Proizvod({ params }: { params: Promise<{ slug: string }> }) {
@@ -61,16 +67,12 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
         </ol>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-18">
         <Galerija key={p.id} slike={p.slike} opis={[`Interhug ${p.naziv}`, ...p.boje.map((b) => b.naziv.toLowerCase())].join(", ")} />
 
         <div className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-wine">
-              {p.sifra}
-              {p.kolekcija && ` · ${p.kolekcija}`}
-            </p>
-            <h1 className="text-4xl font-black uppercase leading-[0.95] sm:text-5xl xl:text-6xl">{p.naziv}</h1>
+            <h1 className="text-balance text-4xl font-black uppercase leading-[0.95] sm:text-5xl xl:text-6xl">{p.naziv}</h1>
             {ocena && (
               <a href="#recenzije" className="self-start hover:opacity-80">
                 <RatingStars ocena={ocena.prosek} brojRecenzija={ocena.broj} />
@@ -87,8 +89,8 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
             boje={p.boje}
             varijante={p.varijante}
             tabela={tabelaVelicina(p.kategorija.slug)}
+            srce={<DugmeListaZelja slug={p.slug} prikaz="okruglo" />}
           />
-          <DugmeListaZelja slug={p.slug} prikaz="dugme" className="-mt-2 w-full" />
 
           <div className="border-t border-carbon/15">
             <Odeljak naslov="Priča" otvoren>
@@ -112,8 +114,11 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
         </div>
       </div>
 
+      <Suspense fallback={null}>
+        <Povezani slug={p.slug} />
+      </Suspense>
+
       <SekcijaRecenzija key={p.id} slug={p.slug} />
-      {/* Povezani proizvodi (RelatedProducts): Nikolin zadatak 18. */}
     </>
   );
 }

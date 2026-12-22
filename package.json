@@ -11,6 +11,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/db/seed.ts",
     "db:seed:porudzbine": "tsx src/db/seed-porudzbine.ts",
+    "brevo:podesi": "tsx src/crm/podesi-brevo.ts",
+    "newsletter:pregled": "tsx src/crm/pregled.ts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

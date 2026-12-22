@@ -5,15 +5,16 @@ import { useListaZelja } from "./ListaZeljaProvider";
 
 type Props = {
   slug: string;
-  // "ikonica": okruglo dugme sa srcem (kartica proizvoda), "dugme": dugme sa tekstom (stranica proizvoda)
-  prikaz?: "ikonica" | "dugme";
+  // "ikonica": okruglo dugme sa srcem (kartica proizvoda), "okruglo": veće dugme sa okvirom
+  // (stranica proizvoda, pored „Dodaj u korpu“), "dugme": dugme sa tekstom
+  prikaz?: "ikonica" | "okruglo" | "dugme";
   className?: string;
 };
 
 // Srce za listu želja (zadatak 24). Radi samo od sebe: zna da li je proizvod na listi,
 // a gosta šalje na prijavu i posle prijave doda proizvod.
 //   <DugmeListaZelja slug={proizvod.slug} />
-//   <DugmeListaZelja slug={proizvod.slug} prikaz="dugme" />
+//   <DugmeListaZelja slug={proizvod.slug} prikaz="okruglo" />
 export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Props) {
   const { ima, prebaci } = useListaZelja();
   const naListi = ima(slug);
@@ -39,7 +40,9 @@ export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Pr
       onClick={() => prebaci(slug)}
       aria-pressed={naListi}
       aria-label={naListi ? "Ukloni sa liste želja" : "Dodaj na listu želja"}
-      className={`grid size-10 place-items-center rounded-full bg-snow transition hover:scale-110 ${className}`}
+      className={`grid shrink-0 place-items-center rounded-full transition ${
+        prikaz === "okruglo" ? "size-[52px] border-[1.5px] border-carbon hover:border-wine" : "size-10 bg-white hover:scale-110"
+      } ${className}`}
     >
       <Srce className={`size-5 ${naListi ? "text-crimson" : "text-wine"}`} />
     </button>

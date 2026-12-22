@@ -19,7 +19,7 @@ type Upit = PageProps<"/pretraga">["searchParams"];
 
 function Polje({ q = "" }: { q?: string }) {
   return (
-    <Form action="/pretraga" role="search" className="flex flex-col gap-3 sm:flex-row">
+    <Form action="/pretraga" role="search" className="mx-auto flex max-w-2xl flex-col gap-3 sm:flex-row">
       <input
         key={q}
         name="q"
@@ -29,7 +29,7 @@ function Polje({ q = "" }: { q?: string }) {
         maxLength={MAKS_PRETRAGA}
         placeholder="Naziv, opis ili kolekcija"
         aria-label="Pretraži proizvode"
-        className="min-w-0 flex-1 border-b-2 border-carbon bg-transparent py-2.5 text-xl font-bold outline-none placeholder:text-carbon/60"
+        className="h-14 min-w-0 rounded-full border-[1.5px] border-carbon bg-snow px-6 text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/60 sm:flex-1"
       />
       <Button type="submit">Traži</Button>
     </Form>
@@ -43,7 +43,7 @@ async function Rezultati({ searchParams }: { searchParams: Upit }) {
     return (
       <>
         <Polje />
-        <p className="mt-8 text-lg text-carbon/70">Upiši šta tražiš, na primer „duks“, „ljubav“ ili „zima“.</p>
+        <p className="mt-8 text-center text-lg text-carbon/70">Upiši šta tražiš, na primer „duks“, „ljubav“ ili „zima“.</p>
       </>
     );
   }
@@ -58,7 +58,7 @@ async function Rezultati({ searchParams }: { searchParams: Upit }) {
   return (
     <>
       <Polje q={q} />
-      <h2 className="mb-8 mt-10 text-2xl font-black [overflow-wrap:anywhere]">
+      <h2 className="mb-8 mt-10 text-center text-2xl font-black [overflow-wrap:anywhere]">
         {meta.total ? `${brojProizvoda(meta.total)} za „${q}“` : `Nema rezultata za „${q}“`}
       </h2>
       {proizvodi.length ? (
@@ -67,7 +67,7 @@ async function Rezultati({ searchParams }: { searchParams: Upit }) {
           <Paginacija strana={meta.page} ukupnoStrana={meta.totalPages} link={(broj) => linkPretrage(q, broj)} />
         </>
       ) : (
-        <div className="flex flex-col items-start gap-5 rounded-3xl bg-snow p-6 sm:p-10">
+        <div className="flex flex-col items-center gap-5 text-center">
           <p className="text-carbon/70">Probaj kraću reč ili pogledaj celu ponudu. Kvačice nisu važne: „carape“ nalazi „Čarape“.</p>
           <ButtonLink href="/prodavnica">Cela prodavnica</ButtonLink>
         </div>
@@ -79,7 +79,7 @@ async function Rezultati({ searchParams }: { searchParams: Upit }) {
 export default function PretragaPage({ searchParams }: PageProps<"/pretraga">) {
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
-      <h1 className="mb-8 text-5xl font-black uppercase leading-[0.9] sm:text-7xl">Pretraga</h1>
+      <h1 className="mb-8 text-center text-5xl font-black uppercase leading-[0.9] sm:text-7xl">Pretraga</h1>
       <Suspense
         fallback={
           <>

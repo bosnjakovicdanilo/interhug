@@ -71,6 +71,8 @@ Samo za razvoj i odbranu projekta, prave se sa `npm run db:seed`:
 | `npm run db:migrate`  | primenjuje migracije na bazu |
 | `npm run db:seed`     | puni bazu (`src/db/seed.ts`) |
 | `npm run db:seed:porudzbine` | demo porudžbine za analitiku (`src/db/seed-porudzbine.ts`) |
+| `npm run brevo:podesi` | pravi liste, atribute i nacrte newslettera u Brevo-u (`src/crm/podesi-brevo.ts`) |
+| `npm run newsletter:pregled` | pravi HTML newslettera u `docs/newsletter` |
 | `npm run db:studio`   | Drizzle Studio, pregled baze |
 
 ## API kataloga
@@ -81,6 +83,7 @@ Svi odgovori su u formatu `{ data, meta? }` ili `{ error: { code, message } }`. 
 | ---- | --------- |
 | `GET /api/products` | aktivni proizvodi; `meta` ima `page`, `limit`, `total`, `totalPages` i `filteri` (sve veličine, boje i raspon cena za prikaz filtera) |
 | `GET /api/products/[slug]` | jedan proizvod sa opisom, materijalom i varijantama (veličina, boja, zaliha, SKU); 404 ako ne postoji |
+| `GET /api/products/[slug]/related` | povezani proizvodi: `{ upsell, crossSell }`, po dva |
 | `GET /api/categories` | kategorije sa brojem aktivnih proizvoda |
 
 Parametri za `/api/products` (svi opcioni, više vrednosti ide zarezom ili ponavljanjem: `?velicina=M,L`):
@@ -172,7 +175,7 @@ Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje
 - Srce na kartici proizvoda čuva proizvod na listi želja. Lista je u bazi i vezana za nalog, pa je ista na svakom uređaju.
 - Gost koji klikne srce ide na prijavu, a proizvod se doda na listu čim se prijavi.
 - `/lista-zelja`: sačuvani proizvodi, izbor veličine i dodavanje u korpu, uklanjanje. Broj proizvoda se vidi na srcu u headeru.
-- Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="dugme" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
+- Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="okruglo" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
 - API (samo prijavljen korisnik): `GET /api/lista-zelja`, `POST /api/lista-zelja` sa `{ slug }` ili `{ proizvodId }` (ponovni POST ništa ne duplira), `DELETE /api/lista-zelja/[slug ili id]`.
 
 ## Kuponi i popusti
@@ -183,6 +186,24 @@ Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje
 - Admin i menadžer na `/admin/kuponi` prave kupone i uključuju ili isključuju ih.
 - Demo kuponi iz seed-a: `DOBRODOSLI10` (10%), `STUDENT15` (15% od 2.000 RSD), `ZIMA500` (500 RSD od 3.000 RSD), `DOSTAVA` (besplatna dostava).
 - API: `POST /api/kuponi/provera` (proverava kod za korpu, ništa ne troši), `GET`/`POST /api/admin/kuponi`, `PATCH /api/admin/kuponi/[id]`. Porudžbina prima opcioni `kuponKod`.
+
+## Povezani proizvodi
+
+- „Ide uz ovo“ (cross-sell) i „Probaj i ovo“ (upsell) su na stranici proizvoda i u korpi, po dva proizvoda u svakoj grupi.
+- Veze se biraju u admin panelu na stranici proizvoda. Ako ih nema dovoljno, `src/lib/povezani.ts` dopuni spisak iz kataloga: za upsell skuplji proizvod, prvo iz iste kategorije, a za cross-sell proizvod iz druge kategorije. Beskraj je najskuplji, pa se za njega predlaže najbliži po ceni.
+- Ono što nije na stanju ili je već u korpi se ne predlaže. API za korpu: `GET /api/korpa/povezani?slug=a,b`.
+
+## Newsletter (Brevo)
+
+Forma je na početnoj, u delu „Ostani blizu“. Godine određuju listu: 18 do 24 su Studenti, ostali Mladi zaposleni. Kupac na plaćanju može da štiklira da želi novosti i tada ide u listu Postojeći kupci. Bez podešenog Brevo-a forma javi da prijava nije uključena, a porudžbine rade normalno.
+
+Podešavanje, jednom:
+
+1. Napravi besplatan nalog na [brevo.com](https://www.brevo.com) i potvrdi email adresu pošiljaoca.
+2. U `.env` upiši `BREVO_API_KEY` (Settings, SMTP & API, API Keys) i `BREVO_POSILJALAC`.
+3. Pokreni `npm run brevo:podesi` i tri reda koja ispiše prekopiraj u `.env`, pa ponovo pokreni aplikaciju.
+
+Skripta pravi i tri newslettera kao nacrte, ništa ne šalje. Test se šalje iz Brevo-a: Campaigns, izaberi nacrt, Preview & test. Tekstovi i izgled su u `src/crm/newsletteri.ts`, a pregled u `docs/newsletter`. Slike se čitaju iz `public/images/newsletter` na grani main.
 
 ## Chatbot
 
@@ -217,7 +238,9 @@ public/
 ## Brend i komponente
 
 - Boje iz Brand Guidelines su Tailwind klase: `bg-wine`, `text-crimson`, `bg-carbon`, `text-snow`, pozadina `bg-paper`, plus sekundarne (`bg-pacific-cyan`, `bg-sea-green`, `bg-velvet-orchid`, `bg-old-rose`, `bg-tangerine`...). Sve je u `src/app/globals.css`.
-- Font je Satoshi (`public/brand/fonts`), logo i znak su u `public/brand/`. Logo se ne menja.
+- Font je Satoshi (`public/brand/fonts`), logo i znak su u `public/brand/`. Logo se ne menja. Caveat Brush (`font-rukopis`) je samo za natpise na polaroidima.
+- `SlikaProizvoda` drži komad na sredini kartice pomoću mera iz `src/lib/okviri-slika.ts`. Kad se fotografija proizvoda zameni ili doda nova u `public/images/proizvodi`, tu se dopišu njene mere. Slike okačene iz admin panela rade i bez toga.
+- Slike za početnu (zagrljaj, polaroidi, kadrovi filmske trake) su u `public/images/pocetna`.
 - UI komponente: `import { Button, Input, Select, Badge, Modal, Drawer, RatingStars } from "@/components/ui"`. `ProductCard` je u `@/components/shop/ProductCard`.
 - Pregled svih komponenti: [http://localhost:3000/komponente](http://localhost:3000/komponente).
 

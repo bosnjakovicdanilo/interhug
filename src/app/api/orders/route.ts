@@ -1,5 +1,7 @@
+import { after } from "next/server";
 import { fail, ok } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
+import { crmJePodesen, dodajKupca } from "@/lib/crm";
 import { GreskaKupona } from "@/lib/kuponi";
 import { kreirajPorudzbinu, NemaNaStanju, porudzbineKorisnika } from "@/lib/porudzbine";
 import { stripeJePodesen } from "@/lib/stripe";
@@ -7,7 +9,7 @@ import { proveriPorudzbinu } from "@/lib/validacija";
 
 // POST /api/orders: nova porudžbina (gost ili prijavljen kupac).
 // Telo: { kupac: { email, ime, prezime, telefon, adresa, grad, postanskiBroj, napomena? },
-//         metodPlacanja: "POUZECEM" | "KARTICA" | "UPLATNICA", stavke: [{ varijantaId, kolicina }], kuponKod? }
+//         metodPlacanja: "POUZECEM" | "KARTICA" | "UPLATNICA", stavke: [{ varijantaId, kolicina }], kuponKod?, newsletter?: true }
 // Cene i zalihe se proveravaju na serveru; cene iz tela se ignorišu.
 export async function POST(request: Request) {
   let telo: unknown;
@@ -29,6 +31,13 @@ export async function POST(request: Request) {
       return fail("VALIDATION_ERROR", "Email je obavezan.");
     }
     const nova = await kreirajPorudzbinu(provera.podaci, korisnik);
+
+    // Samo kupac koji je to štiklirao ide u listu „Postojeći kupci“. Greška u Brevo-u ne utiče na porudžbinu.
+    if ((telo as { newsletter?: unknown }).newsletter === true && crmJePodesen()) {
+      const { ime, prezime } = provera.podaci.kupac;
+      const email = provera.podaci.kupac.email ?? korisnik!.email;
+      after(() => dodajKupca({ email, ime, prezime }).catch((greska) => console.error("Kupac nije dodat u Brevo:", greska)));
+    }
     return ok(nova, { status: 201 });
   } catch (greska) {
     if (greska instanceof GreskaKupona) return fail(greska.code, greska.message, 400);

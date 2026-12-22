@@ -5,8 +5,8 @@ import { ProductCard, type ProductCardProizvod } from "@/components/shop/Product
 import { Badge, Button, Drawer, Input, Modal, RatingStars, Select } from "@/components/ui";
 
 const primeri: ProductCardProizvod[] = [
-  { slug: "tee-01-ja-u-sebi", naziv: "Ja u sebi", podnaslov: "Unisex majica", kolekcija: "TEE 01", cena: 1990, slika: "/brand/znak-crni.svg", novo: true, prosecnaOcena: 4.5, brojRecenzija: 12 },
-  { slug: "hde-01-zagrli-se", naziv: "Zagrli se", podnaslov: "Unisex duks", kolekcija: "HDE 01", cena: 3990, slika: "/brand/znak-crni.svg", prosecnaOcena: 5, brojRecenzija: 8 },
+  { slug: "tee-01-ja-u-sebi", naziv: "Ja u sebi", cena: 1990, slika: "/brand/znak-crni.svg", novo: true, prosecnaOcena: 4.5, brojRecenzija: 12 },
+  { slug: "hde-01-zagrli-se", naziv: "Zagrli se", cena: 3990, slika: "/brand/znak-crni.svg", prosecnaOcena: 5, brojRecenzija: 8 },
 ];
 
 function Odeljak({ naslov, children }: { naslov: string; children: React.ReactNode }) {

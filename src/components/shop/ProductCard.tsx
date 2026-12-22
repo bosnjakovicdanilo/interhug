@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { RiHeart3Fill, RiHeart3Line } from "@remixicon/react";
 import { Badge } from "@/components/ui/Badge";
 import { RatingStars } from "@/components/ui/RatingStars";
 import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
 import { formatCena } from "@/lib/format";
+import { SlikaProizvoda } from "./SlikaProizvoda";
 
 // Samo polja koja kartici trebaju. Pun model proizvoda je u Nikolinom db/schema/katalog.ts (zadatak 4).
 export type ProductCardProizvod = {
@@ -14,8 +14,6 @@ export type ProductCardProizvod = {
   naziv: string;
   cena: number;
   slika: string;
-  kolekcija?: string; // npr. "TEE 01"
-  podnaslov?: string; // npr. "Unisex majica"
   novo?: boolean;
   rasprodato?: boolean;
   prosecnaOcena?: number;
@@ -36,20 +34,14 @@ export function ProductCard({ proizvod, wished = false, onToggleWish, slika }: P
 
   return (
     <article className="group relative">
-      <Link href={href} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper-dark">
-          <Image
-            src={proizvod.slika}
+      <Link href={href} className="block text-center">
+        <div className="relative overflow-hidden rounded-2xl">
+          <SlikaProizvoda
+            slika={proizvod.slika}
             alt={proizvod.naziv}
-            fill
-            sizes="(min-width: 1280px) 290px, (min-width: 1024px) 25vw, 50vw"
-            loading={slika ? "eager" : "lazy"}
-            fetchPriority={slika === "prva" ? "high" : undefined}
-            className={`transition duration-500 group-hover:scale-105 ${
-              proizvod.slika.endsWith(".svg") ? "object-contain p-4" : "object-cover"
-            }`}
+            sizes="(min-width: 1280px) 330px, (min-width: 1024px) 28vw, (min-width: 768px) 38vw, 56vw"
+            ucitaj={slika}
           />
-          {proizvod.kolekcija && <Badge className="absolute left-3 top-3">{proizvod.kolekcija}</Badge>}
           {proizvod.rasprodato && (
             <Badge ton="carbon" className="absolute bottom-3 left-3">
               Rasprodato
@@ -61,18 +53,13 @@ export function ProductCard({ proizvod, wished = false, onToggleWish, slika }: P
             </Badge>
           )}
         </div>
-        <div className="flex flex-col gap-1 px-0.5 pt-3.5 sm:flex-row sm:justify-between sm:gap-3">
-          <div>
-            <h3 className="text-base font-bold leading-tight">{proizvod.naziv}</h3>
-            {proizvod.podnaslov && <p className="text-sm text-carbon/70">{proizvod.podnaslov}</p>}
-            {proizvod.prosecnaOcena !== undefined && (
-              <div className="mt-1">
-                <RatingStars ocena={proizvod.prosecnaOcena} brojRecenzija={proizvod.brojRecenzija} />
-              </div>
-            )}
+        <h3 className="mt-3.5 text-balance text-[15px] font-black uppercase leading-tight sm:text-base">{proizvod.naziv}</h3>
+        <p className="mt-0.5 text-carbon/70">{formatCena(proizvod.cena)}</p>
+        {proizvod.prosecnaOcena !== undefined && (
+          <div className="mt-1 flex justify-center">
+            <RatingStars ocena={proizvod.prosecnaOcena} brojRecenzija={proizvod.brojRecenzija} />
           </div>
-          <p className="whitespace-nowrap font-bold">{formatCena(proizvod.cena)}</p>
-        </div>
+        )}
       </Link>
 
       {/* Bez onToggleWish srce samo radi sa listom želja prijavljenog kupca (zadatak 24) */}

@@ -1,6 +1,7 @@
 // Filteri prodavnice u URL-u (zadatak 15). Fajl ne uvozi bazu, pa sme i u klijentske komponente.
 // Nazivi parametara su isti kao za GET /api/products:
 //   /prodavnica/majice?velicina=M,L&boja=crna&cenaDo=3000&sort=cena-rastuce
+import { formatCena } from "@/lib/format";
 import type { Sortiranje } from "@/lib/katalog";
 
 export type StanjeFiltera = {
@@ -32,6 +33,18 @@ export const OPCIJE_SORTIRANJA: { vrednost: Sortiranje; naziv: string }[] = [
 export function brojAktivnih(f: StanjeFiltera) {
   const cena = f.cenaOd !== undefined || f.cenaDo !== undefined ? 1 : 0;
   return f.velicine.length + f.boje.length + cena;
+}
+
+// Ponuđeni rasponi cena. U URL-u su to i dalje cenaOd i cenaDo, pa rade i linkovi sa drugim iznosima.
+export const RASPONI_CENA: { naziv: string; cenaOd?: number; cenaDo?: number }[] = [
+  { naziv: "do 1.500", cenaDo: 1500 },
+  { naziv: "1.500 do 3.000", cenaOd: 1500, cenaDo: 3000 },
+  { naziv: "preko 3.000", cenaOd: 3000 },
+];
+
+export function opisCene({ cenaOd, cenaDo }: Pick<StanjeFiltera, "cenaOd" | "cenaDo">) {
+  if (cenaOd !== undefined && cenaDo !== undefined) return `${formatCena(cenaOd)} – ${formatCena(cenaDo)}`;
+  return cenaOd !== undefined ? `Od ${formatCena(cenaOd)}` : `Do ${formatCena(cenaDo!)}`;
 }
 
 export function linkProdavnice(kategorija: string | undefined, f: StanjeFiltera, strana = 1) {

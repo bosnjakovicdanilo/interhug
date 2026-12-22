@@ -4,6 +4,8 @@
 // Fajl ne koristi bazu ni server, pa radi u browseru (widget, zadatak 32) i na serveru.
 
 import { INSTAGRAM_PROFIL } from "@/lib/drustvene-mreze";
+import { formatCena } from "@/lib/format";
+import { CENA_DOSTAVE } from "@/lib/placanje";
 
 export type Link = { naziv: string; href: string };
 
@@ -25,7 +27,7 @@ export type OdgovorBota = {
 
 // Podaci o poslovanju na jednom mestu, da se lako promene.
 export const PODACI = {
-  dostavaCena: "390 RSD",
+  dostavaCena: formatCena(CENA_DOSTAVE), // ista cena kao na plaćanju, iz lib/placanje.ts
   dostavaRok: "2 do 4 radna dana",
   rokZaPovracaj: "14 dana",
   instagram: INSTAGRAM_PROFIL || "https://www.instagram.com/", // adresa se menja u lib/drustvene-mreze.ts
@@ -52,7 +54,7 @@ const OSNOVNE: Tema[] = [
       `Dostava kurirskom službom je ${PODACI.dostavaCena} i stiže za ${PODACI.dostavaRok} od potvrde porudžbine.`,
       "Besplatnu dostavu otključavaš kuponom. Prati newsletter, tamo ih delimo prve.",
     ],
-    linkovi: [{ naziv: "Prijavi se na newsletter", href: "#newsletter" }],
+    linkovi: [{ naziv: "Prijavi se na newsletter", href: "/#newsletter" }],
     potpitanja: ["inostranstvo"],
     kljucneReci: ["dostav", "isporuk", "posta", "postarin", "kurir", "slanj", "salj", "stize", "stici", "stigne", "kada", "koliko traje", "rok", "paket"],
   },
@@ -116,7 +118,7 @@ const POTPITANJA: Tema[] = [
     odgovor: [
       "Za sada šaljemo samo na adrese u Srbiji. Region je sledeći korak. Prijavi se na newsletter i bićeš među prvima koji saznaju kad krenemo.",
     ],
-    linkovi: [{ naziv: "Prijavi se na newsletter", href: "#newsletter" }],
+    linkovi: [{ naziv: "Prijavi se na newsletter", href: "/#newsletter" }],
     kljucneReci: ["inostran", "van srbij", "region", "hrvatsk", "bosn", "bih", "crn gor", "crnu goru", "makedonij", "sloven", "evrop", "eu", "ino", "drugu drzavu", "u inostranstvo"],
   },
   {

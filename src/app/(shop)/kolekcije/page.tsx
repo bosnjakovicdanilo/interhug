@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { KosturMreze, MrezaProizvoda } from "@/components/shop/MrezaProizvoda";
+import { Polaroid } from "@/components/shop/Polaroid";
+import { SlikaProizvoda } from "@/components/shop/SlikaProizvoda";
 import { KOLEKCIJA, proizvodiKolekcije } from "@/lib/pocetna";
 import { seo } from "@/lib/seo";
 
@@ -10,24 +11,58 @@ export const metadata: Metadata = seo({
   putanja: "/kolekcije",
 });
 
-async function Proizvodi() {
-  return <MrezaProizvoda proizvodi={await proizvodiKolekcije(KOLEKCIJA)} naVrhu />;
+const zid = "flex flex-wrap justify-center gap-x-[clamp(14px,3vw,44px)] gap-y-[clamp(26px,3.4vw,52px)]";
+const mesto = "w-[calc((100%-clamp(14px,3vw,44px))/2)] md:w-[calc((100%-3*clamp(14px,3vw,44px))/4)]";
+const NAGIBI = ["-rotate-2 md:-rotate-3", "rotate-2 md:rotate-[1.5deg]", "-rotate-2 md:-rotate-[1.5deg]", "rotate-2 md:rotate-3"];
+
+// Cela kolekcija kao zid polaroida
+async function Zid() {
+  const proizvodi = await proizvodiKolekcije(KOLEKCIJA);
+  return (
+    <ul className={zid}>
+      {proizvodi.map((p, i) => (
+        <li key={p.id} className={mesto}>
+          <Polaroid
+            href={`/proizvodi/${p.slug}`}
+            natpis={p.naziv.replace(" Heavyweight", "")}
+            className={`group text-[clamp(18px,1.9vw,27px)] ${NAGIBI[i % NAGIBI.length]}`}
+          >
+            <SlikaProizvoda
+              slika={p.slika ?? "/brand/znak-crni.svg"}
+              alt=""
+              odnos={1}
+              sizes="(min-width: 1280px) 310px, (min-width: 768px) 26vw, 52vw"
+              ucitaj={i === 0 ? "prva" : i < 4 ? "vidljiva" : undefined}
+            />
+          </Polaroid>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function KosturZida() {
+  return (
+    <div role="status" aria-label="Učitavanje proizvoda" className={zid}>
+      {Array.from({ length: 12 }, (_, i) => (
+        <div key={i} className={`aspect-[4/5] animate-pulse bg-paper-dark ${mesto}`} />
+      ))}
+    </div>
+  );
 }
 
 export default function KolekcijePage() {
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
-      <header className="mb-10 flex flex-col gap-5 sm:mb-14">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-wine">Kolekcija</p>
-        <h1 className="text-5xl font-black uppercase leading-[0.9] sm:text-7xl lg:text-8xl">{KOLEKCIJA}</h1>
-        <p className="max-w-2xl text-lg text-carbon/80">
-          Svaki komad priča o jednom zagrljaju: maminom, o prvoj simpatiji, o prijateljima. Bordo, crna, bela i bež, i poruke koje te
-          podsete na nekoga.
+      <header className="mb-10 text-center sm:mb-14">
+        <h1 className="text-5xl font-black uppercase leading-[0.9] sm:text-7xl">{KOLEKCIJA}</h1>
+        <p className="mx-auto mt-4 max-w-xl text-balance text-lg text-carbon/75">
+          Bordo, crna, bela i bež, i poruke koje te podsete na nekoga.
         </p>
       </header>
       <h2 className="sr-only">Proizvodi u kolekciji</h2>
-      <Suspense fallback={<KosturMreze broj={12} />}>
-        <Proizvodi />
+      <Suspense fallback={<KosturZida />}>
+        <Zid />
       </Suspense>
     </main>
   );

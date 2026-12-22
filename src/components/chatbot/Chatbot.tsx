@@ -80,14 +80,14 @@ export function Chatbot() {
         aria-expanded={otvoren}
         aria-controls="interhug-chat"
         aria-label={otvoren ? "Zatvori chat" : "Otvori chat, pitaj nas nešto"}
-        className={`fixed bottom-4 right-4 z-[80] grid size-16 place-items-center rounded-full bg-wine shadow-lg shadow-wine/30 transition hover:scale-105 hover:bg-crimson sm:bottom-6 sm:right-6 ${
+        className={`fixed bottom-[84px] right-4 z-[80] grid size-14 place-items-center rounded-full bg-wine shadow-lg shadow-wine/30 transition hover:scale-105 hover:bg-crimson sm:bottom-[104px] sm:right-5 ${
           otvoren ? "max-sm:hidden" : ""
         }`}
       >
         {otvoren ? (
           <RiCloseLine className="size-7 text-snow" />
         ) : (
-          <Image src="/brand/znak-beli.svg" alt="" width={40} height={31} className="h-auto w-10" />
+          <Image src="/brand/znak-beli.svg" alt="" width={34} height={27} className="h-auto w-[34px]" />
         )}
       </button>
 
@@ -96,7 +96,7 @@ export function Chatbot() {
           id="interhug-chat"
           role="dialog"
           aria-label="Interhug chat"
-          className="fixed inset-x-0 bottom-0 z-[80] flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-carbon/10 bg-paper shadow-2xl sm:inset-x-auto sm:bottom-24 sm:right-6 sm:h-[min(600px,calc(100dvh-8rem))] sm:w-[380px] sm:rounded-3xl"
+          className="fixed inset-x-0 bottom-0 z-[80] flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-carbon/10 bg-paper shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-24 sm:h-[min(600px,calc(100dvh-7rem))] sm:w-[380px] sm:rounded-3xl"
         >
           <header className="flex items-center gap-3 bg-wine px-5 py-4 text-snow">
             <span className="grid size-10 place-items-center rounded-full bg-snow/15">

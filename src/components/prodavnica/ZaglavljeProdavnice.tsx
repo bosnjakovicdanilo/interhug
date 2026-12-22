@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { KategorijaUKatalogu } from "@/lib/katalog";
+import type { KategorijaUKatalogu } from "@/shared/types";
 import { linkProdavnice, type StanjeFiltera } from "@/lib/prodavnica";
 
 type ZaglavljeProps = {
@@ -14,39 +14,13 @@ export function ZaglavljeProdavnice({ kategorije, aktivna, stanje }: ZaglavljePr
   const stavke = [{ slug: undefined, naziv: "Sve" }, ...kategorije];
 
   return (
-    <header className="flex flex-col gap-6">
-      <nav aria-label="Putanja" className="text-sm text-carbon/70">
-        <ol className="flex gap-2">
-          <li>
-            <Link href="/" className="hover:text-wine">
-              Početna
-            </Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li>
-            {aktivna ? (
-              <Link href="/prodavnica" className="hover:text-wine">
-                Prodavnica
-              </Link>
-            ) : (
-              <span aria-current="page">Prodavnica</span>
-            )}
-          </li>
-          {aktivna && (
-            <>
-              <li aria-hidden>/</li>
-              <li aria-current="page">{aktivna.naziv}</li>
-            </>
-          )}
-        </ol>
-      </nav>
-
-      <h1 className="text-[2.6rem] min-[360px]:text-5xl font-black uppercase leading-[0.9] sm:text-7xl lg:text-8xl">
+    <header className="flex flex-col gap-6 text-center">
+      <h1 className="text-[2.6rem] font-black uppercase leading-[0.9] min-[360px]:text-5xl sm:text-7xl">
         {aktivna?.naziv ?? "Prodavnica"}
       </h1>
 
       <nav aria-label="Kategorije">
-        <ul className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap justify-center gap-2">
           {stavke.map((k) => {
             const izabrana = k.slug === aktivna?.slug;
             return (
