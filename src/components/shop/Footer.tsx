@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RiInstagramLine, RiTiktokLine } from "@remixicon/react";
+import { Crtez, type NazivCrteza } from "@/components/ui/Crtez";
 import { INSTAGRAM_PROFIL, TIKTOK_PROFIL } from "@/lib/drustvene-mreze";
 import { SACUVANO } from "@/lib/uloge";
 
@@ -9,11 +10,11 @@ const drustveneMreze = [
   { href: TIKTOK_PROFIL || "https://www.tiktok.com/", naziv: "TikTok", Ikonica: RiTiktokLine },
 ];
 
-const odeljenja = [
-  { href: "/prodavnica/majice", naziv: "Majice", slika: "/images/pocetna/detalj-grli.jpg" },
-  { href: "/prodavnica/duksevi", naziv: "Duksevi", slika: "/images/pocetna/detalj-beskraj.jpg" },
-  { href: "/prodavnica/dodaci", naziv: "Dodaci", slika: "/images/pocetna/detalj-bre-volim-te.jpg" },
-  { href: "/kolekcije", naziv: "Kolekcije", slika: "/images/pocetna/polaroid-mamina-ljubav.jpg" },
+const odeljenja: { href: string; naziv: string; crtez: NazivCrteza; nagib: string }[] = [
+  { href: "/prodavnica/majice", naziv: "Majice", crtez: "majica", nagib: "-rotate-3" },
+  { href: "/prodavnica/duksevi", naziv: "Duksevi", crtez: "duks", nagib: "rotate-2" },
+  { href: "/prodavnica/dodaci", naziv: "Dodaci", crtez: "kapa", nagib: "-rotate-4" },
+  { href: "/kolekcije", naziv: "Kolekcije", crtez: "srca", nagib: "rotate-3" },
 ];
 
 const nalog = [
@@ -26,7 +27,7 @@ const nalog = [
 
 const okvir = "mx-auto w-full max-w-[2200px] px-[var(--ivica-headera)]";
 
-// Podnožje na istoj mreži kao ostatak sajta: poruka levo, prodavnica u slikama desno, a na dnu crvena traka kao na početnoj.
+// Podnožje na istoj mreži kao ostatak sajta: poruka levo, crteži odeljenja desno, a na dnu crvena traka kao na početnoj.
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-carbon/10">
@@ -60,17 +61,9 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
               {odeljenja.map((o) => (
                 <li key={o.href}>
-                  <Link href={o.href} className="group block">
-                    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-square">
-                      <Image
-                        src={o.slika}
-                        alt=""
-                        fill
-                        sizes="(min-width: 1024px) 14vw, (min-width: 640px) 24vw, 46vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                      />
-                    </span>
-                    <span className="mt-2.5 block font-black uppercase leading-none group-hover:text-wine">{o.naziv}</span>
+                  <Link href={o.href} className="group flex flex-col items-center gap-3 py-1 hover:text-wine">
+                    <Crtez naziv={o.crtez} className={`w-full max-w-[150px] ${o.nagib}`} />
+                    <span className="font-black uppercase leading-none">{o.naziv}</span>
                   </Link>
                 </li>
               ))}

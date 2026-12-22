@@ -191,6 +191,24 @@
     }
   }
 
+  /* Crteži u footeru: na prelaz mišem ih olovka ponovo iscrta, potez po potez */
+  @media (hover: hover) {
+    :is(a:hover, a:focus-visible) > .crtez path {
+      stroke-dasharray: 1;
+      animation: crtanje 420ms ease-out both;
+    }
+  }
+
+  @keyframes crtanje {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    1% {
+      opacity: 1;
+    }
+  }
+
   /* Korpa se spušta ispod headera */
   .panel-korpe {
     translate: 0 calc(-100% - 24px);
@@ -243,6 +261,9 @@
     .prozor-ulaz,
     .krug-olovkom {
       animation: none;
+    }
+    a > .crtez path {
+      animation: none !important;
     }
   }
 
