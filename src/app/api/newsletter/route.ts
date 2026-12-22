@@ -3,7 +3,7 @@ import { crmJePodesen, GreskaCrm, prijaviNaNewsletter } from "@/lib/crm";
 import { proveriPrijavu } from "@/lib/newsletter";
 
 // POST /api/newsletter: { email, godine: "18-24" | "25-30" | "31+", interesovanja?: string[] }
-// Dodaje kontakt u Brevo listu njegove ciljne grupe. Odgovor je isti i kad je email već prijavljen.
+// Dodaje kontakt u MailerLite grupu kojoj pripada. Odgovor je isti i kad je email već prijavljen.
 export async function POST(request: Request) {
   let telo: unknown;
   try {
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     return ok({ prijavljen: true }, { status: 201 });
   } catch (greska) {
     console.error("Greška pri prijavi na newsletter:", greska);
-    if (greska instanceof GreskaCrm && greska.status === 400) {
+    if (greska instanceof GreskaCrm && greska.status === 422) {
       return fail("PRIJAVA_ODBIJENA", "Ovaj email ne može da se prijavi. Proveri da li je dobro upisan.");
     }
     return fail("CRM_GRESKA", "Prijava trenutno ne radi. Probaj ponovo malo kasnije.", 502);

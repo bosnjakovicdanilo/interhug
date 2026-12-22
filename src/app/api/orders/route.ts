@@ -32,11 +32,11 @@ export async function POST(request: Request) {
     }
     const nova = await kreirajPorudzbinu(provera.podaci, korisnik);
 
-    // Samo kupac koji je to štiklirao ide u listu „Postojeći kupci“. Greška u Brevo-u ne utiče na porudžbinu.
+    // Samo kupac koji je to štiklirao ide u grupu „Postojeći kupci“. Greška u MailerLite-u ne utiče na porudžbinu.
     if ((telo as { newsletter?: unknown }).newsletter === true && crmJePodesen()) {
       const { ime, prezime } = provera.podaci.kupac;
       const email = provera.podaci.kupac.email ?? korisnik!.email;
-      after(() => dodajKupca({ email, ime, prezime }).catch((greska) => console.error("Kupac nije dodat u Brevo:", greska)));
+      after(() => dodajKupca({ email, ime, prezime }).catch((greska) => console.error("Kupac nije dodat u MailerLite:", greska)));
     }
     return ok(nova, { status: 201 });
   } catch (greska) {

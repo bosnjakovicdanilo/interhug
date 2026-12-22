@@ -77,7 +77,7 @@ ${red(`<a href="${link(a, kampanja, "/")}">${slika(a, "logo.png", "Interhug", 17
 ${sadrzaj}
 <tr><td align="center" bgcolor="${CARBON}" style="padding:36px 32px">
 ${slika(a, "znak-beli.png", "", 72, "margin:0 auto")}
-<p style="margin:18px 0 0;${FONT};font-size:14px;line-height:22px;color:#c9c6c1">Dobijaš ovaj mejl jer si se prijavio ili prijavila na Interhug newsletter.<br><a href="{{ unsubscribe }}" style="color:${SNOW}">Odjavi se</a></p>
+<p style="margin:18px 0 0;${FONT};font-size:14px;line-height:22px;color:#c9c6c1">Dobijaš ovaj mejl jer si se prijavio ili prijavila na Interhug newsletter.<br><a href="{$unsubscribe}" style="color:${SNOW}">Odjavi se</a></p>
 </td></tr>
 </table>
 </td></tr></table>
@@ -135,7 +135,7 @@ export const NEWSLETTERI: Newsletter[] = [
     grupa: "kupci",
     ...kupci,
     html: (a) => {
-      // Glasa se klikom: Brevo u izveštaju broji klikove na svaki link posebno.
+      // Glasa se klikom: MailerLite u izveštaju broji klikove na svaki link posebno.
       const glas = (dizajn: string, naziv: string, opis: string, pozadina: string) =>
         `<td width="50%" valign="top" style="padding:0 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" bgcolor="${pozadina}" style="border-radius:20px;padding:34px 14px"><p style="margin:0;${FONT};font-size:26px;line-height:28px;font-weight:900;text-transform:uppercase;color:${SNOW}">${naziv}</p><p style="margin:8px 0 22px;${FONT};font-size:15px;line-height:22px;color:${SNOW}">${opis}</p>${dugme("Glasam", link(a, "glasanje", "/kolekcije", `glas-${dizajn}`), SNOW, CARBON)}</td></tr></table></td>`;
       return okvir(
