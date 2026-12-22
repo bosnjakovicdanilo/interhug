@@ -349,6 +349,16 @@
     }
   }
 
+  /* Poglavlje kolekcije: na većem ekranu zauzima ceo prozor i ostaje na mestu dok ga sledeće ne prekrije */
+  @media (min-width: 64rem) and (min-height: 560px) {
+    .poglavlje {
+      position: sticky;
+      top: var(--visina-headera);
+      height: calc(100svh - var(--visina-headera));
+      overflow: hidden;
+    }
+  }
+
   /* Padajuća lista (components/ui/Select). Otvorena izgleda kao meni naloga u headeru. */
   .padajuca-lista {
     appearance: none;
