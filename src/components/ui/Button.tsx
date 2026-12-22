@@ -7,12 +7,12 @@ type Velicina = "sm" | "md" | "lg";
 const osnova =
   "inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase tracking-wider transition duration-150 disabled:pointer-events-none disabled:opacity-50";
 
-// Dugme ima debljinu kao na starim uređajima i utone kad se pritisne.
-const pritisak = "active:translate-y-1 active:shadow-none";
+// Tanka donja ivica kao na starim tasterima, dugme utone kad se pritisne.
+const pritisak = "active:translate-y-[3px] active:shadow-none";
 
 const varijante: Record<Varijanta, string> = {
-  primary: `bg-wine text-snow shadow-[inset_0_0_0_3px_var(--color-wine),inset_0_0_0_4px_rgb(250_250_250/0.4),0_4px_0_#4a0a0c] hover:bg-crimson hover:shadow-[inset_0_0_0_3px_var(--color-crimson),inset_0_0_0_4px_rgb(250_250_250/0.6),0_4px_0_#7f1416] ${pritisak}`,
-  secondary: `border-[1.5px] border-carbon bg-etiketa text-carbon shadow-[0_4px_0_var(--color-carbon)] hover:border-wine hover:text-wine hover:shadow-[0_4px_0_var(--color-wine)] ${pritisak}`,
+  primary: `bg-wine text-snow shadow-[0_3px_0_#4a0a0c] hover:bg-crimson hover:shadow-[0_3px_0_var(--color-wine)] ${pritisak}`,
+  secondary: `border-[1.5px] border-carbon bg-list text-carbon shadow-[0_3px_0_var(--color-carbon)] hover:border-wine hover:text-wine hover:shadow-[0_3px_0_var(--color-wine)] ${pritisak}`,
   ghost: "text-carbon hover:bg-paper-dark",
 };
 

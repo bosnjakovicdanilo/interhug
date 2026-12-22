@@ -83,10 +83,10 @@ export function Chatbot() {
           otvoren ? "invisible" : ""
         }`}
       >
-        <span className="relative w-3.5 rounded-l-md bg-crimson shadow-[-3px_3px_10px_rgb(23_23_23/0.25)]" />
-        <span className="papir relative flex items-center gap-3 border-y-2 border-crimson bg-etiketa pl-3 pr-6">
+        <span className="relative w-3.5 rounded-l-md bg-crimson" />
+        <span className="relative flex items-center gap-3 border-y border-carbon/15 bg-list pl-3 pr-6">
           <Image src="/brand/znak-boja.svg" alt="" width={40} height={31} className="h-auto w-10" />
-          <span className="whitespace-nowrap font-rukopis text-2xl leading-none text-wine">Pitaj nas nešto</span>
+          <span className="whitespace-nowrap font-bold">Pitaj nas nešto</span>
         </span>
       </button>
 
@@ -95,10 +95,10 @@ export function Chatbot() {
           id="interhug-chat"
           role="dialog"
           aria-label="Interhug chat"
-          className="prozor-ulaz papir fixed inset-x-0 bottom-0 z-[80] flex h-[85dvh] flex-col overflow-hidden rounded-t-[22px] border-2 border-wine bg-paper shadow-2xl shadow-carbon/40 sm:inset-x-auto sm:bottom-6 sm:right-8 sm:h-[min(620px,calc(100dvh-7rem))] sm:w-[390px] sm:rounded-[22px]"
+          className="prozor-ulaz fixed inset-x-0 bottom-0 z-[80] flex h-[85dvh] flex-col overflow-hidden rounded-t-[22px] bg-paper shadow-2xl shadow-carbon/40 sm:inset-x-auto sm:bottom-6 sm:right-8 sm:h-[min(620px,calc(100dvh-7rem))] sm:w-[390px] sm:rounded-[22px]"
         >
           <header className="flex items-center gap-3 bg-wine px-5 pb-3.5 pt-4 text-snow">
-            <span className="grid size-12 shrink-0 -rotate-6 place-items-center rounded-md bg-etiketa shadow-polaroid">
+            <span className="grid size-12 shrink-0 place-items-center rounded-full bg-list">
               <Image src="/brand/znak-boja.svg" alt="" width={34} height={27} className="h-auto w-[34px]" />
             </span>
             <div className="flex-1">
@@ -114,18 +114,17 @@ export function Chatbot() {
               <RiCloseLine className="size-6" />
             </button>
           </header>
-          <div aria-hidden className="pruge shrink-0" />
 
           <div className="skrol flex-1 px-4 py-5" aria-live="polite">
             <ul className="flex flex-col gap-3">
               {poruke.map((p) =>
                 p.od === "korisnik" ? (
-                  <li key={p.id} className="max-w-[85%] self-end rounded-2xl rounded-br-none bg-wine px-4 py-2.5 text-snow shadow-[2px_3px_0_rgb(127_20_22/0.2)]">
+                  <li key={p.id} className="max-w-[85%] self-end rounded-2xl rounded-br-none bg-wine px-4 py-2.5 text-snow">
                     {p.tekst}
                   </li>
                 ) : (
                   <li key={p.id} className="flex max-w-[90%] flex-col gap-2 self-start">
-                    <div className="flex flex-col gap-2 rounded-2xl rounded-bl-none bg-list px-4 py-3 text-[15px] leading-relaxed shadow-[2px_3px_0_rgb(23_23_23/0.08)]">
+                    <div className="flex flex-col gap-2 rounded-2xl rounded-bl-none bg-list px-4 py-3 text-[15px] leading-relaxed">
                       {p.odgovor.tekst.map((pasus, i) => (
                         <p key={i}>{pasus}</p>
                       ))}
@@ -187,7 +186,7 @@ export function Chatbot() {
                     key={pon.id}
                     type="button"
                     onClick={() => izaberi(pon.id, pon.pitanje)}
-                    className="rounded-lg border-[1.5px] border-dashed border-wine/45 bg-list/70 px-3.5 py-2 text-left text-sm font-bold transition hover:border-solid hover:border-wine hover:text-wine"
+                    className="rounded-2xl border border-carbon/20 bg-list px-3.5 py-2 text-left text-sm font-bold transition hover:border-wine hover:text-wine"
                   >
                     {pon.pitanje}
                   </button>
@@ -197,7 +196,7 @@ export function Chatbot() {
             <div ref={kraj} />
           </div>
 
-          <form onSubmit={posalji} className="flex items-center gap-2 border-t-2 border-dashed border-wine/25 p-3">
+          <form onSubmit={posalji} className="flex items-center gap-2 border-t border-carbon/10 p-3">
             <input
               ref={polje}
               value={unos}

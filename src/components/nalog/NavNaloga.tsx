@@ -20,13 +20,13 @@ export const DELOVI_NALOGA = [
   { href: "/nalog/podaci", naziv: "Podaci i lozinka", Ikonica: RiLockPasswordLine },
 ];
 
-// Delovi naloga kao jezičci na fascikli. Otvoreni je iste boje kao list ispod, pa izgledaju kao jedan komad.
+// Delovi naloga, istog izgleda kao kategorije u prodavnici.
 export function NavNaloga() {
   const putanja = usePathname();
   const lista = useAktivnaStavka<HTMLElement>(putanja);
   return (
-    <nav ref={lista} aria-label="Nalog" className="overflow-x-auto px-3 pt-2 [scrollbar-width:none] sm:px-8">
-      <ul className="flex w-max gap-1.5">
+    <nav ref={lista} aria-label="Nalog" className="overflow-x-auto [scrollbar-width:none]">
+      <ul className="mx-auto flex w-max gap-2">
         {DELOVI_NALOGA.map(({ href, naziv, Ikonica }) => {
           const aktivan = putanja === href;
           return (
@@ -34,10 +34,10 @@ export function NavNaloga() {
               <Link
                 href={href}
                 aria-current={aktivan ? "page" : undefined}
-                className={`flex items-center gap-2 rounded-t-xl px-4 pt-3 text-sm font-black uppercase tracking-wide transition sm:px-5 ${
+                className={`flex items-center gap-2 rounded-full border-[1.5px] px-4 py-2.5 text-sm font-bold transition ${
                   aktivan
-                    ? "-mt-1.5 bg-list pb-4 text-wine shadow-[0_-3px_0_var(--color-crimson)]"
-                    : "bg-paper-dark pb-2.5 text-carbon/75 hover:bg-[#d9ccb6] hover:text-carbon"
+                    ? "border-carbon bg-carbon text-snow"
+                    : "border-carbon/20 hover:border-carbon"
                 }`}
               >
                 <Ikonica className="size-[18px]" />

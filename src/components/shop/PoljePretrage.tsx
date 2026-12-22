@@ -101,7 +101,7 @@ export function PoljePretrage({ otvoreno, onZatvori }: PoljeProps) {
     <div
       ref={omotac}
       inert={!otvoreno}
-      className="absolute inset-x-2.5 top-1/2 -translate-y-1/2 md:left-auto md:right-[calc(3*48px+clamp(10px,1.6vw,24px))] md:w-[min(600px,46vw)]"
+      className="absolute inset-x-2.5 top-1/2 -translate-y-1/2 md:left-auto md:right-[calc(3*48px+clamp(12px,3vw,44px))] md:w-[min(600px,46vw)]"
     >
       <Form
         action="/pretraga"
@@ -139,7 +139,7 @@ export function PoljePretrage({ otvoreno, onZatvori }: PoljeProps) {
       </Form>
 
       {predlozi && (
-        <div className="papir skrol absolute inset-x-0 top-full mt-4 max-h-[calc(100dvh-var(--visina-headera)-24px)] rounded-2xl border border-carbon/10 bg-etiketa p-3 shadow-xl shadow-carbon/20">
+        <div className="skrol absolute inset-x-0 top-full mt-4 max-h-[calc(100dvh-var(--visina-headera)-24px)] rounded-2xl border border-carbon/10 bg-list p-3 shadow-xl shadow-carbon/20">
           <ListaPredloga predlozi={predlozi} izabran={izabran} onZatvori={zatvori} />
         </div>
       )}

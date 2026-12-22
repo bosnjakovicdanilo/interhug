@@ -29,7 +29,7 @@ export default async function MojiKuponiPage() {
       </NaslovNaloga>
 
       {kuponi.length === 0 ? (
-        <p className="karta bg-paper px-10 py-8 text-center text-carbon/70">Još nemaš ličnih kupona. Prvi stiže posle prve kupovine.</p>
+        <p className="rounded-2xl bg-paper px-6 py-8 text-center text-carbon/70">Još nemaš ličnih kupona. Prvi stiže posle prve kupovine.</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {kuponi.map((k) => {
@@ -37,15 +37,15 @@ export default async function MojiKuponiPage() {
             return (
               <li
                 key={k.id}
-                className={`karta flex flex-col gap-3 px-9 py-6 ${
+                className={`flex flex-col gap-3 rounded-2xl p-6 ${
                   vazi ? "bg-wine text-snow" : "bg-paper text-carbon/70"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`font-mono text-xl font-bold ${vazi ? "" : "line-through"}`}>{k.kod}</span>
+                  <span className={`text-xl font-bold ${vazi ? "" : "line-through"}`}>{k.kod}</span>
                   {k.stanje !== "VAZI" && <Badge ton="carbon">{STANJE[k.stanje]}</Badge>}
                 </div>
-                <p className={`text-lg font-black ${vazi ? "font-rukopis text-[28px]! font-normal! leading-none" : ""}`}>{opisPopusta(k)}</p>
+                <p className="text-lg font-black">{opisPopusta(k)}</p>
                 <p className="text-sm">
                   {k.minIznosPorudzbine > 0 && `Za porudžbine od ${formatCena(k.minIznosPorudzbine)}. `}
                   {k.vaziDo ? `Važi do ${datumSr(k.vaziDo)}` : "Bez roka važenja."}

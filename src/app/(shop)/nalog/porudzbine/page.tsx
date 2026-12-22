@@ -27,7 +27,7 @@ export default async function MojePorudzbinePage() {
           <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
         </div>
       ) : (
-        <ul className="divide-y-2 divide-dashed divide-carbon/15 border-y-2 border-dashed border-carbon/15">
+        <ul className="divide-y divide-carbon/10 border-y border-carbon/10">
           {porudzbine.map((p) => {
             const s = STATUS_PORUDZBINE[p.status];
             const komada = p.stavke.reduce((z, st) => z + st.kolicina, 0);

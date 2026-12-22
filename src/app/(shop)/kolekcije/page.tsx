@@ -30,7 +30,7 @@ async function Zid({ searchParams }: { searchParams: PageProps<"/kolekcije">["se
             <Polaroid
               href={`/proizvodi/${p.slug}`}
               natpis={p.naziv.replace(" Heavyweight", "")}
-              className={`${i % 3 === 0 ? "selotejp" : ""} group text-[clamp(18px,1.9vw,27px)] ${NAGIBI[i % NAGIBI.length]}`}
+              className={`group text-[clamp(18px,1.9vw,27px)] ${NAGIBI[i % NAGIBI.length]}`}
             >
               <SlikaProizvoda
                 slika={p.slika ?? "/brand/znak-crni.svg"}

@@ -9,18 +9,10 @@ import { Badge, Button, ButtonLink } from "@/components/ui";
 import { formatCena } from "@/lib/format";
 import { useListaZelja, type StavkaListe } from "./ListaZeljaProvider";
 
-function SrceNaPapiru() {
-  return (
-    <span aria-hidden className="selotejp mb-1 grid size-28 -rotate-3 place-items-center bg-white shadow-polaroid">
-      <RiHeart3Line className="size-14 text-crimson" />
-    </span>
-  );
-}
-
 export function ListaZeljaStranica() {
   const { stavke, ucitano, prijavljen, greska } = useListaZelja();
 
-  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse list-papira" />;
+  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse kartica" />;
 
   // Stranica je iza prijave; ovo se vidi samo ako prijava u međuvremenu istekne.
   if (!prijavljen) {
@@ -43,7 +35,7 @@ export function ListaZeljaStranica() {
   if (!stavke.length) {
     return (
       <div className="flex flex-col items-center gap-4 py-8 text-center">
-        <SrceNaPapiru />
+        <RiHeart3Line aria-hidden className="size-14 text-crimson" />
         <p className="font-rukopis text-[34px] leading-none text-wine">Ovde još nema ničega</p>
         <p className="text-carbon/70">Klikni srce na proizvodu koji ti se dopada i sačuvaj ga za kasnije.</p>
         <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
@@ -98,7 +90,7 @@ function Stavka({ stavka: s }: { stavka: StavkaListe }) {
   }
 
   return (
-    <li className="grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-xl border border-carbon/10 bg-white shadow-polaroid sm:flex sm:flex-col">
+    <li className="grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-xl border border-carbon/10 bg-white sm:flex sm:flex-col">
       <Link href={href} className="relative block bg-paper-dark sm:aspect-[4/5]">
         {s.slika && (
           <Image

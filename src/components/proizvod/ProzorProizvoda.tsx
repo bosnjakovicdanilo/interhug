@@ -11,7 +11,7 @@ import { jeProizvod, UProzoru, useListanje, useSusedi } from "./ListanjeProizvod
 const NAJKRACI_POTEZ = 60; // piksela prstom levo ili desno
 
 const strelica =
-  "place-items-center rounded-full border-[1.5px] border-carbon bg-etiketa shadow-[0_3px_0_var(--color-carbon)] transition hover:border-wine hover:text-wine hover:shadow-[0_3px_0_var(--color-wine)] active:translate-y-[3px] active:shadow-none";
+  "place-items-center rounded-full border-[1.5px] border-carbon/20 bg-list transition hover:border-wine hover:text-wine";
 
 function nazadNa(ispod: string | null) {
   if (ispod?.startsWith("/kolekcije")) return "Nazad na kolekciju";
@@ -111,7 +111,7 @@ function Prozor({ putanja, children }: { putanja: string; children: ReactNode })
         aria-modal="true"
         aria-label="Proizvod"
         data-prozor
-        className="prozor-ulaz papir absolute inset-x-0 bottom-0 top-[calc(var(--visina-headera)+4px)] mx-auto max-w-[1280px] overflow-hidden rounded-t-[22px] bg-paper shadow-2xl shadow-carbon/50 md:inset-x-20 xl:inset-x-24"
+        className="prozor-ulaz absolute inset-x-0 bottom-0 top-[var(--visina-headera)] mx-auto max-w-[1280px] overflow-hidden rounded-t-[22px] bg-paper shadow-2xl shadow-carbon/50 md:inset-x-20 xl:inset-x-24"
       >
         <div
           ref={prozor}
@@ -124,14 +124,14 @@ function Prozor({ putanja, children }: { putanja: string; children: ReactNode })
           className="h-full overflow-y-auto overflow-x-hidden overscroll-contain outline-none pointer-fine:[scrollbar-width:none]"
         >
           <div>
-            <div className="papir sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b-2 border-dashed border-wine/25 bg-paper px-4 sm:px-8">
+            <div className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-carbon/10 bg-paper px-4 sm:px-8">
               <button type="button" onClick={zatvori} className="flex min-h-11 items-center gap-2 font-black uppercase tracking-wide text-wine hover:text-crimson max-sm:text-sm">
                 <RiArrowLeftLine className="size-5" />
                 {nazadNa(ispod)}
               </button>
               {susedi && (
                 <div className="flex items-center gap-2.5">
-                  <span className="font-rukopis text-xl leading-none">
+                  <span className="text-sm font-bold text-carbon/70">
                     {susedi.redni} / {susedi.ukupno}
                   </span>
                   {strelice?.map((s) => strelicaLink(s, "grid size-10 md:hidden"))}

@@ -24,7 +24,7 @@ function Poruke({ greska, uspeh }: { greska: string | null; uspeh: string | null
   );
 }
 
-const okvir = "flex max-w-3xl flex-col gap-4 border-t-2 border-dashed border-carbon/15 pt-7";
+const okvir = "flex max-w-3xl flex-col gap-4 border-t border-carbon/10 pt-7";
 
 export function FormaPodataka({ pocetno }: { pocetno: { ime: string; prezime: string; email: string } }) {
   const { osvezi } = useAuth();

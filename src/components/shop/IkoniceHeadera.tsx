@@ -31,7 +31,7 @@ function Ikonice({ putanja = "" }: { putanja?: string }) {
 
   return (
     <>
-      {/* Korpa (zadatak 19): otvara račun ispod headera, brojač se vidi tek kad se korpa učita */}
+      {/* Korpa (zadatak 19): otvara panel ispod headera, brojač se vidi tek kad se korpa učita */}
       <button
         type="button"
         className={`${ikonica} ${uKorpi ? "text-wine" : ""}`}

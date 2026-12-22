@@ -95,7 +95,7 @@ export function MeniNaloga({ className, krug }: { className: string; krug: strin
       {otvoren && (
         <div
           id="meni-naloga"
-          className="absolute right-0 top-full papir mt-4 w-64 overflow-hidden rounded-2xl border border-carbon/10 bg-etiketa shadow-xl shadow-carbon/20"
+          className="absolute right-0 top-full mt-4 w-64 overflow-hidden rounded-2xl border border-carbon/10 bg-list shadow-xl shadow-carbon/20"
         >
           <p className="border-b border-carbon/10 px-4 py-3 text-sm">
             <span className="block font-bold">

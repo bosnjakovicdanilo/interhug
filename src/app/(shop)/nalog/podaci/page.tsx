@@ -14,7 +14,7 @@ export default async function PodaciPage() {
       <NaslovNaloga>Podaci i lozinka</NaslovNaloga>
       <FormaPodataka pocetno={{ ime: korisnik.ime, prezime: korisnik.prezime, email: korisnik.email }} />
       <FormaLozinke />
-      <div className="flex flex-col items-start gap-3 border-t-2 border-dashed border-carbon/15 pt-7">
+      <div className="flex flex-col items-start gap-3 border-t border-carbon/10 pt-7">
         <p className="font-bold">Odjava</p>
         <p className="text-sm text-carbon/70">Na ovom uređaju ćeš morati ponovo da se prijaviš.</p>
         <DugmeOdjava />

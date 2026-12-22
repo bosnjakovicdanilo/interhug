@@ -182,11 +182,11 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
     }
   }
 
-  if (!ucitano) return <div aria-hidden className="h-96 animate-pulse list-papira" />;
+  if (!ucitano) return <div aria-hidden className="h-96 animate-pulse kartica" />;
 
   if (!stavke.length && !salje) {
     return (
-      <div className="flex flex-col items-start gap-4 list-papira p-6 sm:p-10">
+      <div className="flex flex-col items-start gap-4 kartica p-6 sm:p-10">
         <p className="text-xl font-bold">Korpa je prazna.</p>
         <p className="text-carbon/70">Dodaj nešto u korpu pa se vrati na plaćanje.</p>
         <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
@@ -208,7 +208,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
           </div>
         )}
 
-        <fieldset className="flex flex-col gap-4 list-papira p-6 sm:p-8">
+        <fieldset className="flex flex-col gap-4 kartica p-6 sm:p-8">
           <legend className="sr-only">Podaci za dostavu</legend>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-xl font-black uppercase">Podaci za dostavu</h2>
@@ -281,7 +281,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
         </fieldset>
 
         <fieldset
-          className="flex flex-col gap-3 list-papira p-6 sm:p-8"
+          className="flex flex-col gap-3 kartica p-6 sm:p-8"
           aria-describedby={greske.metod ? "metod-greska" : undefined}
         >
           <legend className="sr-only">Način plaćanja</legend>
@@ -325,7 +325,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
         </fieldset>
       </div>
 
-      <aside aria-label="Pregled porudžbine" className="pocepano flex flex-col gap-4 list-papira rounded-b-none p-6 pb-10 sm:p-8 sm:pb-11 lg:sticky lg:top-28">
+      <aside aria-label="Pregled porudžbine" className="flex flex-col gap-4 kartica p-6 sm:p-8 lg:sticky lg:top-28">
         <h2 className="text-xl font-black uppercase">Tvoja porudžbina</h2>
         <ul className="flex flex-col gap-3">
           {zaPorudzbinu.map((s) => (
