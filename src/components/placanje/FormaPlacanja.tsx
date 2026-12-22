@@ -8,7 +8,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { useKorpa } from "@/components/korpa/CartProvider";
 import { PoljeKupona } from "@/components/korpa/PoljeKupona";
 import { useKupon } from "@/components/korpa/useKupon";
-import { Button, ButtonLink, Input } from "@/components/ui";
+import { Button, ButtonLink, Input, Textarea } from "@/components/ui";
 import { formatCena } from "@/lib/format";
 import { CENA_DOSTAVE, NAZIV_METODA, OPIS_METODA } from "@/lib/placanje";
 
@@ -266,19 +266,18 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
               greska={greske.postanskiBroj}
             />
           </div>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor="polje-napomena" className="text-sm font-bold">
-              Napomena za kurira <span className="font-medium text-carbon/70">(nije obavezno)</span>
-            </label>
-            <textarea
-              id="polje-napomena"
-              rows={3}
-              maxLength={500}
-              value={polja.napomena}
-              onChange={(e) => promeni("napomena", e.target.value)}
-              className="rounded-xl border-[1.5px] border-carbon/15 bg-snow px-4 py-3 text-base font-medium outline-none transition focus:border-wine"
-            />
-          </div>
+          <Textarea
+            id="polje-napomena"
+            label={
+              <>
+                Napomena za kurira <span className="font-medium text-carbon/70">(nije obavezno)</span>
+              </>
+            }
+            rows={3}
+            maxLength={500}
+            value={polja.napomena}
+            onChange={(e) => promeni("napomena", e.target.value)}
+          />
         </fieldset>
 
         <fieldset
@@ -307,7 +306,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
                     setMetod(m);
                     setGreske((g) => ({ ...g, metod: undefined }));
                   }}
-                  className="mt-1 size-4 accent-wine"
+                  className="mt-0.5 size-5 shrink-0 accent-wine"
                 />
                 <span className="flex flex-col gap-0.5">
                   <span className="font-bold">{NAZIV_METODA[m]}</span>
@@ -380,7 +379,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
             type="checkbox"
             checked={newsletter}
             onChange={(e) => setNewsletter(e.target.checked)}
-            className="mt-0.5 size-4 shrink-0 accent-wine"
+            className="size-5 shrink-0 accent-wine"
           />
           Javite mi za nove kolekcije i kupone na email.
         </label>

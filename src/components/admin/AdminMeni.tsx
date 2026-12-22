@@ -18,7 +18,7 @@ export function AdminMeni({ stavke }: { stavke: StavkaMenija[] }) {
               <Link
                 href={s.href}
                 aria-current={aktivna(s.href) ? "page" : undefined}
-                className={`block rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+                className={`block rounded-full px-4 py-2.5 text-sm font-bold transition lg:rounded-xl ${
                   aktivna(s.href) ? "bg-wine text-snow" : "hover:bg-paper-dark"
                 }`}
               >

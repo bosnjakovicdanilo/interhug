@@ -28,8 +28,8 @@ export function ZaglavljeProdavnice({ kategorije, aktivna, stanje }: ZaglavljePr
                 <Link
                   href={linkProdavnice(k.slug, izabrana ? stanje : zaDrugu)}
                   aria-current={izabrana ? "page" : undefined}
-                  className={`block rounded-full border-[1.5px] border-carbon px-4 py-2.5 text-sm font-bold transition hover:bg-carbon hover:text-snow ${
-                    izabrana ? "bg-carbon text-snow" : ""
+                  className={`block rounded-full border-[1.5px] px-4 py-2.5 text-sm font-bold transition ${
+                    izabrana ? "border-carbon bg-carbon text-snow" : "border-carbon/20 hover:border-carbon"
                   }`}
                 >
                   {k.naziv}

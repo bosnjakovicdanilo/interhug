@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { Badge, Button } from "@/components/ui";
+import { Badge, Button, Potvrda, Textarea } from "@/components/ui";
 import { RatingStars } from "@/components/ui/RatingStars";
 
 type Recenzija = { id: string; autor: string; ocena: number; komentar: string | null; datumKreiranja: string; izmenjena: boolean };
@@ -168,6 +168,7 @@ function Pregled({ meta }: { meta: Meta }) {
 
 function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onPromena: () => Promise<void> }) {
   const [menja, setMenja] = useState(false);
+  const [pitanje, setPitanje] = useState(false);
   const [greska, setGreska] = useState<string | null>(null);
   const [radi, setRadi] = useState(false);
   const moja = meta.moja;
@@ -188,7 +189,7 @@ function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onProm
   }
 
   async function obrisi() {
-    if (!moja || !confirm("Da li sigurno želiš da obrišeš svoju recenziju?")) return;
+    if (!moja) return;
     setRadi(true);
     const r = await fetch(`/api/recenzije/${moja.id}`, { method: "DELETE" }).catch(() => null);
     setRadi(false);
@@ -217,10 +218,13 @@ function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onProm
           <button type="button" onClick={() => setMenja(true)} className="text-wine hover:underline">
             Izmeni
           </button>
-          <button type="button" onClick={obrisi} disabled={radi} className="text-carbon/60 hover:text-crimson">
+          <button type="button" onClick={() => setPitanje(true)} disabled={radi} className="text-carbon/60 hover:text-crimson">
             Obriši
           </button>
         </div>
+        <Potvrda otvoren={pitanje} onClose={() => setPitanje(false)} naslov="Obrisati recenziju?" dugme="Da, obriši" onPotvrda={obrisi}>
+          <p>Tvoja ocena i komentar biće trajno obrisani.</p>
+        </Potvrda>
       </div>
     );
   }
@@ -295,22 +299,19 @@ function FormaRecenzije({
           {ocena ? `${ocena} od 5` : "Klikni na zvezdicu"}
         </p>
       </div>
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
-        <span>
-          Komentar <span className="font-medium text-carbon/50">(nije obavezno)</span>
-        </span>
-        <textarea
-          value={komentar}
-          onChange={(e) => setKomentar(e.target.value)}
-          maxLength={MAKS_KOMENTAR}
-          rows={4}
-          placeholder="Kako ti stoji, kakav je materijal, da li bi preporučio?"
-          className="rounded-xl border-[1.5px] border-carbon/15 bg-snow px-4 py-3 font-medium outline-none transition placeholder:text-carbon/40 focus:border-wine"
-        />
-        <span className="self-end text-xs font-medium text-carbon/50">
-          {komentar.length}/{MAKS_KOMENTAR}
-        </span>
-      </label>
+      <Textarea
+        label={
+          <>
+            Komentar <span className="font-medium text-carbon/50">(nije obavezno)</span>
+          </>
+        }
+        value={komentar}
+        onChange={(e) => setKomentar(e.target.value)}
+        maxLength={MAKS_KOMENTAR}
+        rows={4}
+        placeholder="Kako ti stoji, kakav je materijal, da li bi preporučio?"
+        opis={`${komentar.length}/${MAKS_KOMENTAR}`}
+      />
       {greska && (
         <p role="alert" className="text-sm font-medium text-crimson">
           {greska}

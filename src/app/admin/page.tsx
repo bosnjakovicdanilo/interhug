@@ -13,7 +13,7 @@ export default async function AdminPregledPage() {
   const kartice = [
     { naziv: "Nove porudžbine", vrednost: nove, opis: "čekaju obradu", href: "/admin/porudzbine?status=NOVA" },
     { naziv: "Aktivnih proizvoda", vrednost: p.aktivnih, opis: `od ukupno ${p.ukupno}`, href: "/admin/proizvodi?status=aktivni" },
-    { naziv: "Istaknuto na početnoj", vrednost: p.istaknutih, opis: "aktivni i istaknuti", href: "/admin/proizvodi" },
+    { naziv: "Istaknuti proizvodi", vrednost: p.istaknutih, opis: "aktivni i istaknuti", href: "/admin/proizvodi" },
     { naziv: "Varijanti bez zalihe", vrednost: p.nemaNaStanju, opis: "zaliha je 0", href: "/admin/proizvodi" },
     { naziv: "Pri kraju", vrednost: p.malo, opis: "varijanti sa 1 do 5 komada", href: "/admin/proizvodi" },
   ];

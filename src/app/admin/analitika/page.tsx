@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Najprodavaniji, PrihodPoDanima, PrihodPoMesecima } from "@/components/admin/analitika/Grafikoni";
 import { METOD_PLACANJA, STATUS_INFO } from "@/components/admin/statusi";
 import { analitika, PERIODI, PODRAZUMEVAN_PERIOD, type Kpi } from "@/lib/analitika";
+import { FilterLink } from "@/components/admin/FilterLink";
 import { zahtevajUlogu } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
 
@@ -57,8 +58,11 @@ function Odeljak({ naslov, opis, children, className = "" }: { naslov: string; o
 
 function Tabela({ zaglavlje, redovi }: { zaglavlje: string[]; redovi: (string | number)[][] }) {
   return (
-    <details className="mt-3 text-sm">
-      <summary className="cursor-pointer font-bold text-wine">Prikaži kao tabelu</summary>
+    <details className="group mt-3 text-sm">
+      <summary className="flex cursor-pointer list-none items-center gap-2 font-bold text-wine [&::-webkit-details-marker]:hidden">
+        Prikaži kao tabelu
+        <span aria-hidden className="text-lg leading-none transition group-open:rotate-45">+</span>
+      </summary>
       <div className="mt-2 max-h-72 overflow-auto rounded-xl border border-carbon/10">
         <table className="w-full">
           <thead className="sticky top-0 bg-paper text-left">
@@ -106,16 +110,14 @@ export default async function AnalitikaPage({ searchParams }: PageProps<"/admin/
             {datum(a.od)} – {datum(a.do)} · otkazane porudžbine se ne računaju u prihod
           </p>
         </div>
-        <nav aria-label="Period" className="flex gap-1 rounded-full bg-snow p-1">
+        <nav aria-label="Period" className="flex flex-wrap gap-1.5">
           {PERIODI.map((p) => (
-            <Link
+            <FilterLink
               key={p.vrednost}
               href={p.vrednost === PODRAZUMEVAN_PERIOD ? "/admin/analitika" : `/admin/analitika?period=${p.vrednost}`}
-              aria-current={p.vrednost === period ? "true" : undefined}
-              className={`rounded-full px-4 py-2 text-sm font-bold ${p.vrednost === period ? "bg-carbon text-snow" : "hover:bg-paper-dark"}`}
-            >
-              {p.naziv}
-            </Link>
+              aktivan={p.vrednost === period}
+              naziv={p.naziv}
+            />
           ))}
         </nav>
       </div>

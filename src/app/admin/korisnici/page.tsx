@@ -6,6 +6,9 @@ import { Badge } from "@/components/ui";
 import type { Uloga } from "@/db/schema";
 import { brojPoUlozi, listaKorisnika, ULOGE, type FilterStatusa } from "@/lib/admin-korisnici";
 import { zahtevajUlogu } from "@/lib/auth";
+import { FilterLink } from "@/components/admin/FilterLink";
+import { PretragaAdmina } from "@/components/admin/PretragaAdmina";
+import { StraneAdmina } from "@/components/admin/StraneAdmina";
 
 export const metadata: Metadata = { title: "Korisnici" };
 export const instant = false;
@@ -40,8 +43,6 @@ export default async function AdminKorisniciPage({ searchParams }: PageProps<"/a
     const upit = p.toString();
     return `/admin/korisnici${upit ? `?${upit}` : ""}`;
   };
-  const cip = (aktivan: boolean) =>
-    `flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ${aktivan ? "bg-carbon text-snow" : "bg-snow hover:bg-paper-dark"}`;
 
   return (
     <div className="flex flex-col gap-6">
@@ -52,42 +53,22 @@ export default async function AdminKorisniciPage({ searchParams }: PageProps<"/a
         </p>
       </div>
 
-      <form role="search" className="flex w-full max-w-lg gap-2">
-        {uloga && <input type="hidden" name="uloga" value={uloga} />}
-        {status && <input type="hidden" name="status" value={status} />}
-        <input
-          name="q"
-          type="search"
-          defaultValue={q}
-          placeholder="Ime, prezime ili email"
-          aria-label="Traži korisnike"
-          className="w-full rounded-xl border-[1.5px] border-carbon/15 bg-snow px-4 py-2.5 font-medium outline-none focus:border-wine"
-        />
-        <button type="submit" className="rounded-xl bg-carbon px-4 font-bold text-snow">
-          Traži
-        </button>
-      </form>
+      <PretragaAdmina q={q} placeholder="Ime, prezime ili email" naziv="Traži korisnike" filteri={{ uloga, status }} />
 
       <div className="flex flex-col gap-2">
         <nav aria-label="Filter po ulozi" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <ul className="flex gap-1.5">
             {[null, ...ULOGE].map((u) => (
               <li key={u ?? "sve"} className="shrink-0">
-                <Link href={link({ uloga: u, page: 1 })} aria-current={(u ?? undefined) === uloga ? "true" : undefined} className={cip((u ?? undefined) === uloga)}>
-                  {u ? NAZIV_ULOGE[u] : "Svi"}
-                  <span className="opacity-60">{u ? poUlozi[u] : ukupno}</span>
-                </Link>
+                <FilterLink href={link({ uloga: u, page: 1 })} aktivan={(u ?? undefined) === uloga} naziv={u ? NAZIV_ULOGE[u] : "Svi"} broj={u ? poUlozi[u] : ukupno} />
               </li>
             ))}
           </ul>
         </nav>
-        <nav aria-label="Filter po statusu" className="flex gap-1.5">
+        <nav aria-label="Filter po statusu" className="flex flex-wrap gap-1.5">
           {[null, ...STATUSI].map((s) => {
-            const aktivan = (s?.vrednost ?? undefined) === status;
             return (
-              <Link key={s?.vrednost ?? "svi"} href={link({ status: s?.vrednost ?? null, page: 1 })} aria-current={aktivan ? "true" : undefined} className={cip(aktivan)}>
-                {s?.naziv ?? "Svi statusi"}
-              </Link>
+              <FilterLink key={s?.vrednost ?? "svi"} href={link({ status: s?.vrednost ?? null, page: 1 })} aktivan={(s?.vrednost ?? undefined) === status} naziv={s?.naziv ?? "Svi statusi"} />
             );
           })}
         </nav>
@@ -135,23 +116,7 @@ export default async function AdminKorisniciPage({ searchParams }: PageProps<"/a
         </ul>
       )}
 
-      {meta.totalPages > 1 && (
-        <nav aria-label="Strane" className="flex items-center justify-center gap-2 text-sm font-bold">
-          {page > 1 && (
-            <Link href={link({ page: page - 1 })} className="rounded-full bg-snow px-4 py-2 hover:bg-paper-dark">
-              ← Prethodna
-            </Link>
-          )}
-          <span className="px-2 text-carbon/60">
-            Strana {page} od {meta.totalPages}
-          </span>
-          {page < meta.totalPages && (
-            <Link href={link({ page: page + 1 })} className="rounded-full bg-snow px-4 py-2 hover:bg-paper-dark">
-              Sledeća →
-            </Link>
-          )}
-        </nav>
-      )}
+      <StraneAdmina strana={page} ukupnoStrana={meta.totalPages} link={(p) => link({ page: p })} />
     </div>
   );
 }
