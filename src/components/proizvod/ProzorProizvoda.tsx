@@ -111,8 +111,24 @@ function Prozor({ putanja, children }: { putanja: string; children: ReactNode })
         aria-modal="true"
         aria-label="Proizvod"
         data-prozor
-        className="prozor-ulaz absolute inset-x-0 bottom-0 top-[var(--visina-headera)] mx-auto max-w-[1280px] overflow-hidden rounded-t-[22px] bg-paper shadow-2xl shadow-carbon/50 md:inset-x-20 xl:inset-x-24"
+        className="prozor-ulaz absolute inset-x-0 bottom-0 top-[var(--visina-headera)] mx-auto flex max-w-[1040px] flex-col overflow-hidden rounded-t-[22px] bg-paper shadow-2xl shadow-carbon/50 md:inset-x-20 lg:bottom-4 lg:top-[calc(var(--visina-headera)+16px)] lg:my-auto lg:h-[min(100dvh-var(--visina-headera)-32px,620px)] lg:rounded-[22px]"
       >
+        <div className="flex h-13 shrink-0 items-center justify-between gap-3 border-b border-carbon/10 px-4 sm:px-6">
+          <button type="button" onClick={zatvori} className="flex min-h-11 items-center gap-2 whitespace-nowrap text-sm font-black uppercase tracking-wide text-wine hover:text-crimson">
+            <RiArrowLeftLine className="size-5" />
+            {nazadNa(ispod)}
+          </button>
+          {susedi && (
+            <div className="flex items-center gap-2.5">
+              <span className="whitespace-nowrap text-sm font-bold text-carbon/70 max-[379px]:hidden">
+                {susedi.redni} / {susedi.ukupno}
+              </span>
+              {strelice?.map((s) => strelicaLink(s, "grid size-10 md:hidden"))}
+            </div>
+          )}
+        </div>
+
+        {/* Na telefonu se skroluje ceo sadržaj, a na većem ekranu samo desna strana (SadrzajProzora) */}
         <div
           ref={prozor}
           tabIndex={-1}
@@ -121,27 +137,10 @@ function Prozor({ putanja, children }: { putanja: string; children: ReactNode })
             dodir.current = slobodno ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
           }}
           onTouchEnd={naKrajDodira}
-          className="h-full overflow-y-auto overflow-x-hidden overscroll-contain outline-none pointer-fine:[scrollbar-width:none]"
+          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain outline-none lg:overflow-hidden pointer-fine:[scrollbar-width:none]"
         >
-          <div>
-            <div className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-carbon/10 bg-paper px-4 sm:px-8">
-              <button type="button" onClick={zatvori} className="flex min-h-11 items-center gap-2 font-black uppercase tracking-wide text-wine hover:text-crimson max-sm:text-sm">
-                <RiArrowLeftLine className="size-5" />
-                {nazadNa(ispod)}
-              </button>
-              {susedi && (
-                <div className="flex items-center gap-2.5">
-                  <span className="text-sm font-bold text-carbon/70">
-                    {susedi.redni} / {susedi.ukupno}
-                  </span>
-                  {strelice?.map((s) => strelicaLink(s, "grid size-10 md:hidden"))}
-                </div>
-              )}
-            </div>
-
-            <div key={putanja} className={`px-4 pb-16 pt-6 sm:px-8 sm:pt-8 lg:px-12 ${smer === "napred" ? "list-napred" : "list-nazad"}`}>
-              {children}
-            </div>
+          <div key={putanja} className={`lg:h-full ${smer === "napred" ? "list-napred" : "list-nazad"}`}>
+            {children}
           </div>
         </div>
         <Skrol okvir={prozor} />

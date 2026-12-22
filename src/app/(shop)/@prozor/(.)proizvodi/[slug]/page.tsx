@@ -1,6 +1,5 @@
 import { Suspense } from "react";
-import { KosturProizvoda } from "@/components/proizvod/KosturProizvoda";
-import { Proizvod } from "@/components/proizvod/Proizvod";
+import { KosturProzora, SadrzajProzora } from "@/components/proizvod/SadrzajProzora";
 
 // Naslov u kartici browsera je isti kao kad se proizvod otvori direktno.
 export { generateMetadata, generateStaticParams } from "../../../proizvodi/[slug]/page";
@@ -9,8 +8,8 @@ export { generateMetadata, generateStaticParams } from "../../../proizvodi/[slug
 // Ista adresa otvorena direktno (deljenje, Google, osvežavanje) prikazuje celu stranicu, app/(shop)/proizvodi/[slug].
 export default function ProizvodUProzoru({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<KosturProizvoda />}>
-      <Proizvod params={params} uProzoru />
+    <Suspense fallback={<KosturProzora />}>
+      <SadrzajProzora params={params} />
     </Suspense>
   );
 }

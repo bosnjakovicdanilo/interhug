@@ -9,6 +9,7 @@ import { useKorpa } from "@/components/korpa/CartProvider";
 import { useListaZelja } from "@/components/listaZelja/ListaZeljaProvider";
 import { Zaokruzeno } from "@/components/ui/Zaokruzeno";
 import { SACUVANO } from "@/lib/uloge";
+import { useMesto } from "./MestoUHeaderu";
 
 export const ikonica = "relative grid size-11 max-sm:w-10 place-items-center rounded-full transition hover:text-crimson";
 const krug = "inset-x-0 inset-y-0.5 h-10 w-full";
@@ -26,8 +27,9 @@ function Brojac({ broj }: { broj: number }) {
 function Ikonice({ putanja = "" }: { putanja?: string }) {
   const korpa = useKorpa();
   const zelje = useListaZelja();
-  const uKorpi = korpa.otvorena || putanja === "/korpa" || putanja === "/placanje";
-  const uSacuvanim = putanja === SACUVANO;
+  const { mesto, klikni } = useMesto(putanja);
+  const uKorpi = korpa.otvorena || mesto === "/korpa" || mesto === "/placanje";
+  const uSacuvanim = mesto === SACUVANO;
 
   return (
     <>
@@ -39,17 +41,18 @@ function Ikonice({ putanja = "" }: { putanja?: string }) {
         aria-expanded={korpa.otvorena}
         onClick={korpa.otvorena ? korpa.zatvori : korpa.otvori}
       >
-        {uKorpi && <Zaokruzeno className={krug} />}
+        {uKorpi && <Zaokruzeno mali className={krug} />}
         <RiShoppingBag3Line className="size-6" />
         <Brojac broj={korpa.brojStavki} />
       </button>
       <Link
         href={SACUVANO}
-        className={`${ikonica} max-[359px]:hidden ${uSacuvanim ? "text-wine" : ""}`}
+        onNavigate={() => klikni(SACUVANO)}
+        className={`${ikonica} samo-prijavljeni max-[359px]:hidden ${uSacuvanim ? "text-wine" : ""}`}
         aria-current={uSacuvanim ? "page" : undefined}
         aria-label={zelje.broj ? `Sačuvani proizvodi, ${zelje.broj}` : "Sačuvani proizvodi"}
       >
-        {uSacuvanim && <Zaokruzeno className={krug} />}
+        {uSacuvanim && <Zaokruzeno mali className={krug} />}
         <RiHeart3Line className="size-6" />
         <Brojac broj={zelje.broj} />
       </Link>

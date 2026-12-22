@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { Zaokruzeno } from "@/components/ui/Zaokruzeno";
+import { useMesto } from "./MestoUHeaderu";
 
 // „Prodavnica“ je označena i dok je otvoren neki proizvod.
 export const navigacija = [
@@ -13,14 +14,16 @@ export const navigacija = [
 ];
 
 function NavLinkovi({ putanja = "" }: { putanja?: string }) {
+  const { mesto, klikni } = useMesto(putanja);
   return (
     <ul className="flex gap-1 text-[15px] font-black uppercase tracking-[0.05em] lg:gap-4">
       {navigacija.map((stavka) => {
-        const aktivna = putanja === stavka.href || stavka.delovi.some((d) => putanja.startsWith(d));
+        const aktivna = mesto === stavka.href || stavka.delovi.some((d) => mesto.startsWith(d));
         return (
           <li key={stavka.href}>
             <Link
               href={stavka.href}
+              onNavigate={() => klikni(stavka.href)}
               prefetch // sadržaj je spreman pre klika
               aria-current={aktivna ? "page" : undefined}
               className={`relative block px-4 py-2.5 transition hover:text-crimson ${aktivna ? "text-wine" : ""}`}

@@ -69,10 +69,15 @@ export default function Home() {
 
       <InstagramObjava className={`${okvir} pb-16 sm:pb-24`} />
 
-      <section id="newsletter" className={`${okvir} scroll-mt-28 pb-4 sm:pb-10`}>
-        <div className="rounded-3xl bg-wine px-6 py-12 text-center text-snow sm:py-20">
-          <h2 className={naslov}>Ostani blizu</h2>
-          <p className="mx-auto mt-4 max-w-xl text-balance text-lg text-snow/85">Prvi saznaj za nove kolekcije i kupone.</p>
+      {/* Crvena površina ide od ivice do ivice i odmah se nastavlja u podnožje */}
+      <section id="newsletter" className="-mb-16 scroll-mt-[var(--visina-headera)] bg-wine text-snow">
+        <div className="mx-auto grid w-full max-w-[2200px] items-center gap-9 px-[var(--ivica-headera)] py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col gap-5">
+            <h2 className="text-[clamp(52px,8vw,132px)] font-black uppercase leading-[0.89] tracking-[-0.03em]">
+              Ostani <span className="block">blizu</span>
+            </h2>
+            <p className="max-w-md text-balance text-lg text-snow/85">Prvi saznaj za nove kolekcije i kupone.</p>
+          </div>
           <FormaNewsletter />
         </div>
       </section>

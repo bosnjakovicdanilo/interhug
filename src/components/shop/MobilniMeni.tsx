@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { stavkeNaloga } from "@/components/auth/MeniNaloga";
 import { Drawer } from "@/components/ui/Drawer";
-import { SACUVANO } from "@/lib/uloge";
 import { navigacija } from "./Navigacija";
 
 type MobilniMeniProps = {
@@ -19,10 +18,7 @@ export function MobilniMeni({ otvoren, onClose }: MobilniMeniProps) {
   // Stavke naloga zavise od toga ko je prijavljen (zadatak 12).
   const nalogStavke = korisnik
     ? stavkeNaloga(korisnik.uloga)
-    : [
-        { href: SACUVANO, naziv: "Sačuvano" },
-        { href: "/prijava", naziv: "Prijava" },
-      ];
+    : [{ href: "/prijava", naziv: "Prijava" }];
 
   return (
     <Drawer otvoren={otvoren} onClose={onClose} naslov="Meni" strana="levo">

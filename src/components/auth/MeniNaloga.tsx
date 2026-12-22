@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RiUser3Line } from "@remixicon/react";
+import { useMesto } from "@/components/shop/MestoUHeaderu";
 import { Zaokruzeno } from "@/components/ui/Zaokruzeno";
 import { SACUVANO } from "@/lib/uloge";
 import { useAuth, type Uloga } from "./AuthProvider";
@@ -28,6 +29,7 @@ export function MeniNaloga({ className, krug }: { className: string; krug: strin
   const { status, korisnik, odjava } = useAuth();
   const router = useRouter();
   const putanja = usePathname();
+  const { mesto, klikni } = useMesto(putanja);
   const [otvoren, setOtvoren] = useState(false);
   const omotac = useRef<HTMLDivElement>(null);
   const dugme = useRef<HTMLButtonElement>(null);
@@ -60,17 +62,18 @@ export function MeniNaloga({ className, krug }: { className: string; krug: strin
   }
 
   // Sačuvani proizvodi imaju svoju ikonicu, pa je tada zaokruženo srce, a ne profil.
-  const uProfilu = putanja !== SACUVANO && ["/nalog", "/prijava", "/registracija"].some((p) => putanja.startsWith(p));
+  const uProfilu = mesto !== SACUVANO && ["/nalog", "/prijava", "/registracija"].some((p) => mesto.startsWith(p));
 
   if (status !== "prijavljen" || !korisnik) {
     return (
       <Link
         href="/prijava"
+        onNavigate={() => klikni("/prijava")}
         className={`${className} ${uProfilu ? "text-wine" : ""}`}
         aria-current={uProfilu ? "page" : undefined}
         aria-label="Prijava"
       >
-        {uProfilu && <Zaokruzeno className={krug} />}
+        {uProfilu && <Zaokruzeno mali className={krug} />}
         <RiUser3Line className="size-6" />
       </Link>
     );
@@ -87,7 +90,7 @@ export function MeniNaloga({ className, krug }: { className: string; krug: strin
         aria-controls="meni-naloga"
         onClick={() => setOtvoren((o) => !o)}
       >
-        {(uProfilu || otvoren) && <Zaokruzeno className={krug} />}
+        {(uProfilu || otvoren) && <Zaokruzeno mali className={krug} />}
         <RiUser3Line className="size-6" />
         <span aria-hidden className="absolute right-2 top-2 size-2 rounded-full bg-crimson" />
       </button>

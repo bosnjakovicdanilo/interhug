@@ -11,8 +11,8 @@ type Props = {
   className?: string;
 };
 
-// Srce za listu želja (zadatak 24). Radi samo od sebe: zna da li je proizvod na listi,
-// a gosta šalje na prijavu i posle prijave doda proizvod.
+// Srce za listu želja (zadatak 24). Radi samo od sebe: zna da li je proizvod na listi.
+// Gostu se ne prikazuje. Ako prijava istekne dok je stranica otvorena, klik vodi na prijavu i posle nje doda proizvod.
 //   <DugmeListaZelja slug={proizvod.slug} />
 //   <DugmeListaZelja slug={proizvod.slug} prikaz="okruglo" />
 export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Props) {
@@ -26,7 +26,7 @@ export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Pr
         type="button"
         onClick={() => prebaci(slug)}
         aria-pressed={naListi}
-        className={`inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-carbon px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] transition hover:border-wine hover:text-wine ${className}`}
+        className={`samo-prijavljeni inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-carbon px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] transition hover:border-wine hover:text-wine ${className}`}
       >
         <Srce className={`size-5 ${naListi ? "text-crimson" : ""}`} />
         {naListi ? "Sačuvano" : "Sačuvaj"}
@@ -40,7 +40,7 @@ export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Pr
       onClick={() => prebaci(slug)}
       aria-pressed={naListi}
       aria-label={naListi ? "Ukloni iz sačuvanih" : "Sačuvaj proizvod"}
-      className={`grid shrink-0 place-items-center rounded-full transition ${
+      className={`samo-prijavljeni grid shrink-0 place-items-center rounded-full transition ${
         prikaz === "okruglo" ? "size-[52px] border-[1.5px] border-carbon hover:border-wine" : "size-10 bg-white hover:scale-110"
       } ${className}`}
     >

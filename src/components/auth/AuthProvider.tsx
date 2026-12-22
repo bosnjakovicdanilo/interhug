@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { zapisiPrijavu } from "@/lib/oznaka-prijave";
 
 // Ko je prijavljen, dostupno u celoj aplikaciji preko useAuth().
 // Razgovara sa /api/auth/* rutama (zadaci 9 i 10).
@@ -77,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const postavi = useCallback((k: Korisnik | null) => {
     setKorisnik(k);
     setStatus(k ? "prijavljen" : "gost");
+    zapisiPrijavu(k !== null);
   }, []);
 
   const osvezi = useCallback(async () => {

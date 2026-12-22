@@ -4,6 +4,7 @@ import { AuthProvider } from "@/components/auth/AuthProvider";
 import { CartProvider } from "@/components/korpa/CartProvider";
 import { ListaZeljaProvider } from "@/components/listaZelja/ListaZeljaProvider";
 import { Skrol } from "@/components/ui/Skrol";
+import { SKRIPTA_OZNAKE } from "@/lib/oznaka-prijave";
 import { ADRESA_SAJTA, OPEN_GRAPH, OPIS_SAJTA } from "@/lib/seo";
 import "./globals.css";
 
@@ -37,7 +38,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-Latn" className={`${satoshi.variable} ${rukopis.variable} h-full antialiased`}>
+    <html lang="sr-Latn" className={`${satoshi.variable} ${rukopis.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SKRIPTA_OZNAKE }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <AuthProvider>
           <CartProvider>

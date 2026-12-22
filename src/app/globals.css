@@ -117,6 +117,11 @@
       var(--color-paper);
   }
 
+  /* Srce i „Sačuvano“ vide samo prijavljeni. Oznaku na <html> postavljaju layout (pre prvog prikaza) i AuthProvider. */
+  html:not([data-prijavljen]) .samo-prijavljeni {
+    display: none !important;
+  }
+
   /* Kartica na kojoj stoje forme, stavke i pregledi */
   .kartica {
     border: 1px solid rgb(23 23 23 / 0.1);
@@ -174,6 +179,18 @@
       opacity 80ms;
   }
 
+  /* Krug u headeru se iscrtava kao olovkom. --duzina je malo veća od dužine linije u pikselima. */
+  .krug-olovkom {
+    stroke-dasharray: var(--duzina, 400px);
+    animation: olovka 480ms cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  }
+
+  @keyframes olovka {
+    from {
+      stroke-dashoffset: var(--duzina, 400px);
+    }
+  }
+
   /* Korpa se spušta ispod headera */
   .panel-korpe {
     translate: 0 calc(-100% - 24px);
@@ -223,7 +240,8 @@
 
     .list-napred,
     .list-nazad,
-    .prozor-ulaz {
+    .prozor-ulaz,
+    .krug-olovkom {
       animation: none;
     }
   }

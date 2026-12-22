@@ -182,7 +182,7 @@ Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje
 ## Lista želja
 
 - Srce na kartici proizvoda čuva proizvod na listi želja. Lista je u bazi i vezana za nalog, pa je ista na svakom uređaju.
-- Gost koji klikne srce ide na prijavu, a proizvod se doda na listu čim se prijavi.
+- Srce vide samo prijavljeni (klasa `samo-prijavljeni`, oznaka na `<html>` iz `src/lib/oznaka-prijave.ts`). Ako prijava istekne, klik na srce vodi na prijavu, a proizvod se posle nje doda na listu.
 - `/nalog/sacuvano` (deo naloga, stari `/lista-zelja` vodi tu): sačuvani proizvodi, izbor veličine i dodavanje u korpu, uklanjanje. Broj proizvoda se vidi na srcu u headeru.
 - Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="okruglo" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
 - API (samo prijavljen korisnik): `GET /api/lista-zelja`, `POST /api/lista-zelja` sa `{ slug }` ili `{ proizvodId }` (ponovni POST ništa ne duplira), `DELETE /api/lista-zelja/[slug ili id]`.
