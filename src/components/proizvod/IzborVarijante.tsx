@@ -1,13 +1,15 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { RiAddLine, RiSubtractLine } from "@remixicon/react";
 import { MAKS_KOLICINA, useKorpa } from "@/components/korpa/CartProvider";
 import { Button, Modal } from "@/components/ui";
 import type { BojaProizvoda } from "@/db/schema";
 import { formatCena } from "@/lib/format";
-import type { VarijantaProizvoda } from "@/lib/katalog";
 import type { RedTabele } from "@/lib/tabela-velicina";
+import type { VarijantaProizvoda } from "@/shared/types";
+import { IzborBoje } from "./IzborBoje";
+import { IzborKolicine } from "./IzborKolicine";
+import { IzborVelicine } from "./IzborVelicine";
 import { TabelaVelicina } from "./TabelaVelicina";
 
 type IzborProps = {
@@ -17,8 +19,6 @@ type IzborProps = {
   tabela?: RedTabele[];
   srce?: ReactNode; // dugme za listu želja, stoji pored dugmeta za korpu
 };
-
-const natpis = "text-sm font-bold uppercase tracking-[0.1em]";
 
 function porukaZalihe(zaliha: number) {
   if (zaliha === 0) return "Rasprodato";
@@ -80,37 +80,12 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela, srce }: Izbo
 
   return (
     <div className="flex flex-col gap-6">
-      {naziviBoja.length > 1 && (
-        <div role="group" aria-label="Boja">
-          <p className={`mb-3 ${natpis}`}>
-            Boja: <span className="font-medium normal-case tracking-normal">{boja}</span>
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {naziviBoja.map((b) => (
-              <button
-                key={b}
-                type="button"
-                aria-label={b}
-                aria-pressed={b === boja}
-                onClick={() => izaberiBoju(b)}
-                className={`grid size-11 place-items-center rounded-full border-2 transition ${
-                  b === boja ? "border-carbon" : "border-transparent hover:border-carbon/30"
-                }`}
-              >
-                <span
-                  className="size-8 rounded-full border border-carbon/20"
-                  style={{ backgroundColor: boje.find((x) => x.naziv === b)?.hex }}
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      {naziviBoja.length > 1 && <IzborBoje nazivi={naziviBoja} boje={boje} izabrana={boja} onIzbor={izaberiBoju} />}
 
       {uBoji.length > 0 && (
         <div role="group" aria-label="Veličina">
           <div className="mb-3 flex items-baseline justify-between gap-4">
-            <p className={natpis}>
+            <p className="text-sm font-bold uppercase tracking-[0.1em]">
               Veličina
               {uBoji[0].velicina === "UNI" && <span className="font-medium normal-case tracking-normal">: jedna veličina</span>}
             </p>
@@ -125,26 +100,14 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela, srce }: Izbo
             )}
           </div>
           {uBoji[0].velicina !== "UNI" && (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {uBoji.map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  disabled={v.zaliha === 0}
-                  aria-pressed={v.id === izabrana?.id}
-                  aria-label={v.zaliha === 0 ? `${v.velicina}, rasprodato` : v.velicina}
-                  onClick={() => {
-                    setVelicina(v.velicina);
-                    setTrebaVelicina(false);
-                  }}
-                  className={`h-13 rounded-xl border-[1.5px] px-1 font-bold transition disabled:cursor-not-allowed disabled:line-through disabled:opacity-35 ${
-                    v.id === izabrana?.id ? "border-carbon bg-carbon text-snow" : "border-carbon/20 enabled:hover:border-carbon"
-                  }`}
-                >
-                  {v.velicina}
-                </button>
-              ))}
-            </div>
+            <IzborVelicine
+              varijante={uBoji}
+              izabrana={izabrana?.id}
+              onIzbor={(v) => {
+                setVelicina(v);
+                setTrebaVelicina(false);
+              }}
+            />
           )}
           <p role="status" className={`mt-3 text-sm font-medium ${trebaVelicina || rasprodato ? "text-crimson" : "text-carbon/70"}`}>
             {trebaVelicina
@@ -159,29 +122,7 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela, srce }: Izbo
       )}
 
       <div className="flex gap-2.5">
-        <div role="group" aria-label="Količina" className="flex shrink-0 items-center rounded-full border-[1.5px] border-carbon">
-          <button
-            type="button"
-            aria-label="Smanji količinu"
-            disabled={komada <= 1}
-            onClick={() => setKolicina(komada - 1)}
-            className="grid size-12 place-items-center rounded-full disabled:opacity-30"
-          >
-            <RiSubtractLine className="size-4" />
-          </button>
-          <span aria-live="polite" className="w-6 text-center font-bold tabular-nums">
-            {komada}
-          </span>
-          <button
-            type="button"
-            aria-label="Povećaj količinu"
-            disabled={komada >= mozeJos}
-            onClick={() => setKolicina(komada + 1)}
-            className="grid size-12 place-items-center rounded-full disabled:opacity-30"
-          >
-            <RiAddLine className="size-4" />
-          </button>
-        </div>
+        <IzborKolicine kolicina={komada} najvise={mozeJos} onPromena={setKolicina} />
         <Button punaSirina className="max-sm:px-3" disabled={rasprodato || punaKorpa} onClick={dodajUKorpu}>
           {rasprodato ? (
             "Rasprodato"
