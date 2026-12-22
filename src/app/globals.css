@@ -224,9 +224,10 @@
   }
 
   /*
-    Prvi ekran početne. Veličine zavise od visine i širine bine (cqh, cqw), pa raspored
-    ostaje isti na svakom ekranu: naslov, dugmad, duksevi i traka na dnu.
-      --f naslov, --b dugmad, --k razmak, --h visina dukseva, --v koliko se dukseva vidi iznad trake
+    Prvi ekran početne: levo naslov i dugmad, desno duksevi koji izlaze iz trake.
+    Veličine zavise od visine i širine bine (cqh, cqw), pa raspored ostaje isti na svakom ekranu.
+      --f naslov, --b dugmad, --h visina dukseva, --v koliko se dukseva vidi iznad trake,
+      --levo ista ivica kao logo u headeru, --desno razmak dukseva od desne ivice
   */
   .hero {
     display: flex;
@@ -244,66 +245,81 @@
   }
 
   .hero-sadrzaj {
-    --f: min(7.5cqw, 24cqh);
-    --b: clamp(44px, 9.4cqh, 58px);
-    --k: 2.8cqh;
-    --v: 0.64;
-    --redova: 1;
-    --h: min(calc((95cqh - 0.92 * var(--redova) * var(--f) - var(--b) - 2 * var(--k)) / var(--v)), 104cqw);
+    --v: 0.7;
+    --h: min(calc(96cqh / var(--v)), 60cqw);
+    --desno: 3.4cqw;
+    --levo: calc(max(0px, (100cqw - 1500px) / 2) + clamp(12px, 3vw, 44px));
+    --b: clamp(44px, 9.4cqh, 62px);
+    /* „Zagrljaj“ je širok oko 4,9 veličina slova, a slika 0,85 svoje visine */
+    --f: min(20.5cqh, calc((97cqw - var(--levo) - var(--desno) - 0.85 * var(--h)) / 4.9));
     position: absolute;
     inset: 0;
   }
 
-  .hero-naslov {
+  .hero-tekst {
     position: absolute;
-    inset-inline: 0;
-    bottom: calc(var(--v) * var(--h) + var(--b) + 1.8 * var(--k));
+    z-index: 1;
+    inset: 0 auto 0 var(--levo);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5cqh;
+  }
+
+  .hero-naslov {
+    margin-left: -0.02em; /* slova imaju malo praznog prostora sa strane */
     font-size: var(--f);
     line-height: 0.92;
     letter-spacing: -0.03em;
-    text-align: center;
     white-space: nowrap;
   }
 
+  .hero-naslov span {
+    display: block;
+  }
+
   .hero-dugmad {
-    position: absolute;
-    z-index: 1;
-    inset-inline: 0;
-    bottom: calc(var(--v) * var(--h) + var(--k));
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    padding-inline: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3cqh;
   }
 
   .hero-dugme {
-    width: clamp(190px, 15cqw, 240px);
+    width: clamp(200px, 17cqw, 270px);
     height: var(--b);
     white-space: nowrap;
   }
 
   .hero-zagrljaj {
     position: absolute;
-    left: 50%;
+    right: var(--desno);
     bottom: calc((var(--v) - 1) * var(--h));
     width: auto;
     max-width: none;
     height: var(--h);
-    translate: -50% 0;
   }
 
-  /* Uspravan ekran (telefon): naslov u dva reda, dugmad preko cele širine */
+  /* Uspravan ekran (telefon): tekst gore levo, dugmad jedno pored drugog, duksevi ispod */
   @media (max-aspect-ratio: 1/1) {
     .hero-sadrzaj {
-      --f: min(14.6cqw, 15cqh);
+      --levo: 16px;
+      --desno: 2cqw;
+      --f: min(17.5cqw, 12.5cqh);
       --b: 50px;
       --v: 0.74;
-      --redova: 2;
-      --h: min(calc((95cqh - 1.84 * var(--f) - var(--b) - 2 * var(--k)) / var(--v)), 108cqw);
+      --h: min(calc((91cqh - 2.76 * var(--f) - var(--b)) / var(--v)), 113cqw);
     }
 
-    .hero-naslov span {
-      display: block;
+    .hero-tekst {
+      right: 16px;
+      bottom: calc(var(--v) * var(--h));
+      gap: 2.4cqh;
+    }
+
+    .hero-dugmad {
+      flex-direction: row;
+      gap: 12px;
     }
 
     .hero-dugme {
