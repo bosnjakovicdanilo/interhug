@@ -2,6 +2,7 @@ import type { StatusPorudzbine } from "@/db/schema";
 import { fail, ok } from "@/lib/api";
 import { GreskaPorudzbine, porudzbinaZaAdmina, promeniStatus, STATUSI } from "@/lib/admin-porudzbine";
 import { requireRole } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { jeUuid } from "@/lib/validacija-katalog";
 
 type Kontekst = { params: Promise<{ id: string }> };
@@ -42,7 +43,9 @@ export async function PATCH(request: Request, { params }: Kontekst) {
   }
 
   try {
-    return ok(await promeniStatus(id.toLowerCase(), status as StatusPorudzbine));
+    const rezultat = await promeniStatus(id.toLowerCase(), status as StatusPorudzbine);
+    osveziKatalog();
+    return ok(rezultat);
   } catch (g) {
     if (g instanceof GreskaPorudzbine) return fail(g.code, g.message, g.status);
     console.error("Greška pri promeni statusa:", g);

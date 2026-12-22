@@ -1,5 +1,5 @@
 import type { ProizvodUListi } from "@/shared/types";
-import { oceneProizvoda } from "@/lib/recenzije";
+import { oceneIzKesa } from "@/lib/kes-kataloga";
 import { ProductCard } from "./ProductCard";
 
 const U_REDU = 4; // na širokom ekranu
@@ -14,7 +14,7 @@ type MrezaProps = {
 };
 
 export async function MrezaProizvoda({ proizvodi, naVrhu }: MrezaProps) {
-  const ocene = await oceneProizvoda(proizvodi.map((p) => p.id)); // prosečna ocena, zadatak 25
+  const ocene = await oceneIzKesa(proizvodi.map((p) => p.id)); // prosečna ocena, zadatak 25
   return (
     <ul className={mreza}>
       {proizvodi.map((p, i) => (

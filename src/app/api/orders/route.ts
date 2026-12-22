@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { fail, ok } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
 import { crmJePodesen, dodajKupca } from "@/lib/crm";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { GreskaKupona } from "@/lib/kuponi";
 import { kreirajPorudzbinu, NemaNaStanju, porudzbineKorisnika } from "@/lib/porudzbine";
 import { stripeJePodesen } from "@/lib/stripe";
@@ -31,6 +32,7 @@ export async function POST(request: Request) {
       return fail("VALIDATION_ERROR", "Email je obavezan.");
     }
     const nova = await kreirajPorudzbinu(provera.podaci, korisnik);
+    osveziKatalog(); // zalihe su manje
 
     // Samo kupac koji je to štiklirao ide u grupu „Postojeći kupci“. Greška u MailerLite-u ne utiče na porudžbinu.
     if ((telo as { newsletter?: unknown }).newsletter === true && crmJePodesen()) {

@@ -15,8 +15,10 @@ const zid = "flex flex-wrap justify-center gap-x-[clamp(14px,3vw,44px)] gap-y-[c
 const mesto = "w-[calc((100%-clamp(14px,3vw,44px))/2)] md:w-[calc((100%-3*clamp(14px,3vw,44px))/4)]";
 const NAGIBI = ["-rotate-2 md:-rotate-3", "rotate-2 md:rotate-[1.5deg]", "-rotate-2 md:-rotate-[1.5deg]", "rotate-2 md:rotate-3"];
 
-// Cela kolekcija kao zid polaroida
-async function Zid() {
+// Cela kolekcija kao zid polaroida.
+// Čitanje searchParams odlaže upit do posete, pa build radi i bez baze, a link iz menija ipak može da pripremi stranicu unapred.
+async function Zid({ searchParams }: { searchParams: PageProps<"/kolekcije">["searchParams"] }) {
+  await searchParams;
   const proizvodi = await proizvodiKolekcije(KOLEKCIJA);
   return (
     <ul className={zid}>
@@ -51,7 +53,7 @@ function KosturZida() {
   );
 }
 
-export default function KolekcijePage() {
+export default function KolekcijePage({ searchParams }: PageProps<"/kolekcije">) {
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
       <header className="mb-10 text-center sm:mb-14">
@@ -62,7 +64,7 @@ export default function KolekcijePage() {
       </header>
       <h2 className="sr-only">Proizvodi u kolekciji</h2>
       <Suspense fallback={<KosturZida />}>
-        <Zid />
+        <Zid searchParams={searchParams} />
       </Suspense>
     </main>
   );

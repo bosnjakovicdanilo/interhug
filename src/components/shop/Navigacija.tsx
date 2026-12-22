@@ -19,6 +19,7 @@ function NavLinkovi({ putanja = "" }: { putanja?: string }) {
           <li key={stavka.href}>
             <Link
               href={stavka.href}
+              prefetch // sadržaj je spreman pre klika
               aria-current={aktivna ? "page" : undefined}
               className={`relative py-1 after:absolute after:-bottom-0.5 after:left-0 after:h-0.5 after:bg-crimson after:transition-all hover:after:w-full ${
                 aktivna ? "after:w-full" : "after:w-0"

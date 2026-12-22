@@ -20,6 +20,9 @@ export type OpcijeFiltera = {
   cena: { min: number; max: number } | null;
 };
 
+// Dovoljno za strelice levo i desno u prozoru proizvoda.
+export type ProizvodURedu = { slug: string; naziv: string };
+
 export const PRAZNI_FILTERI: StanjeFiltera = { velicine: [], boje: [], sort: "preporuceno" };
 
 export const OPCIJE_SORTIRANJA: { vrednost: Sortiranje; naziv: string }[] = [

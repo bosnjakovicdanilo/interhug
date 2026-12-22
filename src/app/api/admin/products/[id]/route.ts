@@ -7,6 +7,7 @@ import {
   proizvodZaAdmin,
 } from "@/lib/admin-katalog";
 import { requireRole } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { jeUuid, proveriProizvod } from "@/lib/validacija-katalog";
 
 type Kontekst = { params: Promise<{ id: string }> };
@@ -37,7 +38,9 @@ export async function PUT(request: Request, { params }: Kontekst) {
   const provera = proveriProizvod(await citajJson(request));
   if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka, 400);
   try {
-    return ok(await izmeniProizvod(id, provera.podaci));
+    const rezultat = await izmeniProizvod(id, provera.podaci);
+    osveziKatalog();
+    return ok(rezultat);
   } catch (g) {
     return odgovorNaGresku(g, "izmena");
   }
@@ -52,6 +55,7 @@ export async function DELETE(_request: Request, { params }: Kontekst) {
   if (!jeUuid(id)) return NEMA();
   try {
     await obrisiProizvod(id);
+    osveziKatalog();
     return ok({ id });
   } catch (g) {
     return odgovorNaGresku(g, "brisanje");

@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import { MrezaProizvoda } from "@/components/shop/MrezaProizvoda";
 import { ButtonLink } from "@/components/ui";
 import { brojAktivnih, linkProdavnice, PRAZNI_FILTERI } from "@/lib/prodavnica";
+import { kategorijeIzKesa } from "@/lib/kes-kataloga";
 import {
   filteriIzUrla,
-  kategorijeProdavnice,
   opcijeFiltera,
   proizvodiZaStranu,
   type UpitIzUrla,
@@ -23,7 +23,7 @@ export async function Prodavnica({ params, searchParams }: ProdavnicaProps) {
   const slug = (await params)?.kategorija;
   const { filteri, stanje, ispravni } = filteriIzUrla(await searchParams, slug);
 
-  const kategorije = await kategorijeProdavnice();
+  const kategorije = await kategorijeIzKesa();
   const aktivna = kategorije.find((k) => k.slug === slug);
   if (slug && !aktivna) notFound();
 
