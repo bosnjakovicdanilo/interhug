@@ -57,7 +57,7 @@ export const proizvodi: SeedProizvod[] = [
   {
     sifra: "TEE 02",
     slug: "tee-02-ljubav",
-    naziv: "Ljubav · Heavyweight",
+    naziv: "Ljubav Heavyweight",
     kategorija: "majice",
     kratakOpis: "Teška bordo majica sa velikim natpisom LJUBAV i siluetom zagrljaja između slova.",
     opis: "Reč LJUBAV ispisana visokim uskim slovima preko celih leđa, a između njih silueta dvoje ljudi u zagrljaju. Majica je naša najteža: gust pamuk od 280 g/m², boxy kroj i spušteno rame. Bordo boja je Dark Wine iz brand guidelines.",
@@ -102,7 +102,7 @@ export const proizvodi: SeedProizvod[] = [
   {
     sifra: "HDE 03",
     slug: "hde-03-beskraj",
-    naziv: "Beskraj · Heavyweight",
+    naziv: "Beskraj Heavyweight",
     kategorija: "duksevi",
     kratakOpis: "Teški bordo duks sa velikim linijskim Interhug znakom preko grudi i rukava.",
     opis: "Prsten u obliku beskonačnosti iz našeg znaka grli planetu i nikad je ne pušta. Na ovom duksu je nacrtan tankom belom linijom, toliko velik da prelazi sa grudi na rukav. Gust pamuk od 420 g/m², širi kroj i spušteno rame. Naš najbolji duks.",
