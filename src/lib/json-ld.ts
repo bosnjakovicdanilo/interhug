@@ -1,6 +1,6 @@
 // Strukturirani podaci: brend, sajt, proizvod i putanja (zadatak 36).
 import { PROFILI } from "@/lib/drustvene-mreze";
-import type { ProizvodDetalji } from "@/lib/katalog";
+import type { ProizvodDetalji } from "@/shared/types";
 import { ADRESA_SAJTA, OPIS_SAJTA, punaAdresa, SAJT } from "@/lib/seo";
 
 const ID_BRENDA = `${ADRESA_SAJTA}/#brend`;

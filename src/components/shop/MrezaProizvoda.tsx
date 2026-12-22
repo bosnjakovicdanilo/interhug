@@ -1,4 +1,4 @@
-import type { ProizvodUListi } from "@/lib/katalog";
+import type { ProizvodUListi } from "@/shared/types";
 import { oceneProizvoda } from "@/lib/recenzije";
 import { ProductCard } from "./ProductCard";
 

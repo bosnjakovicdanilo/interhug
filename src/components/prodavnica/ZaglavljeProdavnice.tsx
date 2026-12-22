@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { KategorijaUKatalogu } from "@/lib/katalog";
+import type { KategorijaUKatalogu } from "@/shared/types";
 import { linkProdavnice, type StanjeFiltera } from "@/lib/prodavnica";
 
 type ZaglavljeProps = {
