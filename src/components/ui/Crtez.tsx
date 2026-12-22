@@ -1,4 +1,4 @@
-// Crteži za footer, nacrtani istom linijom kao krug u headeru. Na prelaz mišem se iscrtaju ispočetka (.crtez u globals.css).
+// Crteži za footer, nacrtani istom linijom kao krug u headeru.
 const CRTEZI = {
   majica: {
     linije: [
@@ -72,22 +72,25 @@ export type NazivCrteza = keyof typeof CRTEZI;
 
 export function Crtez({ naziv, className = "" }: { naziv: NazivCrteza; className?: string }) {
   const { linije, crveno } = CRTEZI[naziv];
-  const potez = (d: string, redni: number, boja?: string) => (
-    <path key={d} d={d} pathLength={1} className={boja} style={{ animationDelay: `${redni * 45}ms` }} />
-  );
   return (
     <svg
       aria-hidden
       viewBox="0 0 120 108"
-      className={`crtez ${className}`}
+      className={className}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {linije.map((d, i) => potez(d, i))}
-      {crveno.map((d, i) => potez(d, linije.length + i, "text-crimson"))}
+      {linije.map((d) => (
+        <path key={d} d={d} />
+      ))}
+      <g className="text-crimson">
+        {crveno.map((d) => (
+          <path key={d} d={d} stroke="currentColor" />
+        ))}
+      </g>
     </svg>
   );
 }

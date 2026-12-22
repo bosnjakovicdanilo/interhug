@@ -61,8 +61,8 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
               {odeljenja.map((o) => (
                 <li key={o.href}>
-                  <Link href={o.href} className="group flex flex-col items-center gap-3 py-1 hover:text-wine">
-                    <Crtez naziv={o.crtez} className={`w-full max-w-[150px] ${o.nagib}`} />
+                  <Link href={o.href} className="group flex flex-col items-center gap-3 py-1 transition-colors duration-300 hover:text-wine">
+                    <Crtez naziv={o.crtez} className={`w-full max-w-[150px] transition-transform duration-300 ease-out group-hover:scale-108 motion-reduce:transition-none ${o.nagib}`} />
                     <span className="font-black uppercase leading-none">{o.naziv}</span>
                   </Link>
                 </li>
