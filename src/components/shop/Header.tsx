@@ -17,8 +17,8 @@ export function Header() {
   const lupa = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-50 h-[var(--visina-headera)] border-b-[1.5px] border-carbon/15 bg-paper">
-      <div className="relative mx-auto grid h-full max-w-[1500px] grid-cols-[1fr_auto] items-center gap-2 px-[clamp(12px,3vw,44px)] md:grid-cols-[1fr_auto_1fr] md:gap-4">
+    <header className="sticky top-0 z-50 h-[var(--visina-headera)] mreza border-b border-carbon/10">
+      <div className="relative mx-auto grid h-full max-w-[2200px] grid-cols-[1fr_auto] items-center gap-2 px-[var(--ivica-headera)] md:grid-cols-[1fr_auto_1fr] md:gap-4">
         <Link href="/" aria-label="Interhug početna" className="relative justify-self-start">
           <Image
             src="/brand/logo-horizontalni.svg"

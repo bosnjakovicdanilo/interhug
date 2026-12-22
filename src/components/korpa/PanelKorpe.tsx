@@ -38,7 +38,7 @@ export function PanelKorpe() {
       />
 
       <div
-        className={`pointer-events-none absolute right-[clamp(0px,1.8vw,28px)] top-[var(--visina-headera)] w-[min(456px,100vw)] transition-opacity duration-200 max-sm:inset-x-0 max-sm:w-auto ${
+        className={`pointer-events-none absolute right-[clamp(0px,3vw,56px)] top-[var(--visina-headera)] w-[min(456px,100vw)] transition-opacity duration-200 max-sm:inset-x-0 max-sm:w-auto ${
           otvorena ? "opacity-100" : "opacity-0"
         }`}
       >

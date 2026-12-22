@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui";
 import { Traka } from "./Traka";
 
-const dugme = "hero-dugme px-2.5! text-[clamp(13px,3.5cqw,15px)]! tracking-[0.04em]!";
+const dugme = "hero-dugme px-2.5! text-[clamp(13px,calc(0.145*var(--f)),20px)]! tracking-[0.04em]!";
 
 // Prvi ekran: levo naslov i dugmad, desno dva duksa u zagrljaju koji izlaze iz crvene trake.
 // Visina je tačno jedan ekran bez headera, pa se traka uvek vidi na dnu. Mere su u globals.css (.hero-*).

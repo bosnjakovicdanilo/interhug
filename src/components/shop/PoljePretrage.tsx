@@ -101,7 +101,7 @@ export function PoljePretrage({ otvoreno, onZatvori }: PoljeProps) {
     <div
       ref={omotac}
       inert={!otvoreno}
-      className="absolute inset-x-2.5 top-1/2 -translate-y-1/2 md:left-auto md:right-[calc(3*48px+clamp(12px,3vw,44px))] md:w-[min(600px,46vw)]"
+      className="absolute inset-x-2.5 top-1/2 -translate-y-1/2 md:left-auto md:right-[calc(3*48px+var(--ivica-headera))] md:w-[min(600px,46vw)]"
     >
       <Form
         action="/pretraga"
