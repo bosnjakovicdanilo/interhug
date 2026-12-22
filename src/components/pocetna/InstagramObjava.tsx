@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui";
 import { adresaZaUgradnju, INSTAGRAM_OBJAVA, INSTAGRAM_PROFIL } from "@/lib/drustvene-mreze";
+import { OkvirObjave } from "./OkvirObjave";
 
 // Ugrađena Instagram objava (zadatak 38). Učitava se tek kad posetilac dođe do nje, da ne usporava početnu.
 export function InstagramObjava({ className = "" }: { className?: string }) {
@@ -17,12 +18,7 @@ export function InstagramObjava({ className = "" }: { className?: string }) {
           </ButtonLink>
         )}
       </div>
-      <iframe
-        src={adresa}
-        title="Instagram objava brenda Interhug"
-        loading="lazy"
-        className="mx-auto h-[640px] w-full max-w-[420px] rounded-3xl border-0 bg-snow"
-      />
+      <OkvirObjave adresa={adresa} />
     </section>
   );
 }

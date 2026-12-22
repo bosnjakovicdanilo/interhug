@@ -1,9 +1,8 @@
 // Nalozi brenda na društvenim mrežama (zadatak 38). Sve se menja samo ovde.
-// TODO: upisati prave adrese kad nalozi budu otvoreni. Dok su prazne, footer vodi na početnu mreže,
-// a objava na početnoj strani se ne prikazuje.
-export const INSTAGRAM_PROFIL = ""; // npr. "https://www.instagram.com/naziv_naloga/"
-export const TIKTOK_PROFIL = ""; // npr. "https://www.tiktok.com/@naziv_naloga"
-export const INSTAGRAM_OBJAVA = ""; // npr. "https://www.instagram.com/p/ABC123/"
+// Ako je neka adresa prazna, footer vodi na početnu te mreže, a objava na početnoj strani se ne prikazuje.
+export const INSTAGRAM_PROFIL = "https://www.instagram.com/interhug.co/";
+export const TIKTOK_PROFIL = "https://www.tiktok.com/@bosnjakovicdanilo";
+export const INSTAGRAM_OBJAVA = "https://www.instagram.com/p/DcBjQpkCpx7/";
 
 // Za strukturirane podatke (sameAs): samo pravi profili.
 export const PROFILI: string[] = [INSTAGRAM_PROFIL, TIKTOK_PROFIL].filter(Boolean);
