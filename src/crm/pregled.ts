@@ -1,4 +1,4 @@
-// Pravi HTML tri newslettera u docs/newsletter, za pregled u browseru ili ručni unos u Brevo.
+// Pravi HTML tri newslettera u docs/newsletter, za pregled u browseru ili ručni unos u MailerLite.
 // Pokretanje: npm run newsletter:pregled
 import "dotenv/config";
 import { mkdirSync, writeFileSync } from "node:fs";
