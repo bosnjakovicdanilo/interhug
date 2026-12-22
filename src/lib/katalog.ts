@@ -342,6 +342,18 @@ export async function pretraziProizvode(f: FilteriKataloga) {
   };
 }
 
+// Aktivni proizvodi po id-u, istim redom kojim su traženi (povezani proizvodi, zadatak 18).
+export async function proizvodiPoIdu(ids: string[]): Promise<ProizvodUListi[]> {
+  if (ids.length === 0) return [];
+  const redovi = await db
+    .select(poljaListe)
+    .from(proizvod)
+    .innerJoin(kategorija, eq(proizvod.kategorijaId, kategorija.id))
+    .where(and(inArray(proizvod.id, ids), eq(proizvod.aktivan, true)));
+  const velicine = await velicineNaStanju(redovi.map((r) => r.id));
+  return redovi.map((r) => uListu(r, velicine.get(r.id))).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+}
+
 // Aktivan proizvod po slug-u, ili null.
 export async function proizvodPoSlugu(slug: string): Promise<ProizvodDetalji | null> {
   const [r] = await db
