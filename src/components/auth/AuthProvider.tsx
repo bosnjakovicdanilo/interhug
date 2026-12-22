@@ -147,3 +147,8 @@ export function bezbednaPutanja(sledeca: string | null | undefined, podrazumevan
   }
   return sledeca;
 }
+
+// Stranica se učitava cela: dok je bio gost, browser je upamtio da ga /nalog i /nalog/sacuvano vraćaju na prijavu.
+export function otvoriPoslePrijave(putanja: string) {
+  window.location.replace(putanja);
+}

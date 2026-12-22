@@ -10,12 +10,13 @@ import { PODACI } from "@/lib/chatbot";
 import { formatCena } from "@/lib/format";
 import { jsonLdProizvoda, jsonLdPutanje } from "@/lib/json-ld";
 import { CENA_DOSTAVE } from "@/lib/placanje";
-import { povezaniProizvodi } from "@/lib/povezani";
+import { oceneIzKesa, povezaniIzKesa } from "@/lib/kes-kataloga";
+import { redosledProizvoda } from "@/lib/prodavnica-server";
 import { proizvodZaStranicu } from "@/lib/proizvod-server";
-import { oceneProizvoda } from "@/lib/recenzije";
 import { punaAdresa } from "@/lib/seo";
 import { tabelaVelicina } from "@/lib/tabela-velicina";
 import { Deljenje } from "./Deljenje";
+import { RedosledListanja } from "./ListanjeProizvoda";
 import { Galerija } from "./Galerija";
 import { IzborVarijante } from "./IzborVarijante";
 
@@ -32,40 +33,51 @@ function Odeljak({ naslov, otvoren, children }: { naslov: string; otvoren?: bool
 }
 
 async function Povezani({ slug }: { slug: string }) {
-  return <PovezaniProizvodi {...await povezaniProizvodi([slug])} className="mt-16 sm:mt-24" />;
+  return <PovezaniProizvodi {...await povezaniIzKesa(slug)} className="mt-16 sm:mt-24" />;
 }
 
-export async function Proizvod({ params }: { params: Promise<{ slug: string }> }) {
+type ProizvodProps = {
+  params: Promise<{ slug: string }>;
+  uProzoru?: boolean; // otvoren preko prodavnice: bez putanje i podataka za pretraživače
+};
+
+export async function Proizvod({ params, uProzoru = false }: ProizvodProps) {
   const { slug } = await params;
   const p = await proizvodZaStranicu(slug);
   if (!p) notFound();
 
-  const ocena = (await oceneProizvoda([p.id])).get(p.id); // zadatak 25
+  const [ocene, redosled] = await Promise.all([oceneIzKesa([p.id]), redosledProizvoda()]);
+  const ocena = ocene.get(p.id); // zadatak 25
   const jeTekstil = p.varijante.some((v) => v.velicina !== "UNI");
 
   return (
     <>
-      <JsonLd podaci={jsonLdProizvoda(p, ocena)} />
-      <JsonLd
-        podaci={jsonLdPutanje([
-          { naziv: "Prodavnica", putanja: "/prodavnica" },
-          { naziv: p.kategorija.naziv, putanja: `/prodavnica/${p.kategorija.slug}` },
-          { naziv: p.naziv, putanja: `/proizvodi/${p.slug}` },
-        ])}
-      />
-      <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/70">
-        <ol className="flex flex-wrap gap-2">
-          <li>
-            <Link href="/prodavnica" className="hover:text-wine">Prodavnica</Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li>
-            <Link href={`/prodavnica/${p.kategorija.slug}`} className="hover:text-wine">{p.kategorija.naziv}</Link>
-          </li>
-          <li aria-hidden>/</li>
-          <li aria-current="page">{p.naziv}</li>
-        </ol>
-      </nav>
+      <RedosledListanja vrsta="svi" proizvodi={redosled} />
+      {!uProzoru && (
+        <>
+          <JsonLd podaci={jsonLdProizvoda(p, ocena)} />
+          <JsonLd
+            podaci={jsonLdPutanje([
+              { naziv: "Prodavnica", putanja: "/prodavnica" },
+              { naziv: p.kategorija.naziv, putanja: `/prodavnica/${p.kategorija.slug}` },
+              { naziv: p.naziv, putanja: `/proizvodi/${p.slug}` },
+            ])}
+          />
+          <nav aria-label="Putanja" className="mb-6 text-sm text-carbon/70">
+            <ol className="flex flex-wrap gap-2">
+              <li>
+                <Link href="/prodavnica" className="hover:text-wine">Prodavnica</Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li>
+                <Link href={`/prodavnica/${p.kategorija.slug}`} className="hover:text-wine">{p.kategorija.naziv}</Link>
+              </li>
+              <li aria-hidden>/</li>
+              <li aria-current="page">{p.naziv}</li>
+            </ol>
+          </nav>
+        </>
+      )}
 
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-18">
         <Galerija key={p.id} slike={p.slike} opis={[`Interhug ${p.naziv}`, ...p.boje.map((b) => b.naziv.toLowerCase())].join(", ")} />

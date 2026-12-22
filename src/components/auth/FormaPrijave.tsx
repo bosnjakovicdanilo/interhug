@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button, Input } from "@/components/ui";
-import { ApiGreska, bezbednaPutanja, useAuth } from "./AuthProvider";
+import { ApiGreska, bezbednaPutanja, otvoriPoslePrijave, useAuth } from "./AuthProvider";
 
 export function FormaPrijave() {
   const { status, prijava } = useAuth();
-  const router = useRouter();
   const sledeca = bezbednaPutanja(useSearchParams().get("sledeca"));
 
   const [email, setEmail] = useState("");
@@ -18,8 +17,8 @@ export function FormaPrijave() {
 
   // Već prijavljen korisnik nema šta da traži na ovoj stranici.
   useEffect(() => {
-    if (status === "prijavljen" && !salje) router.replace(sledeca);
-  }, [status, salje, router, sledeca]);
+    if (status === "prijavljen" && !salje) otvoriPoslePrijave(sledeca);
+  }, [status, salje, sledeca]);
 
   async function posalji(e: FormEvent) {
     e.preventDefault();
@@ -32,8 +31,7 @@ export function FormaPrijave() {
     setSalje(true);
     try {
       await prijava(email, lozinka);
-      router.replace(sledeca);
-      router.refresh();
+      otvoriPoslePrijave(sledeca);
     } catch (g) {
       setGreske(
         g instanceof ApiGreska && g.message.startsWith("Email")

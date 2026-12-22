@@ -18,11 +18,11 @@ export function KorpaStranica() {
     if (ucitano) osvezi();
   }, [ucitano, osvezi]);
 
-  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
+  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse list-papira" />;
 
   if (!stavke.length) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-3xl bg-snow p-6 sm:p-10">
+      <div className="flex flex-col items-start gap-4 list-papira p-6 sm:p-10">
         <p className="text-xl font-bold">Korpa je prazna.</p>
         <p className="text-carbon/70">Pogledaj kolekciju Zima 2026/27 i pronađi nešto što grli.</p>
         <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
@@ -32,7 +32,7 @@ export function KorpaStranica() {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
-      <section aria-label="Stavke u korpi" className="rounded-3xl bg-snow px-5 sm:px-8">
+      <section aria-label="Stavke u korpi" className="list-papira px-5 sm:px-8">
         <ul className="divide-y divide-carbon/10">
           {stavke.map((s) => (
             <StavkaKorpe key={s.varijantaId} stavka={s} />
@@ -45,7 +45,7 @@ export function KorpaStranica() {
         </div>
       </section>
 
-      <aside aria-label="Pregled porudžbine" className="flex flex-col gap-4 rounded-3xl bg-snow p-6 sm:p-8 lg:sticky lg:top-24">
+      <aside aria-label="Pregled porudžbine" className="pocepano flex flex-col gap-4 list-papira rounded-b-none p-6 pb-10 sm:p-8 sm:pb-11 lg:sticky lg:top-28">
         <h2 className="text-xl font-black uppercase">Pregled</h2>
         <dl className="flex flex-col gap-2">
           <div className="flex justify-between">

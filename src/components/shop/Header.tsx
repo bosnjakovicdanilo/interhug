@@ -2,100 +2,64 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { RiHeart3Line, RiMenuLine, RiSearchLine, RiShoppingBag3Line } from "@remixicon/react";
-import { MeniNaloga } from "@/components/auth/MeniNaloga";
-import { useKorpa } from "@/components/korpa/CartProvider";
-import { KorpaDrawer } from "@/components/korpa/KorpaDrawer";
-import { useListaZelja } from "@/components/listaZelja/ListaZeljaProvider";
+import { useRef, useState } from "react";
+import { RiMenuLine, RiSearchLine } from "@remixicon/react";
+import { RacunKorpe } from "@/components/korpa/RacunKorpe";
+import { ikonica, IkoniceHeadera } from "./IkoniceHeadera";
 import { MobilniMeni } from "./MobilniMeni";
 import { Navigacija } from "./Navigacija";
 import { PoljePretrage } from "./PoljePretrage";
 
-const ikonica = "relative grid size-11 max-sm:w-10 place-items-center rounded-full transition hover:bg-paper-dark";
-
-function Brojac({ broj }: { broj: number }) {
-  if (broj === 0) return null;
-  return (
-    <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-crimson px-1 text-[11px] font-bold leading-[18px] text-snow">
-      {broj > 99 ? "99+" : broj}
-    </span>
-  );
-}
-
+// Header kao prošivena etiketa: logo, meni i ikonice na jednom komadu papira iznad stranice.
 export function Header() {
   const [meniOtvoren, setMeniOtvoren] = useState(false);
   const [pretragaOtvorena, setPretragaOtvorena] = useState(false);
-  const zaglavlje = useRef<HTMLElement>(null);
-  const korpa = useKorpa();
-  const zelje = useListaZelja();
-
-  // Klik van headera zatvara pretragu
-  useEffect(() => {
-    if (!pretragaOtvorena) return;
-    const naKlik = (e: PointerEvent) => {
-      if (!zaglavlje.current?.contains(e.target as Node)) setPretragaOtvorena(false);
-    };
-    document.addEventListener("pointerdown", naKlik);
-    return () => document.removeEventListener("pointerdown", naKlik);
-  }, [pretragaOtvorena]);
+  const lupa = useRef<HTMLButtonElement>(null);
 
   return (
-    <header ref={zaglavlje} className="sticky top-0 z-50 border-b border-carbon/15 bg-paper">
-      <div className="grid h-[calc(var(--visina-headera)-1px)] grid-cols-[1fr_auto] items-center gap-2 px-[clamp(14px,4vw,56px)] md:grid-cols-[1fr_auto_1fr] md:gap-4">
-        <Link href="/" aria-label="Interhug početna" className="justify-self-start">
+    <header className="pointer-events-none sticky top-0 z-50 h-[var(--visina-headera)] px-[clamp(8px,1.6vw,28px)] pb-1 pt-2">
+      <div className="papir sav pointer-events-auto grid h-full grid-cols-[1fr_auto] items-center gap-2 rounded-[18px] bg-etiketa pl-[clamp(14px,2vw,30px)] pr-[clamp(10px,1.6vw,24px)] shadow-[0_1px_0_#fff_inset,0_1px_2px_rgb(23_23_23/0.18),0_10px_24px_-14px_rgb(23_23_23/0.45)] md:grid-cols-[1fr_auto_1fr] md:gap-4">
+        <Link href="/" aria-label="Interhug početna" className="relative justify-self-start">
           <Image
             src="/brand/logo-horizontalni.svg"
             alt="Interhug"
             width={212}
             height={60}
-            className="h-[clamp(36px,11.5vw,46px)] w-auto max-w-none md:h-[clamp(46px,5.6vw,60px)]"
+            className="h-[clamp(34px,10.5vw,42px)] w-auto max-w-none md:h-[clamp(44px,5vw,54px)]"
             preload
           />
         </Link>
 
-        <Navigacija />
+        <Navigacija sakrivena={pretragaOtvorena} />
 
-        <div className="flex items-center justify-self-end sm:gap-0.5">
+        <div className="relative flex items-center justify-self-end sm:gap-1">
           <button
+            ref={lupa}
             type="button"
             className={ikonica}
             aria-label="Pretraga"
             aria-expanded={pretragaOtvorena}
-            onClick={() => setPretragaOtvorena((o) => !o)}
+            onClick={() => setPretragaOtvorena(true)}
           >
             <RiSearchLine className="size-6" />
           </button>
-          <Link href="/lista-zelja" className={ikonica} aria-label={zelje.broj ? `Lista želja, ${zelje.broj}` : "Lista želja"}>
-            <RiHeart3Line className="size-6" />
-            <Brojac broj={zelje.broj} />
-          </Link>
-          {/* Korpa (zadatak 19): otvara drawer, brojač se vidi tek kad se korpa učita */}
-          <button
-            type="button"
-            className={ikonica}
-            aria-label={korpa.brojStavki ? `Korpa, ${korpa.brojStavki} kom.` : "Korpa"}
-            aria-expanded={korpa.otvorena}
-            onClick={korpa.otvori}
-          >
-            <RiShoppingBag3Line className="size-6" />
-            <Brojac broj={korpa.brojStavki} />
-          </button>
-          <div className="max-[359px]:hidden">
-            <Suspense fallback={<span className={ikonica} />}>
-              <MeniNaloga className={ikonica} />
-            </Suspense>
-          </div>
+          <IkoniceHeadera />
           <button type="button" className={`${ikonica} md:hidden`} aria-label="Meni" onClick={() => setMeniOtvoren(true)}>
             <RiMenuLine className="size-6" />
           </button>
         </div>
+
+        <PoljePretrage
+          otvoreno={pretragaOtvorena}
+          onZatvori={(vratiFokus) => {
+            setPretragaOtvorena(false);
+            if (vratiFokus) lupa.current?.focus();
+          }}
+        />
       </div>
 
-      {pretragaOtvorena && <PoljePretrage onZatvori={() => setPretragaOtvorena(false)} />}
-
       <MobilniMeni otvoren={meniOtvoren} onClose={() => setMeniOtvoren(false)} />
-      <KorpaDrawer />
+      <RacunKorpe />
     </header>
   );
 }

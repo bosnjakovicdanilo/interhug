@@ -10,6 +10,7 @@ export function Hero() {
   return (
     <section className="hero">
       <div className="hero-bina">
+        <div aria-hidden className="zraci" />
         <div className="hero-sadrzaj">
           <h1 className="hero-naslov font-black uppercase">
             Zagrljaj <span>koji se nosi</span>

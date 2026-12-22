@@ -29,7 +29,7 @@ export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Pr
         className={`inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-carbon px-6 py-3 text-sm font-bold uppercase tracking-[0.08em] transition hover:border-wine hover:text-wine ${className}`}
       >
         <Srce className={`size-5 ${naListi ? "text-crimson" : ""}`} />
-        {naListi ? "Na listi želja" : "Sačuvaj na listi želja"}
+        {naListi ? "Sačuvano" : "Sačuvaj"}
       </button>
     );
   }
@@ -39,7 +39,7 @@ export function DugmeListaZelja({ slug, prikaz = "ikonica", className = "" }: Pr
       type="button"
       onClick={() => prebaci(slug)}
       aria-pressed={naListi}
-      aria-label={naListi ? "Ukloni sa liste želja" : "Dodaj na listu želja"}
+      aria-label={naListi ? "Ukloni iz sačuvanih" : "Sačuvaj proizvod"}
       className={`grid shrink-0 place-items-center rounded-full transition ${
         prikaz === "okruglo" ? "size-[52px] border-[1.5px] border-carbon hover:border-wine" : "size-10 bg-white hover:scale-110"
       } ${className}`}

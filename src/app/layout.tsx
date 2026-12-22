@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { CartProvider } from "@/components/korpa/CartProvider";
 import { ListaZeljaProvider } from "@/components/listaZelja/ListaZeljaProvider";
+import { Skrol } from "@/components/ui/Skrol";
 import { ADRESA_SAJTA, OPEN_GRAPH, OPIS_SAJTA } from "@/lib/seo";
 import "./globals.css";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <ListaZeljaProvider>{children}</ListaZeljaProvider>
           </CartProvider>
         </AuthProvider>
+        <Skrol />
       </body>
     </html>
   );

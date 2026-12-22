@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { RiInstagramLine, RiTiktokLine } from "@remixicon/react";
 import { INSTAGRAM_PROFIL, TIKTOK_PROFIL } from "@/lib/drustvene-mreze";
+import { SACUVANO } from "@/lib/uloge";
 
 const drustveneMreze = [
   { href: INSTAGRAM_PROFIL || "https://www.instagram.com/", naziv: "Instagram", Ikonica: RiInstagramLine },
@@ -18,7 +19,7 @@ const prodavnica = [
 const nalog = [
   { href: "/prijava", naziv: "Prijava" },
   { href: "/nalog", naziv: "Moj nalog" },
-  { href: "/lista-zelja", naziv: "Lista želja" },
+  { href: SACUVANO, naziv: "Sačuvano" },
   { href: "/korpa", naziv: "Korpa" },
 ];
 
@@ -41,6 +42,7 @@ function Linkovi({ naziv, linkovi }: { naziv: string; linkovi: typeof prodavnica
 export function Footer() {
   return (
     <footer className="mt-16 bg-carbon text-center text-snow">
+      <div aria-hidden className="pruge" />
       <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-8 px-4 pb-9 pt-12 sm:px-6 sm:pt-20 md:grid-cols-[1fr_minmax(260px,1.2fr)_1fr] lg:px-10">
         <Linkovi naziv="Prodavnica" linkovi={prodavnica} />
         <div className="order-first col-span-2 md:order-none md:col-span-1">

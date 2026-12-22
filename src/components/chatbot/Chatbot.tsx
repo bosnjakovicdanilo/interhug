@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { RiCloseLine, RiSendPlane2Fill } from "@remixicon/react";
+import { useZatvaranje } from "@/components/ui/useZatvaranje";
 import { odgovori, odgovorNaTemu, POZDRAV, type OdgovorBota } from "@/lib/chatbot";
 
-// Chatbot widget (zadatak 32): plutajuće dugme dole desno i prozor razgovora.
+// Chatbot widget (zadatak 32): crveni jezičak na desnoj ivici ekrana i prozor razgovora.
+// Jezičak se izvuče kad se mišem pređe preko njega, a klik ili dodir otvara razgovor.
 // Sva logika je u lib/chatbot.ts (zadatak 31), ovde je samo prikaz.
 
 type Poruka =
@@ -31,19 +33,16 @@ export function Chatbot() {
     kraj.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [poruke, kuca]);
 
-  // Escape zatvara prozor i vraća fokus na dugme.
   useEffect(() => {
     if (!otvoren) return;
     polje.current?.focus();
-    const naTaster = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOtvoren(false);
-        dugme.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", naTaster);
-    return () => window.removeEventListener("keydown", naTaster);
   }, [otvoren]);
+
+  function zatvori() {
+    setOtvoren(false);
+    dugme.current?.focus();
+  }
+  useZatvaranje(otvoren, zatvori, false);
 
   // Bot „kuca“ kratko pre odgovora, da razgovor deluje prirodnije.
   function posaljiBotu(tekstKorisnika: string, odgovor: OdgovorBota) {
@@ -76,19 +75,19 @@ export function Chatbot() {
       <button
         ref={dugme}
         type="button"
-        onClick={() => setOtvoren((o) => !o)}
+        onClick={() => setOtvoren(true)}
         aria-expanded={otvoren}
         aria-controls="interhug-chat"
-        aria-label={otvoren ? "Zatvori chat" : "Otvori chat, pitaj nas nešto"}
-        className={`fixed bottom-[84px] right-4 z-[80] grid size-14 place-items-center rounded-full bg-wine shadow-lg shadow-wine/30 transition hover:scale-105 hover:bg-crimson sm:bottom-[104px] sm:right-5 ${
-          otvoren ? "max-sm:hidden" : ""
+        aria-label="Otvori chat, pitaj nas nešto"
+        className={`group fixed bottom-[15svh] right-0 z-[43] flex h-16 translate-x-[calc(100%-14px)] items-stretch transition-transform duration-300 ease-out before:absolute before:-inset-y-2 before:-left-5 before:right-0 hover:translate-x-0 focus-visible:translate-x-0 motion-reduce:transition-none ${
+          otvoren ? "invisible" : ""
         }`}
       >
-        {otvoren ? (
-          <RiCloseLine className="size-7 text-snow" />
-        ) : (
-          <Image src="/brand/znak-beli.svg" alt="" width={34} height={27} className="h-auto w-[34px]" />
-        )}
+        <span className="relative w-3.5 rounded-l-md bg-crimson shadow-[-3px_3px_10px_rgb(23_23_23/0.25)]" />
+        <span className="papir relative flex items-center gap-3 border-y-2 border-crimson bg-etiketa pl-3 pr-6">
+          <Image src="/brand/znak-boja.svg" alt="" width={40} height={31} className="h-auto w-10" />
+          <span className="whitespace-nowrap font-rukopis text-2xl leading-none text-wine">Pitaj nas nešto</span>
+        </span>
       </button>
 
       {otvoren && (
@@ -96,39 +95,37 @@ export function Chatbot() {
           id="interhug-chat"
           role="dialog"
           aria-label="Interhug chat"
-          className="fixed inset-x-0 bottom-0 z-[80] flex h-[85dvh] flex-col overflow-hidden rounded-t-3xl border border-carbon/10 bg-paper shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-24 sm:h-[min(600px,calc(100dvh-7rem))] sm:w-[380px] sm:rounded-3xl"
+          className="prozor-ulaz papir fixed inset-x-0 bottom-0 z-[80] flex h-[85dvh] flex-col overflow-hidden rounded-t-[22px] border-2 border-wine bg-paper shadow-2xl shadow-carbon/40 sm:inset-x-auto sm:bottom-6 sm:right-8 sm:h-[min(620px,calc(100dvh-7rem))] sm:w-[390px] sm:rounded-[22px]"
         >
-          <header className="flex items-center gap-3 bg-wine px-5 py-4 text-snow">
-            <span className="grid size-10 place-items-center rounded-full bg-snow/15">
-              <Image src="/brand/znak-beli.svg" alt="" width={26} height={20} className="h-auto w-[26px]" />
+          <header className="flex items-center gap-3 bg-wine px-5 pb-3.5 pt-4 text-snow">
+            <span className="grid size-12 shrink-0 -rotate-6 place-items-center rounded-md bg-etiketa shadow-polaroid">
+              <Image src="/brand/znak-boja.svg" alt="" width={34} height={27} className="h-auto w-[34px]" />
             </span>
             <div className="flex-1">
-              <h2 className="font-black uppercase leading-tight">Interhug pomoćnik</h2>
-              <p className="text-xs text-snow/70">Odgovara odmah, 0–24</p>
+              <h2 className="font-rukopis text-[26px] leading-none">Interhug pomoćnik</h2>
+              <p className="mt-1 text-xs text-snow/75">Odgovara odmah, 0–24</p>
             </div>
             <button
               type="button"
-              onClick={() => {
-                setOtvoren(false);
-                dugme.current?.focus();
-              }}
+              onClick={zatvori}
               aria-label="Zatvori chat"
               className="grid size-10 place-items-center rounded-full hover:bg-snow/15"
             >
               <RiCloseLine className="size-6" />
             </button>
           </header>
+          <div aria-hidden className="pruge shrink-0" />
 
-          <div className="flex-1 overflow-y-auto px-4 py-5" aria-live="polite">
+          <div className="skrol flex-1 px-4 py-5" aria-live="polite">
             <ul className="flex flex-col gap-3">
               {poruke.map((p) =>
                 p.od === "korisnik" ? (
-                  <li key={p.id} className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-wine px-4 py-2.5 text-snow">
+                  <li key={p.id} className="max-w-[85%] self-end rounded-2xl rounded-br-none bg-wine px-4 py-2.5 text-snow shadow-[2px_3px_0_rgb(127_20_22/0.2)]">
                     {p.tekst}
                   </li>
                 ) : (
                   <li key={p.id} className="flex max-w-[90%] flex-col gap-2 self-start">
-                    <div className="flex flex-col gap-2 rounded-2xl rounded-bl-md bg-snow px-4 py-3 text-[15px] leading-relaxed">
+                    <div className="flex flex-col gap-2 rounded-2xl rounded-bl-none bg-list px-4 py-3 text-[15px] leading-relaxed shadow-[2px_3px_0_rgb(23_23_23/0.08)]">
                       {p.odgovor.tekst.map((pasus, i) => (
                         <p key={i}>{pasus}</p>
                       ))}
@@ -172,7 +169,7 @@ export function Chatbot() {
                 ),
               )}
               {kuca && (
-                <li className="self-start rounded-2xl rounded-bl-md bg-snow px-4 py-3" aria-label="Pomoćnik kuca">
+                <li className="self-start rounded-2xl rounded-bl-none bg-list px-4 py-3" aria-label="Pomoćnik kuca">
                   <span className="flex gap-1">
                     {[0, 150, 300].map((d) => (
                       <span key={d} className="size-2 animate-bounce rounded-full bg-carbon/40" style={{ animationDelay: `${d}ms` }} />
@@ -190,7 +187,7 @@ export function Chatbot() {
                     key={pon.id}
                     type="button"
                     onClick={() => izaberi(pon.id, pon.pitanje)}
-                    className="rounded-2xl border-[1.5px] border-carbon/15 bg-snow px-3.5 py-2 text-left text-sm font-bold transition hover:border-wine hover:text-wine"
+                    className="rounded-lg border-[1.5px] border-dashed border-wine/45 bg-list/70 px-3.5 py-2 text-left text-sm font-bold transition hover:border-solid hover:border-wine hover:text-wine"
                   >
                     {pon.pitanje}
                   </button>
@@ -200,7 +197,7 @@ export function Chatbot() {
             <div ref={kraj} />
           </div>
 
-          <form onSubmit={posalji} className="flex items-center gap-2 border-t border-carbon/10 bg-snow p-3">
+          <form onSubmit={posalji} className="flex items-center gap-2 border-t-2 border-dashed border-wine/25 p-3">
             <input
               ref={polje}
               value={unos}
@@ -208,7 +205,7 @@ export function Chatbot() {
               placeholder="Napiši pitanje…"
               aria-label="Tvoje pitanje"
               maxLength={300}
-              className="min-w-0 flex-1 rounded-full bg-paper px-4 py-3 text-base outline-none focus:ring-2 focus:ring-wine/40"
+              className="min-w-0 flex-1 rounded-full border-[1.5px] border-carbon/20 bg-list px-4 py-2.5 text-base outline-none focus:border-wine"
             />
             <button
               type="submit"

@@ -13,6 +13,7 @@ export function Polaroid({ href, natpis, children, className = "" }: PolaroidPro
   return (
     <Link
       href={href}
+      scroll={false} // proizvod se otvara preko ove stranice
       className={`block bg-white px-[5.5%] pt-[5.5%] shadow-polaroid transition duration-300 hover:rotate-0 motion-reduce:transition-none ${className}`}
     >
       {children}

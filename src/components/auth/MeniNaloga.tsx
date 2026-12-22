@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { RiUser3Line } from "@remixicon/react";
+import { Zaokruzeno } from "@/components/ui/Zaokruzeno";
+import { SACUVANO } from "@/lib/uloge";
 import { useAuth, type Uloga } from "./AuthProvider";
 
 // Ikonica naloga u headeru (zadatak 12). Gost ide na prijavu,
@@ -16,11 +18,13 @@ export function stavkeNaloga(uloga: Uloga) {
     { href: "/nalog", naziv: "Moj nalog" },
     { href: "/nalog/porudzbine", naziv: "Moje porudžbine" },
     { href: "/nalog/kuponi", naziv: "Moji kuponi" },
+    { href: SACUVANO, naziv: "Sačuvani proizvodi" },
+    { href: "/nalog/podaci", naziv: "Podaci i lozinka" },
     ...(OSOBLJE.includes(uloga) ? [{ href: "/admin", naziv: "Admin panel" }] : []),
   ];
 }
 
-export function MeniNaloga({ className }: { className: string }) {
+export function MeniNaloga({ className, krug }: { className: string; krug: string }) {
   const { status, korisnik, odjava } = useAuth();
   const router = useRouter();
   const putanja = usePathname();
@@ -55,9 +59,18 @@ export function MeniNaloga({ className }: { className: string }) {
     setOtvoren(false);
   }
 
+  // Sačuvani proizvodi imaju svoju ikonicu, pa je tada zaokruženo srce, a ne profil.
+  const uProfilu = putanja !== SACUVANO && ["/nalog", "/prijava", "/registracija"].some((p) => putanja.startsWith(p));
+
   if (status !== "prijavljen" || !korisnik) {
     return (
-      <Link href="/prijava" className={className} aria-label="Prijava">
+      <Link
+        href="/prijava"
+        className={`${className} ${uProfilu ? "text-wine" : ""}`}
+        aria-current={uProfilu ? "page" : undefined}
+        aria-label="Prijava"
+      >
+        {uProfilu && <Zaokruzeno className={krug} />}
         <RiUser3Line className="size-6" />
       </Link>
     );
@@ -68,12 +81,13 @@ export function MeniNaloga({ className }: { className: string }) {
       <button
         ref={dugme}
         type="button"
-        className={`${className} ${otvoren ? "bg-paper-dark" : ""}`}
+        className={`${className} ${uProfilu || otvoren ? "text-wine" : ""}`}
         aria-label={`Nalog: ${korisnik.ime}`}
         aria-expanded={otvoren}
         aria-controls="meni-naloga"
         onClick={() => setOtvoren((o) => !o)}
       >
+        {(uProfilu || otvoren) && <Zaokruzeno className={krug} />}
         <RiUser3Line className="size-6" />
         <span aria-hidden className="absolute right-2 top-2 size-2 rounded-full bg-crimson" />
       </button>
@@ -81,7 +95,7 @@ export function MeniNaloga({ className }: { className: string }) {
       {otvoren && (
         <div
           id="meni-naloga"
-          className="absolute right-0 top-full mt-2 w-60 overflow-hidden rounded-2xl border border-carbon/15 bg-snow shadow-lg"
+          className="absolute right-0 top-full papir mt-4 w-64 overflow-hidden rounded-2xl border border-carbon/10 bg-etiketa shadow-xl shadow-carbon/20"
         >
           <p className="border-b border-carbon/10 px-4 py-3 text-sm">
             <span className="block font-bold">
@@ -92,7 +106,13 @@ export function MeniNaloga({ className }: { className: string }) {
           <ul className="py-1 text-sm font-bold">
             {stavkeNaloga(korisnik.uloga).map((s) => (
               <li key={s.href}>
-                <Link href={s.href} className="block px-4 py-2.5 hover:bg-paper hover:text-wine">
+                <Link
+                  href={s.href}
+                  onClick={() => setOtvoren(false)}
+                  aria-current={putanja === s.href ? "page" : undefined}
+                  className={`flex items-center gap-2 px-4 py-2.5 hover:text-crimson ${putanja === s.href ? "bg-wine/8 text-wine" : ""}`}
+                >
+                  {putanja === s.href && <span aria-hidden className="size-1.5 rounded-full bg-crimson" />}
                   {s.naziv}
                 </Link>
               </li>

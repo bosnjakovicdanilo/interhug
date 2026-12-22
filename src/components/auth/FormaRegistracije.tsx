@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { Button, Input } from "@/components/ui";
-import { bezbednaPutanja, useAuth } from "./AuthProvider";
+import { bezbednaPutanja, otvoriPoslePrijave, useAuth } from "./AuthProvider";
 
 type Polje = "ime" | "prezime" | "email" | "lozinka" | "potvrdaLozinke";
 type Greske = Partial<Record<Polje | "opsta", string>>;
@@ -23,7 +23,6 @@ function poljeIzPoruke(poruka: string): Polje | "opsta" {
 
 export function FormaRegistracije() {
   const { status, registracija } = useAuth();
-  const router = useRouter();
   const sledeca = bezbednaPutanja(useSearchParams().get("sledeca"));
 
   const [podaci, setPodaci] = useState({ ime: "", prezime: "", email: "", lozinka: "", potvrdaLozinke: "" });
@@ -31,8 +30,8 @@ export function FormaRegistracije() {
   const [salje, setSalje] = useState(false);
 
   useEffect(() => {
-    if (status === "prijavljen" && !salje) router.replace(sledeca);
-  }, [status, salje, router, sledeca]);
+    if (status === "prijavljen" && !salje) otvoriPoslePrijave(sledeca);
+  }, [status, salje, sledeca]);
 
   const promeni = (polje: Polje) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setPodaci((p) => ({ ...p, [polje]: e.target.value }));
@@ -51,8 +50,7 @@ export function FormaRegistracije() {
     setSalje(true);
     try {
       await registracija(podaci);
-      router.replace(sledeca);
-      router.refresh();
+      otvoriPoslePrijave(sledeca);
     } catch (g) {
       const poruka = g instanceof Error ? g.message : "Registracija nije uspela.";
       setGreske({ [poljeIzPoruke(poruka)]: poruka });

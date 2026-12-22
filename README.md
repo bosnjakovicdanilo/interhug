@@ -170,11 +170,20 @@ Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje
 - Seed za test kupca pravi isporučenu demo porudžbinu `IH-DEMO-000001` i 3 demo recenzije.
 - API: `GET`/`POST /api/proizvodi/[slug]/recenzije`, `PATCH`/`DELETE /api/recenzije/[id]` (samo svoja), `GET /api/admin/recenzije`, `PATCH /api/admin/recenzije/[id]` sa `{ status: "OBJAVLJENA" | "SKRIVENA" }`.
 
+## Proizvod kao prozor
+
+- Klik na proizvod ga otvara preko stranice na kojoj je kupac bio (`app/(shop)/@prozor/(.)proizvodi`). Strelice, tastatura i prevlačenje prstom listaju proizvode istim redom i sa istim filterima kao lista ispod (`components/proizvod/ListanjeProizvoda.tsx`).
+- `/proizvodi/[slug]` otvoren direktno (deljenje, pretraživač, osvežavanje) je i dalje cela stranica.
+
+## Keš kataloga
+
+- `src/lib/kes-kataloga.ts`: proizvodi, filteri i ocene se keširaju, pa se prodavnica i kolekcije pripreme pre klika. Svaka API ruta koja menja katalog, zalihe ili recenzije zove `osveziKatalog()`. Posle `npm run db:seed` izmene se vide najkasnije za minut.
+
 ## Lista želja
 
 - Srce na kartici proizvoda čuva proizvod na listi želja. Lista je u bazi i vezana za nalog, pa je ista na svakom uređaju.
 - Gost koji klikne srce ide na prijavu, a proizvod se doda na listu čim se prijavi.
-- `/lista-zelja`: sačuvani proizvodi, izbor veličine i dodavanje u korpu, uklanjanje. Broj proizvoda se vidi na srcu u headeru.
+- `/nalog/sacuvano` (deo naloga, stari `/lista-zelja` vodi tu): sačuvani proizvodi, izbor veličine i dodavanje u korpu, uklanjanje. Broj proizvoda se vidi na srcu u headeru.
 - Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="okruglo" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
 - API (samo prijavljen korisnik): `GET /api/lista-zelja`, `POST /api/lista-zelja` sa `{ slug }` ili `{ proizvodId }` (ponovni POST ništa ne duplira), `DELETE /api/lista-zelja/[slug ili id]`.
 
@@ -214,7 +223,7 @@ Tekstovi i izgled su u `src/crm/newsletteri.ts`, a pregled u `docs/newsletter`. 
 Sopstvena implementacija, bez plaćenog API-ja. Dugme je dole desno na svim stranicama prodavnice (`src/app/(shop)/layout.tsx`).
 
 - `src/lib/chatbot.ts`: znanje i logika. 6 osnovnih pitanja i 3 potpitanja, ključne reči za slobodno kucanje, a cena i rok dostave i rok za povraćaj su u objektu `PODACI` na vrhu fajla.
-- `src/components/chatbot/Chatbot.tsx`: prozor razgovora.
+- `src/components/chatbot/Chatbot.tsx`: crveni jezičak na desnoj ivici i prozor razgovora.
 
 ## Struktura foldera
 

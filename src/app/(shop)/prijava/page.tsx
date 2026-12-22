@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrijavaPage() {
   return (
-    <AuthOkvir naslov="Prijava" podnaslov="Dobro nam došao nazad. Prijavi se da vidiš porudžbine i listu želja.">
+    <AuthOkvir naslov="Prijava" podnaslov="Dobro nam došao nazad. Prijavi se da vidiš porudžbine i sačuvane proizvode.">
       {/* Forma čita ?sledeca= iz adrese, pa ide u Suspense (cacheComponents). */}
       <Suspense fallback={<FormaUcitavanje />}>
         <FormaPrijave />

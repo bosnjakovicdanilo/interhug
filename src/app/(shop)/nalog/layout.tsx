@@ -1,14 +1,13 @@
 import { NavNaloga } from "@/components/nalog/NavNaloga";
 
-// Nalog kupca (zadatak 26). Svaka stranica sama proverava prijavu (zahtevajUlogu).
+// Nalog kupca (zadatak 26) kao fascikla sa jezičcima. Svaka stranica sama proverava prijavu (zahtevajUlogu).
 export default function NalogLayout({ children }: LayoutProps<"/nalog">) {
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-[minmax(0,1fr)] content-start gap-6 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12 lg:px-10">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="mb-3 hidden text-xs font-bold uppercase tracking-[0.18em] text-carbon/70 lg:block">Moj nalog</p>
-        <NavNaloga />
-      </aside>
-      <div className="flex min-w-0 flex-col gap-6">{children}</div>
+    <main className="mx-auto flex w-full max-w-6xl grow flex-col px-3 pb-6 pt-6 sm:px-6 sm:pt-10 lg:px-10">
+      <NavNaloga />
+      <div className="papir relative flex min-w-0 grow flex-col gap-7 rounded-[18px] bg-list px-5 py-8 shadow-[0_1px_2px_rgb(23_23_23/0.15),0_24px_40px_-28px_rgb(23_23_23/0.5)] sm:px-10 sm:py-10">
+        {children}
+      </div>
     </main>
   );
 }

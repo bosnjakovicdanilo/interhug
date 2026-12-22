@@ -68,7 +68,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
         </div>
       </div>
 
-      <section className="flex flex-col gap-3 rounded-3xl bg-snow p-6 sm:p-8" aria-labelledby="naslov-placanje">
+      <section className="flex flex-col gap-3 list-papira p-6 sm:p-8" aria-labelledby="naslov-placanje">
         <h2 id="naslov-placanje" className="text-xl font-black uppercase">
           Plaćanje: {NAZIV_METODA[p.metodPlacanja].toLowerCase()}
         </h2>
@@ -129,7 +129,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
       )}
 
       <div className="grid gap-6 md:grid-cols-[1fr_280px]">
-        <section className="rounded-3xl bg-snow p-6 sm:p-8" aria-labelledby="naslov-stavke">
+        <section className="list-papira p-6 sm:p-8" aria-labelledby="naslov-stavke">
           <h2 id="naslov-stavke" className="text-xl font-black uppercase">
             Stavke
           </h2>
@@ -171,7 +171,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
           </dl>
         </section>
 
-        <section className="flex flex-col gap-2 rounded-3xl bg-snow p-6 sm:p-8" aria-labelledby="naslov-dostava">
+        <section className="flex flex-col gap-2 list-papira p-6 sm:p-8" aria-labelledby="naslov-dostava">
           <h2 id="naslov-dostava" className="text-xl font-black uppercase">
             Dostava
           </h2>

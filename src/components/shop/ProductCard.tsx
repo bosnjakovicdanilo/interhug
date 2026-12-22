@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useContext } from "react";
 import { RiHeart3Fill, RiHeart3Line } from "@remixicon/react";
 import { Badge } from "@/components/ui/Badge";
 import { RatingStars } from "@/components/ui/RatingStars";
 import { DugmeListaZelja } from "@/components/listaZelja/DugmeListaZelja";
 import { formatCena } from "@/lib/format";
+import { UProzoru } from "@/components/proizvod/ListanjeProizvoda";
 import { SlikaProizvoda } from "./SlikaProizvoda";
 
 // Samo polja koja kartici trebaju. Pun model proizvoda je u Nikolinom db/schema/katalog.ts (zadatak 4).
@@ -30,11 +32,12 @@ type ProductCardProps = {
 };
 
 export function ProductCard({ proizvod, wished = false, onToggleWish, slika }: ProductCardProps) {
+  const uProzoru = useContext(UProzoru);
   const href = `/proizvodi/${proizvod.slug}`;
 
   return (
     <article className="group relative">
-      <Link href={href} className="block text-center">
+      <Link href={href} replace={uProzoru} scroll={false} className="block text-center">
         <div className="relative overflow-hidden rounded-2xl">
           <SlikaProizvoda
             slika={proizvod.slika}
@@ -70,7 +73,7 @@ export function ProductCard({ proizvod, wished = false, onToggleWish, slika }: P
           type="button"
           onClick={() => onToggleWish(proizvod.slug)}
           aria-pressed={wished}
-          aria-label={wished ? "Ukloni sa liste želja" : "Dodaj na listu želja"}
+          aria-label={wished ? "Ukloni iz sačuvanih" : "Sačuvaj proizvod"}
           className="absolute right-2.5 top-2.5 grid size-10 place-items-center rounded-full bg-snow transition hover:scale-110"
         >
           {wished ? <RiHeart3Fill className="size-5 text-crimson" /> : <RiHeart3Line className="size-5 text-wine" />}

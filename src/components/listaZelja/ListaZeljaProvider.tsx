@@ -60,6 +60,7 @@ export function ListaZeljaProvider({ children }: { children: ReactNode }) {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ slug }),
+          keepalive: true, // stiže do servera i ako se posle prijave baš tada otvara druga stranica
         }).catch(() => null);
       }
       const stavke = await ucitaj();
@@ -104,7 +105,7 @@ export function ListaZeljaProvider({ children }: { children: ReactNode }) {
           : await fetch(`/api/lista-zelja/${encodeURIComponent(slug)}`, { method: "DELETE" });
         if (!r.ok && r.status !== 404) {
           const telo = (await r.json().catch(() => ({}))) as { error?: { message?: string } };
-          setGreska(telo.error?.message ?? "Lista želja trenutno ne radi. Pokušaj ponovo.");
+          setGreska(telo.error?.message ?? "Sačuvani proizvodi trenutno ne rade. Pokušaj ponovo.");
         }
         setStanje({ korisnikId, stavke: await ucitaj() });
       } catch (g) {

@@ -17,6 +17,9 @@
   --color-paper: #efe8dc;
   --color-paper-dark: #e5dccc;
 
+  --color-etiketa: #fbf6ec; /* prošivena etiketa: header, dugmad, meniji */
+  --color-list: #fffdf8; /* list papira na kome stoji sadržaj */
+
   --color-foto: #f7f7f7; /* ista kao pozadina fotografija proizvoda */
 
   --shadow-polaroid: 0 1px 2px rgb(23 23 23 / 0.15), 0 16px 32px -16px rgb(23 23 23 / 0.38);
@@ -51,8 +54,26 @@
 }
 
 @layer base {
+  /* Skrol cele stranice crta components/ui/Skrol. Zato stranica ne menja širinu kad se otvori korpa ili prozor. */
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Tailwind dugmad ostavlja sa običnim kursorom */
+  button:not(:disabled),
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
   body {
-    background-color: var(--color-paper);
+    background: url("/brand/papir.webp") var(--color-paper);
     color: var(--color-carbon);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -85,6 +106,191 @@
   @media (min-width: 48rem) {
     :root {
       --visina-headera: 88px;
+    }
+  }
+
+  /* Zrnasti papir, isti kao pozadina stranice, za delove koji imaju svoju boju */
+  .papir {
+    background-image: url("/brand/papir.webp");
+  }
+
+  /* List papira na kome stoje forme, stavke i pregledi */
+  .list-papira {
+    border-radius: 18px;
+    background: url("/brand/papir.webp") var(--color-list);
+    box-shadow:
+      0 1px 2px rgb(23 23 23 / 0.14),
+      0 18px 30px -24px rgb(23 23 23 / 0.5);
+  }
+
+  /* Prošivena etiketa: isprekidan šav uz ivicu */
+  .sav {
+    position: relative;
+  }
+
+  .sav::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.5px dashed rgb(127 20 22 / 0.35);
+    border-radius: calc(var(--zaobljenje, 18px) - 5px);
+    pointer-events: none;
+  }
+
+  /* Tri retro pruge u bojama brenda */
+  .pruge {
+    height: 15px;
+    background: linear-gradient(
+      var(--color-wine) 0 5px,
+      var(--color-paper) 5px 6px,
+      var(--color-crimson) 6px 10px,
+      var(--color-paper) 10px 11px,
+      var(--color-old-rose) 11px
+    );
+  }
+
+  /* Zraci u pozadini, kao na starim plakatima */
+  .zraci {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from -4deg at 50% var(--izvor, 100%), rgb(127 20 22 / 0.075) 0 8deg, transparent 8deg 16deg);
+    mask-image: radial-gradient(ellipse 62% 105% at 50% var(--izvor, 100%), #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Komad lepljive trake na vrhu slike ili papira */
+  .selotejp {
+    position: relative;
+  }
+
+  .selotejp::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -13px;
+    left: 50%;
+    width: min(38%, 104px);
+    height: 26px;
+    translate: -50% 0;
+    rotate: var(--nagib-trake, -3deg);
+    background: rgb(222 190 146 / 0.72);
+    clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
+    pointer-events: none;
+  }
+
+  /* Donja ivica pocepana kao račun iz kase */
+  .pocepano {
+    padding-bottom: 12px;
+    mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) 50% 100% / 16px 100%;
+  }
+
+  /* Karta sa urezima levo i desno */
+  .karta {
+    mask: radial-gradient(circle 11px at 0 var(--urez, 50%), transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle 11px at 100% var(--urez, 50%), transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+  }
+
+  /* Tanak crveni skrol za prozore i liste */
+  .skrol {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .skrol::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .skrol::-webkit-scrollbar-track {
+    margin-block: 14px;
+    background: transparent;
+  }
+
+  .skrol::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background: rgb(211 31 61 / 0.6) content-box;
+  }
+
+  .skrol::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-crimson);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .skrol {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-crimson) transparent;
+    }
+  }
+
+  /* Pretraga izlazi iz lupe ulevo */
+  .polje-pretrage {
+    clip-path: inset(0 0 0 calc(100% - 44px) round 99px);
+    opacity: 0;
+    transition:
+      clip-path 420ms cubic-bezier(0.2, 0.9, 0.25, 1),
+      opacity 120ms 300ms;
+  }
+
+  .polje-pretrage[data-otvoreno="true"] {
+    clip-path: inset(0 round 99px);
+    opacity: 1;
+    transition:
+      clip-path 420ms cubic-bezier(0.2, 0.9, 0.25, 1),
+      opacity 80ms;
+  }
+
+  /* Račun korpe: „štampa se“ iz proreza ispod headera */
+  .racun {
+    translate: 0 calc(-100% - 40px);
+    transition: translate 260ms ease-in;
+  }
+
+  .racun[data-otvoren="true"] {
+    translate: 0 0;
+    transition: translate 620ms steps(22);
+  }
+
+  /* Listanje proizvoda u prozoru */
+  .list-napred {
+    animation: list 340ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    --od: 70px;
+  }
+
+  .list-nazad {
+    animation: list 340ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    --od: -70px;
+  }
+
+  @keyframes list {
+    from {
+      opacity: 0;
+      translate: var(--od) 0;
+    }
+  }
+
+  .prozor-ulaz {
+    animation: prozor 320ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  @keyframes prozor {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polje-pretrage,
+    .racun,
+    .racun[data-otvoren="true"] {
+      transition: none;
+    }
+
+    .list-napred,
+    .list-nazad,
+    .prozor-ulaz {
+      animation: none;
     }
   }
 
