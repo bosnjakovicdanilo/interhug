@@ -32,7 +32,7 @@ export default async function IzmenaProizvodaPage({ params, searchParams }: Page
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link href="/admin/proizvodi" className="text-sm font-bold text-carbon/60 hover:text-wine">
+        <Link href="/admin/proizvodi" className="text-sm font-bold text-carbon/70 hover:text-wine">
           ← Proizvodi
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">

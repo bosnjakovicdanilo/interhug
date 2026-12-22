@@ -16,7 +16,7 @@ export const instant = false;
 function Red({ naziv, vrednost, jako }: { naziv: string; vrednost: string; jako?: boolean }) {
   return (
     <div className={`flex justify-between gap-4 ${jako ? "border-t border-carbon/10 pt-3 text-lg font-black" : "text-sm"}`}>
-      <dt className={jako ? "" : "text-carbon/60"}>{naziv}</dt>
+      <dt className={jako ? "" : "text-carbon/70"}>{naziv}</dt>
       <dd className="font-bold">{vrednost}</dd>
     </div>
   );
@@ -32,7 +32,7 @@ export default async function PorudzbinaPage({ params }: PageProps<"/admin/porud
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link href="/admin/porudzbine" className="text-sm font-bold text-carbon/60 hover:text-wine">
+        <Link href="/admin/porudzbine" className="text-sm font-bold text-carbon/70 hover:text-wine">
           ← Porudžbine
         </Link>
         <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -63,10 +63,10 @@ export default async function PorudzbinaPage({ params }: PageProps<"/admin/porud
                 </span>
                 <span className="min-w-0 flex-1 text-sm">
                   <span className="block font-bold">{s.naziv}</span>
-                  <span className="block text-carbon/60">
+                  <span className="block text-carbon/70">
                     {s.velicina} · {s.boja} · <span className="font-mono text-xs">{s.sku}</span>
                   </span>
-                  <span className="block text-carbon/60">
+                  <span className="block text-carbon/70">
                     {s.kolicina} × {formatCena(s.cenaPoKomadu)}
                   </span>
                 </span>
@@ -87,7 +87,7 @@ export default async function PorudzbinaPage({ params }: PageProps<"/admin/porud
             <h2 className="text-lg font-black uppercase">Kupac</h2>
             <p className="mt-3 font-bold">
               {p.ime} {p.prezime}
-              {p.gost && <span className="ml-2 text-sm font-medium text-carbon/50">kupovao kao gost</span>}
+              {p.gost && <span className="ml-2 text-sm font-medium text-carbon/70">kupovao kao gost</span>}
             </p>
             <p className="text-sm">
               <a href={`mailto:${p.email}`} className="text-wine underline-offset-4 hover:underline">
@@ -109,12 +109,12 @@ export default async function PorudzbinaPage({ params }: PageProps<"/admin/porud
               {p.postanskiBroj} {p.grad}
             </address>
             <p className="mt-3 text-sm">
-              <span className="text-carbon/60">Plaćanje: </span>
+              <span className="text-carbon/70">Plaćanje: </span>
               <b>{METOD_PLACANJA[p.metodPlacanja]}</b>
             </p>
             {p.napomena && (
               <p className="mt-3 rounded-xl bg-paper px-3 py-2 text-sm">
-                <span className="block text-xs font-bold uppercase tracking-wider text-carbon/60">Napomena kupca</span>
+                <span className="block text-xs font-bold uppercase tracking-wider text-carbon/70">Napomena kupca</span>
                 {p.napomena}
               </p>
             )}

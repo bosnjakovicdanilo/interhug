@@ -7,7 +7,7 @@ const velicine = {
 export type VelicinaPolja = keyof typeof velicine;
 
 export function poljeKlase({ greska, velicina = "md" }: { greska?: boolean; velicina?: VelicinaPolja } = {}) {
-  return `w-full border-[1.5px] bg-snow outline-none transition placeholder:text-carbon/40 focus:border-wine disabled:opacity-50 ${
+  return `w-full border-[1.5px] bg-snow outline-none transition placeholder:text-carbon/50 focus:border-wine disabled:opacity-50 ${
     velicine[velicina]
   } ${greska ? "border-crimson" : "border-carbon/15"}`;
 }

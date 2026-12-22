@@ -40,7 +40,7 @@ export function KontroleKorisnika({
     setRadi(false);
   }
 
-  if (jaSam) return <span className="text-sm font-bold text-carbon/50">Vaš nalog</span>;
+  if (jaSam) return <span className="text-sm font-bold text-carbon/70">Vaš nalog</span>;
 
   return (
     <div className="flex items-center gap-2">

@@ -85,7 +85,7 @@ export function FormaNewsletter() {
           placeholder="Tvoj email"
           aria-label="Email adresa"
           aria-describedby={greska ? "newsletter-greska" : undefined}
-          className="h-14 min-w-0 rounded-full bg-snow px-6 text-carbon outline-none placeholder:text-carbon/60 focus-visible:ring-4 focus-visible:ring-snow/40 sm:flex-1"
+          className="h-14 min-w-0 rounded-full bg-snow px-6 text-carbon outline-none placeholder:text-carbon/70 focus-visible:ring-4 focus-visible:ring-snow/40 sm:flex-1"
         />
         <button
           type="submit"

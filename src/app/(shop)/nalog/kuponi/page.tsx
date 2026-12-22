@@ -38,7 +38,7 @@ export default async function MojiKuponiPage() {
               <li
                 key={k.id}
                 className={`flex flex-col gap-3 rounded-3xl border-2 border-dashed p-6 ${
-                  vazi ? "border-wine/40 bg-snow" : "border-carbon/15 bg-snow/50 text-carbon/60"
+                  vazi ? "border-wine/40 bg-snow" : "border-carbon/15 bg-snow/50 text-carbon/70"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">

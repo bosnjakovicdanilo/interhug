@@ -92,7 +92,7 @@ export function FormaKupona() {
         </p>
       )}
       {uspeh && (
-        <p role="status" className="text-sm font-medium text-sea-green">
+        <p role="status" className="text-sm font-medium text-pine-teal">
           {uspeh}
         </p>
       )}

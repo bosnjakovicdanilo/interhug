@@ -84,14 +84,14 @@ export default async function AdminPorudzbinePage({ searchParams }: PageProps<"/
               >
                 <span className="font-bold">
                   {p.broj}
-                  <span className="block text-xs font-medium text-carbon/60">{formatDatum(p.datumKreiranja)}</span>
+                  <span className="block text-xs font-medium text-carbon/70">{formatDatum(p.datumKreiranja)}</span>
                 </span>
                 <span className="col-start-1 row-start-2 min-w-0 text-sm md:col-start-auto md:row-start-auto">
                   <span className="block truncate font-bold">
                     {p.ime} {p.prezime}
-                    {p.gost && <span className="ml-1.5 font-medium text-carbon/50">(gost)</span>}
+                    {p.gost && <span className="ml-1.5 font-medium text-carbon/70">(gost)</span>}
                   </span>
-                  <span className="block truncate text-carbon/60">
+                  <span className="block truncate text-carbon/70">
                     {p.grad} · {p.brojKomada} kom · {METOD_PLACANJA[p.metodPlacanja]}
                   </span>
                 </span>

@@ -74,20 +74,20 @@ export default async function AdminProizvodiPage({ searchParams }: PageProps<"/a
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate font-bold">{p.naziv}</span>
-                  <span className="flex flex-wrap items-center gap-1.5 text-sm text-carbon/60">
+                  <span className="flex flex-wrap items-center gap-1.5 text-sm text-carbon/70">
                     {p.sifra} · {p.kategorija}
                     {!p.aktivan && <Badge ton="carbon">Sakriven</Badge>}
                     {p.istaknut && p.aktivan && <Badge ton="wine">Istaknut</Badge>}
                   </span>
                 </span>
                 <span className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Zaliha</span>
+                  <span className="block text-carbon/70">Zaliha</span>
                   <span className={`font-bold ${p.ukupnaZaliha === 0 ? "text-crimson" : ""}`}>
                     {p.ukupnaZaliha} kom · {p.brojVarijanti} var.
                   </span>
                 </span>
                 <span className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Cena</span>
+                  <span className="block text-carbon/70">Cena</span>
                   <span className="font-bold">{formatCena(p.cena)}</span>
                 </span>
                 <span className="text-right text-sm font-bold text-wine">Izmeni →</span>

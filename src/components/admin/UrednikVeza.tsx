@@ -38,7 +38,7 @@ function Lista({
     <div className="flex flex-col gap-3">
       <div>
         <h3 className="font-bold">{naslov}</h3>
-        <p className="text-sm text-carbon/60">{opis}</p>
+        <p className="text-sm text-carbon/70">{opis}</p>
       </div>
       {izabrani.length > 0 && (
         <ul className="flex flex-col gap-1.5">
@@ -50,7 +50,7 @@ function Lista({
               <li key={id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-sm">
                 <span className="min-w-0">
                   <span className="font-bold">{p.sifra}</span> {p.naziv} · {formatCena(p.cena)}
-                  {!p.aktivan && <span className="text-carbon/50"> (sakriven)</span>}
+                  {!p.aktivan && <span className="text-carbon/70"> (sakriven)</span>}
                   {u && <span className="block text-xs font-bold text-tangerine">{u}</span>}
                 </span>
                 <button
@@ -118,7 +118,7 @@ export function UrednikVeza({ proizvodId, cena, svi, upsell: pocetniUpsell, cros
   return (
     <section className="rounded-2xl bg-snow p-5 sm:p-6">
       <h2 className="text-lg font-black uppercase">Povezani proizvodi</h2>
-      <p className="mt-1 text-sm text-carbon/60">Prikazuju se na stranici proizvoda i u korpi (zadatak 18).</p>
+      <p className="mt-1 text-sm text-carbon/70">Prikazuju se na stranici proizvoda i u korpi.</p>
       <div className="mt-5 grid gap-6 lg:grid-cols-2">
         <Lista
           naslov="Upsell: „Probaj i ovo“"
@@ -141,7 +141,7 @@ export function UrednikVeza({ proizvodId, cena, svi, upsell: pocetniUpsell, cros
           {radi ? "Čuvam…" : "Sačuvaj povezane"}
         </Button>
         {poruka && (
-          <p role={poruka.tip === "greska" ? "alert" : "status"} className={`text-sm font-bold ${poruka.tip === "greska" ? "text-crimson" : "text-sea-green"}`}>
+          <p role={poruka.tip === "greska" ? "alert" : "status"} className={`text-sm font-bold ${poruka.tip === "greska" ? "text-crimson" : "text-pine-teal"}`}>
             {poruka.tekst}
           </p>
         )}

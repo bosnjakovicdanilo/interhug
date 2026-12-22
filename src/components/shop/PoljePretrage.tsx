@@ -99,7 +99,7 @@ export function PoljePretrage({ onZatvori }: { onZatvori: () => void }) {
             aria-controls="predlozi-pretrage"
             aria-autocomplete="list"
             aria-activedescendant={izabran >= 0 ? `predlog-${izabran}` : undefined}
-            className="h-14 w-full rounded-full border-[1.5px] border-carbon bg-snow px-6 text-center text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/60"
+            className="h-14 w-full rounded-full border-[1.5px] border-carbon bg-snow px-6 text-center text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/70"
           />
         </Form>
 

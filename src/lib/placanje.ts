@@ -24,11 +24,11 @@ export const PODACI_ZA_UPLATU = {
   svrha: "Uplata za porudžbinu",
 };
 
-// Status porudžbine kako ga vidi kupac (potvrda porudžbine i nalog).
+// Status porudžbine kako ga vidi kupac (potvrda porudžbine i nalog). Boje su iste kao u adminu.
 export const STATUS_PORUDZBINE = {
-  NOVA: { naziv: "Primljena", boja: "bg-pacific-cyan" },
-  PLACENA: { naziv: "Plaćena", boja: "bg-sea-green" },
-  POSLATA: { naziv: "Poslata", boja: "bg-velvet-orchid" },
-  ISPORUCENA: { naziv: "Isporučena", boja: "bg-pine-teal" },
-  OTKAZANA: { naziv: "Otkazana", boja: "bg-crimson" },
+  NOVA: { naziv: "Primljena", boja: "bg-tangerine text-carbon" },
+  PLACENA: { naziv: "Plaćena", boja: "bg-dark-teal text-snow" },
+  POSLATA: { naziv: "Poslata", boja: "bg-velvet-orchid text-snow" },
+  ISPORUCENA: { naziv: "Isporučena", boja: "bg-pine-teal text-snow" },
+  OTKAZANA: { naziv: "Otkazana", boja: "bg-carbon/15 text-carbon" },
 } as const;

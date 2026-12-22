@@ -39,9 +39,9 @@ export default async function MojePorudzbinePage() {
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-black">{p.broj}</span>
-                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold text-snow ${s.boja}`}>{s.naziv}</span>
+                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${s.boja}`}>{s.naziv}</span>
                     </div>
-                    <span className="text-sm text-carbon/60">
+                    <span className="text-sm text-carbon/70">
                       {datumSr(p.datumKreiranja)} · {NAZIV_METODA[p.metodPlacanja]} · {komada} kom.
                     </span>
                     <span className="truncate text-sm text-carbon/80">{p.stavke.map((st) => st.naziv).join(", ")}</span>

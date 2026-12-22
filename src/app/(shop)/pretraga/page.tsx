@@ -29,7 +29,7 @@ function Polje({ q = "" }: { q?: string }) {
         maxLength={MAKS_PRETRAGA}
         placeholder="Naziv, opis ili kolekcija"
         aria-label="Pretraži proizvode"
-        className="h-14 min-w-0 rounded-full border-[1.5px] border-carbon bg-snow px-6 text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/60 sm:flex-1"
+        className="h-14 min-w-0 rounded-full border-[1.5px] border-carbon bg-snow px-6 text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/70 sm:flex-1"
       />
       <Button type="submit">Traži</Button>
     </Form>

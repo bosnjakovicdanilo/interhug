@@ -29,9 +29,9 @@ export default async function AdminPregledPage() {
         {kartice.map((k) => (
           <li key={k.naziv}>
             <Link href={k.href} className="block h-full rounded-2xl bg-snow p-5 transition hover:-translate-y-0.5 hover:shadow-md">
-              <span className="text-sm font-bold text-carbon/60">{k.naziv}</span>
+              <span className="text-sm font-bold text-carbon/70">{k.naziv}</span>
               <span className="mt-1 block text-4xl font-black text-wine">{k.vrednost}</span>
-              <span className="text-sm text-carbon/60">{k.opis}</span>
+              <span className="text-sm text-carbon/70">{k.opis}</span>
             </Link>
           </li>
         ))}

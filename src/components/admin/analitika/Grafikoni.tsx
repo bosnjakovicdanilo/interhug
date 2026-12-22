@@ -122,7 +122,7 @@ export function PrihodPoMesecima({ meseci }: { meseci: Mesec[] }) {
 type Proizvod = { proizvodId: string; naziv: string; sifra: string; komada: number; prihod: number };
 
 export function Najprodavaniji({ proizvodi }: { proizvodi: Proizvod[] }) {
-  if (proizvodi.length === 0) return <p className="py-10 text-center text-carbon/60">Nema prodaje u ovom periodu.</p>;
+  if (proizvodi.length === 0) return <p className="py-10 text-center text-carbon/70">Nema prodaje u ovom periodu.</p>;
   const visina = proizvodi.length * 40 + 16;
   return (
     <div className="w-full" style={{ height: visina }}>

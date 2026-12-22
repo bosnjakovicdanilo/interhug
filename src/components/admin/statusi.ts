@@ -3,9 +3,9 @@ import type { StatusPorudzbine, MetodPlacanja } from "@/db/schema/porudzbine";
 // Nazivi i boje statusa porudžbine, isto svuda u admin panelu (i u analitici, zadatak 30).
 export const STATUS_INFO: Record<StatusPorudzbine, { naziv: string; klase: string; akcija: string }> = {
   NOVA: { naziv: "Nova", klase: "bg-tangerine text-carbon", akcija: "Vrati na novu" },
-  PLACENA: { naziv: "Plaćena", klase: "bg-pacific-cyan text-snow", akcija: "Označi kao plaćenu" },
+  PLACENA: { naziv: "Plaćena", klase: "bg-dark-teal text-snow", akcija: "Označi kao plaćenu" },
   POSLATA: { naziv: "Poslata", klase: "bg-velvet-orchid text-snow", akcija: "Označi kao poslatu" },
-  ISPORUCENA: { naziv: "Isporučena", klase: "bg-sea-green text-snow", akcija: "Označi kao isporučenu" },
+  ISPORUCENA: { naziv: "Isporučena", klase: "bg-pine-teal text-snow", akcija: "Označi kao isporučenu" },
   OTKAZANA: { naziv: "Otkazana", klase: "bg-carbon/15 text-carbon", akcija: "Otkaži porudžbinu" },
 };
 

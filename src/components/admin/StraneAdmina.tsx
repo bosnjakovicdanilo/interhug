@@ -16,7 +16,7 @@ export function StraneAdmina({ strana, ukupnoStrana, link }: StraneProps) {
           Prethodna
         </ButtonLink>
       )}
-      <span className="text-carbon/60">
+      <span className="text-carbon/70">
         Strana {strana} od {ukupnoStrana}
       </span>
       {strana < ukupnoStrana && (

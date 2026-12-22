@@ -386,7 +386,7 @@ export function FormaPlacanja({ karticaDostupna }: { karticaDostupna: boolean })
         <Button type="submit" punaSirina disabled={salje || proverava || kupon.proverava || !zaPorudzbinu.length}>
           {salje ? "Šaljem…" : metod === "KARTICA" ? "Nastavi na plaćanje karticom" : "Poruči"}
         </Button>
-        <p className="text-xs text-carbon/60">Cene i zalihe se još jednom proveravaju pri slanju porudžbine.</p>
+        <p className="text-xs text-carbon/70">Cene i zalihe se još jednom proveravaju pri slanju porudžbine.</p>
       </aside>
     </form>
   );

@@ -155,12 +155,12 @@ function Stavka({ stavka: s }: { stavka: StavkaListe }) {
               {varijanta ? "Dodaj u korpu" : "Izaberi veličinu"}
             </Button>
           ) : (
-            <span className="text-sm text-carbon/60">{s.aktivan ? "Trenutno nema na stanju." : "Proizvod se više ne prodaje."}</span>
+            <span className="text-sm text-carbon/70">{s.aktivan ? "Trenutno nema na stanju." : "Proizvod se više ne prodaje."}</span>
           )}
           <button
             type="button"
             onClick={() => ukloni(s.slug)}
-            className="text-sm font-bold text-carbon/60 hover:text-crimson"
+            className="text-sm font-bold text-carbon/70 hover:text-crimson"
             aria-label={`Ukloni ${s.naziv} sa liste želja`}
           >
             Ukloni

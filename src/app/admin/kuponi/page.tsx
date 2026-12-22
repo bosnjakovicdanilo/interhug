@@ -68,20 +68,20 @@ export default async function AdminKuponiPage({ searchParams }: PageProps<"/admi
                     {potrosen && <Badge ton="old-rose">Iskorišćen</Badge>}
                     {k.korisnikId && <Badge ton="velvet-orchid">Lični</Badge>}
                   </div>
-                  <p className="text-sm text-carbon/60">
+                  <p className="text-sm text-carbon/70">
                     {opisPopusta(k)}
                     {k.minIznosPorudzbine > 0 && ` · od ${formatCena(k.minIznosPorudzbine)}`}
                     {k.opis && ` · ${k.opis}`}
                   </p>
                 </div>
                 <div className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Važi</span>
+                  <span className="block text-carbon/70">Važi</span>
                   <span className="font-bold">
                     {k.vaziOd || k.vaziDo ? `${datum(k.vaziOd) ?? "odmah"} – ${datum(k.vaziDo) ?? "bez roka"}` : "bez roka"}
                   </span>
                 </div>
                 <div className="hidden text-sm sm:block">
-                  <span className="block text-carbon/60">Iskorišćeno</span>
+                  <span className="block text-carbon/70">Iskorišćeno</span>
                   <span className="font-bold">
                     {k.brojKoriscenja}
                     {k.maxKoriscenja !== null ? ` / ${k.maxKoriscenja}` : ""}

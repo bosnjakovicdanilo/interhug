@@ -29,7 +29,7 @@ export function PoljeKupona({ kupon }: { kupon: Kupon }) {
               {kupon.proverava ? "Proveravam…" : kupon.vazi ? kupon.vazi.opis : "Ne važi"}
             </span>
           </span>
-          <button type="button" onClick={kupon.ukloni} className="text-sm font-bold text-carbon/60 hover:text-crimson">
+          <button type="button" onClick={kupon.ukloni} className="text-sm font-bold text-carbon/70 hover:text-crimson">
             Ukloni
           </button>
         </div>

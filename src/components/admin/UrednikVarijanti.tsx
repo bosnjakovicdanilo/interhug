@@ -51,7 +51,7 @@ function RedVarijante({ v, onGreska }: { v: Varijanta; onGreska: (t: string) => 
   return (
     <tr className="border-t border-carbon/10">
       <td className="py-2 pr-3 font-bold">{v.velicina}</td>
-      <td className="hidden py-2 pr-3 font-mono text-xs text-carbon/60 sm:table-cell">{v.sku}</td>
+      <td className="hidden py-2 pr-3 font-mono text-xs text-carbon/70 sm:table-cell">{v.sku}</td>
       <td className="py-2 pr-3">
         <form
           className="flex items-center gap-2"
@@ -81,7 +81,7 @@ function RedVarijante({ v, onGreska }: { v: Varijanta; onGreska: (t: string) => 
           onClick={() => setPitanje(true)}
           disabled={radi}
           aria-label={`Obriši varijantu ${v.velicina} / ${v.boja}`}
-          className="grid size-9 place-items-center rounded-full text-carbon/60 hover:bg-crimson/10 hover:text-crimson"
+          className="grid size-9 place-items-center rounded-full text-carbon/70 hover:bg-crimson/10 hover:text-crimson"
         >
           <RiDeleteBinLine className="size-4" />
         </button>
@@ -127,7 +127,7 @@ export function UrednikVarijanti({ proizvodId, boje, velicine, varijante }: Prop
   return (
     <section className="rounded-2xl bg-snow p-5 sm:p-6">
       <h2 className="text-lg font-black uppercase">Varijante i zalihe</h2>
-      <p className="mt-1 text-sm text-carbon/60">
+      <p className="mt-1 text-sm text-carbon/70">
         Svaka kombinacija veličine i boje je jedna varijanta. Ukupno na stanju: <b className="text-carbon">{ukupno} kom</b>.
       </p>
 
@@ -144,10 +144,10 @@ export function UrednikVarijanti({ proizvodId, boje, velicine, varijante }: Prop
             <h3 className="flex items-center gap-2 font-bold">
               <span className="size-4 rounded-full border border-carbon/20" style={{ backgroundColor: b.hex }} aria-hidden />
               {b.naziv}
-              <span className="text-sm font-medium text-carbon/60">· {redovi.length} var.</span>
+              <span className="text-sm font-medium text-carbon/70">· {redovi.length} var.</span>
             </h3>
             {redovi.length === 0 ? (
-              <p className="mt-2 text-sm text-carbon/60">Još nema varijanti u ovoj boji.</p>
+              <p className="mt-2 text-sm text-carbon/70">Još nema varijanti u ovoj boji.</p>
             ) : (
               <table className="mt-2 w-full text-sm">
                 <thead className="sr-only">

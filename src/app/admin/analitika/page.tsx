@@ -26,12 +26,12 @@ const datum = (d: string) => {
 function Promena({ sada, pre }: { sada: number; pre: number | undefined }) {
   if (pre === undefined) return null;
   // Bez prodaje u prethodnom periodu procenat nema smisla.
-  if (pre === 0) return <span className="text-sm text-carbon/50">nema podataka za prethodni period</span>;
+  if (pre === 0) return <span className="text-sm text-carbon/70">nema podataka za prethodni period</span>;
   const p = Math.round(((sada - pre) / pre) * 100);
   const gore = p >= 0;
   return (
-    <span className={`text-sm font-bold ${gore ? "text-sea-green" : "text-crimson"}`}>
-      {gore ? "▲" : "▼"} {Math.abs(p)}% <span className="font-medium text-carbon/60">u odnosu na prethodni period</span>
+    <span className={`text-sm font-bold ${gore ? "text-pine-teal" : "text-crimson"}`}>
+      {gore ? "▲" : "▼"} {Math.abs(p)}% <span className="font-medium text-carbon/70">u odnosu na prethodni period</span>
     </span>
   );
 }
@@ -39,7 +39,7 @@ function Promena({ sada, pre }: { sada: number; pre: number | undefined }) {
 function Kartica({ naziv, vrednost, sada, pre }: { naziv: string; vrednost: string; sada: number; pre?: number }) {
   return (
     <div className="flex flex-col gap-1 rounded-2xl bg-snow p-5">
-      <span className="text-sm font-bold text-carbon/60">{naziv}</span>
+      <span className="text-sm font-bold text-carbon/70">{naziv}</span>
       <span className="text-3xl font-black">{vrednost}</span>
       <Promena sada={sada} pre={pre} />
     </div>
@@ -50,7 +50,7 @@ function Odeljak({ naslov, opis, children, className = "" }: { naslov: string; o
   return (
     <section className={`rounded-2xl bg-snow p-5 sm:p-6 ${className}`}>
       <h2 className="text-lg font-black uppercase">{naslov}</h2>
-      {opis && <p className="mt-1 text-sm text-carbon/60">{opis}</p>}
+      {opis && <p className="mt-1 text-sm text-carbon/70">{opis}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -181,7 +181,7 @@ export default async function AnalitikaPage({ searchParams }: PageProps<"/admin/
                   <span className="block h-3 rounded-full bg-wine" style={{ width: `${(p.prihod / prihodPlacanja) * 100}%` }} />
                 </span>
                 <span className="text-right tabular-nums">
-                  <b>{formatCena(p.prihod)}</b> <span className="text-carbon/60">· {p.broj}</span>
+                  <b>{formatCena(p.prihod)}</b> <span className="text-carbon/70">· {p.broj}</span>
                 </span>
               </li>
             ))}

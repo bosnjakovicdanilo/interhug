@@ -31,7 +31,7 @@ export function BrisanjeProizvoda({ id, naziv }: { id: string; naziv: string }) 
       <p className="mt-1 text-sm text-carbon/70">
         Briše proizvod zajedno sa varijantama i vezama. Ne može da se vrati. Ako ga samo ne želiš u prodavnici, isključi „Aktivan“.
       </p>
-      <Button varijanta="secondary" className="mt-4 !border-crimson !text-crimson hover:!bg-crimson hover:!text-snow" onClick={() => setOtvoren(true)}>
+      <Button varijanta="secondary" className="mt-4 !border-wine !text-wine hover:!bg-wine hover:!text-snow" onClick={() => setOtvoren(true)}>
         Obriši proizvod
       </Button>
 

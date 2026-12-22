@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAktivnaStavka } from "@/components/ui/useAktivnaStavka";
 
 export const DELOVI_NALOGA = [
   { href: "/nalog", naziv: "Pregled" },
@@ -14,8 +15,9 @@ export const DELOVI_NALOGA = [
 // Navigacija naloga: kolona na računaru, red koji se skroluje na telefonu.
 export function NavNaloga() {
   const putanja = usePathname();
+  const lista = useAktivnaStavka<HTMLElement>(putanja);
   return (
-    <nav aria-label="Nalog" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+    <nav ref={lista} aria-label="Nalog" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
       <ul className="flex gap-1 lg:flex-col">
         {DELOVI_NALOGA.map((d) => {
           const aktivan = putanja === d.href;

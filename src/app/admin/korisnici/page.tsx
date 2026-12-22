@@ -74,7 +74,7 @@ export default async function AdminKorisniciPage({ searchParams }: PageProps<"/a
         </nav>
       </div>
 
-      <p className="text-sm text-carbon/60">
+      <p className="text-sm text-carbon/70">
         {meta.total} {meta.total % 10 === 1 && meta.total % 100 !== 11 ? "korisnik" : "korisnika"}
         {q ? ` za „${q}“` : ""}
       </p>
@@ -92,14 +92,14 @@ export default async function AdminKorisniciPage({ searchParams }: PageProps<"/a
             >
               <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={`font-bold ${k.aktivan ? "" : "text-carbon/50 line-through"}`}>
+                  <span className={`font-bold ${k.aktivan ? "" : "text-carbon/70 line-through"}`}>
                     {k.ime} {k.prezime}
                   </span>
                   {k.uloga !== "KUPAC" && <Badge ton={k.uloga === "ADMIN" ? "wine" : "carbon"}>{NAZIV_ULOGE[k.uloga]}</Badge>}
                   {!k.aktivan && <Badge ton="carbon">Deaktiviran</Badge>}
                 </div>
                 <span className="truncate text-sm text-carbon/70">{k.email}</span>
-                <span className="text-xs text-carbon/60">
+                <span className="text-xs text-carbon/70">
                   Od {datum(k.datumKreiranja)} ·{" "}
                   {k.brojPorudzbina > 0 ? (
                     <Link href={`/admin/porudzbine?q=${encodeURIComponent(k.email)}`} className="font-bold text-wine hover:underline">

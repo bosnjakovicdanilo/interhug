@@ -110,7 +110,7 @@ export function SekcijaRecenzija({ slug }: { slug: string }) {
                   <li key={r.id} className="flex flex-col gap-2 py-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <RatingStars ocena={r.ocena} />
-                      <time dateTime={r.datumKreiranja} className="text-sm text-carbon/60">
+                      <time dateTime={r.datumKreiranja} className="text-sm text-carbon/70">
                         {datum(r.datumKreiranja)}
                         {r.izmenjena && " · izmenjeno"}
                       </time>
@@ -145,7 +145,7 @@ function Pregled({ meta }: { meta: Meta }) {
         <span className="text-5xl font-black leading-none">{meta.total ? meta.prosek.toFixed(1) : "–"}</span>
         <div className="flex flex-col gap-1 pb-0.5">
           <RatingStars ocena={meta.prosek} />
-          <span className="text-sm text-carbon/60">{brojRecenzija(meta.total)}</span>
+          <span className="text-sm text-carbon/70">{brojRecenzija(meta.total)}</span>
         </div>
       </div>
       <ul className="flex flex-col gap-1.5" aria-label="Broj recenzija po oceni">
@@ -157,7 +157,7 @@ function Pregled({ meta }: { meta: Meta }) {
               <span className="h-2 overflow-hidden rounded-full bg-paper-dark">
                 <span className="block h-full rounded-full bg-crimson" style={{ width: `${meta.total ? (n / meta.total) * 100 : 0}%` }} />
               </span>
-              <span className="text-right text-carbon/60">{n}</span>
+              <span className="text-right text-carbon/70">{n}</span>
             </li>
           );
         })}
@@ -207,7 +207,7 @@ function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onProm
         <RatingStars ocena={moja.ocena} />
         {moja.komentar && <p className="whitespace-pre-line text-sm text-carbon/80">{moja.komentar}</p>}
         {moja.status === "SKRIVENA" && (
-          <p className="text-sm text-carbon/60">Tim je sakrio ovu recenziju, pa je drugi kupci ne vide.</p>
+          <p className="text-sm text-carbon/70">Tim je sakrio ovu recenziju, pa je drugi kupci ne vide.</p>
         )}
         {greska && (
           <p role="alert" className="text-sm font-medium text-crimson">
@@ -218,7 +218,7 @@ function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onProm
           <button type="button" onClick={() => setMenja(true)} className="text-wine hover:underline">
             Izmeni
           </button>
-          <button type="button" onClick={() => setPitanje(true)} disabled={radi} className="text-carbon/60 hover:text-crimson">
+          <button type="button" onClick={() => setPitanje(true)} disabled={radi} className="text-carbon/70 hover:text-crimson">
             Obriši
           </button>
         </div>
@@ -295,14 +295,14 @@ function FormaRecenzije({
       <p className="font-bold">{moja ? "Izmeni ocenu" : "Oceni proizvod"}</p>
       <div>
         <RatingStars ocena={ocena} onChange={setOcena} velicina="md" />
-        <p className="mt-1 text-sm text-carbon/60" aria-live="polite">
+        <p className="mt-1 text-sm text-carbon/70" aria-live="polite">
           {ocena ? `${ocena} od 5` : "Klikni na zvezdicu"}
         </p>
       </div>
       <Textarea
         label={
           <>
-            Komentar <span className="font-medium text-carbon/50">(nije obavezno)</span>
+            Komentar <span className="font-medium text-carbon/70">(nije obavezno)</span>
           </>
         }
         value={komentar}
@@ -322,7 +322,7 @@ function FormaRecenzije({
           {salje ? "Čuvam…" : moja ? "Sačuvaj izmene" : "Objavi recenziju"}
         </Button>
         {onOdustani && (
-          <button type="button" onClick={onOdustani} className="text-sm font-bold text-carbon/60 hover:text-carbon">
+          <button type="button" onClick={onOdustani} className="text-sm font-bold text-carbon/70 hover:text-carbon">
             Odustani
           </button>
         )}

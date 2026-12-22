@@ -15,7 +15,7 @@ export default async function NoviProizvodPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <Link href="/admin/proizvodi" className="text-sm font-bold text-carbon/60 hover:text-wine">
+        <Link href="/admin/proizvodi" className="text-sm font-bold text-carbon/70 hover:text-wine">
           ← Proizvodi
         </Link>
         <h1 className="mt-2 text-3xl font-black uppercase leading-none sm:text-4xl">Novi proizvod</h1>

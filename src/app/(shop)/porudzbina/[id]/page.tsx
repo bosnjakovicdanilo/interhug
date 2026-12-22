@@ -58,12 +58,12 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6 sm:py-16">
       <div className="flex flex-col gap-3">
-        <p className="text-sm font-bold uppercase tracking-wider text-carbon/60">Porudžbina {p.broj}</p>
+        <p className="text-sm font-bold uppercase tracking-wider text-carbon/70">Porudžbina {p.broj}</p>
         <h1 className="text-4xl font-black uppercase leading-none sm:text-6xl">
           {neplacenaKartica ? "Plaćanje nije završeno" : <>Hvala, <span className="text-wine">{p.ime}</span>!</>}
         </h1>
         <div className="flex flex-wrap items-center gap-3">
-          <span className={`rounded-full px-3 py-1 text-sm font-bold text-snow ${s.boja}`}>{s.naziv}</span>
+          <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] ${s.boja}`}>{s.naziv}</span>
           <span className="text-carbon/70">Kontakt email: {p.email}</span>
         </div>
       </div>
@@ -79,7 +79,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
           (neplacenaKartica ? (
             <>
               <p>Porudžbina je sačuvana, ali plaćanje karticom nije završeno. Možete pokušati ponovo.</p>
-              <p className="text-sm text-carbon/60">Test kartica: 4242 4242 4242 4242, bilo koji budući datum i CVC.</p>
+              <p className="text-sm text-carbon/70">Test kartica: 4242 4242 4242 4242, bilo koji budući datum i CVC.</p>
               <DugmePlatiKarticom porudzbinaId={p.id} token={token} />
             </>
           ) : (
@@ -197,7 +197,7 @@ export default async function PorudzbinaPage({ params, searchParams }: Props) {
         )}
       </div>
       {!korisnik && (
-        <p className="text-sm text-carbon/60">Sačuvaj ovu stranicu: preko nje uvek možeš da vidiš svoju porudžbinu.</p>
+        <p className="text-sm text-carbon/70">Sačuvaj ovu stranicu: preko nje uvek možeš da vidiš svoju porudžbinu.</p>
       )}
     </main>
   );

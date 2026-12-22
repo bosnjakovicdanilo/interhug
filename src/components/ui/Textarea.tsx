@@ -23,7 +23,7 @@ export function Textarea({ label, opis, id, className = "", ...props }: Textarea
         {...props}
       />
       {opis && (
-        <p id={opisId} className="text-sm text-carbon/60">
+        <p id={opisId} className="text-sm text-carbon/70">
           {opis}
         </p>
       )}

@@ -60,9 +60,9 @@ export default async function AdminRecenzijePage({ searchParams }: PageProps<"/a
                 {r.komentar ? (
                   <p className="whitespace-pre-line text-sm text-carbon/80">{r.komentar}</p>
                 ) : (
-                  <p className="text-sm italic text-carbon/50">Bez komentara</p>
+                  <p className="text-sm italic text-carbon/70">Bez komentara</p>
                 )}
-                <p className="text-xs text-carbon/60">
+                <p className="text-xs text-carbon/70">
                   {r.autor} · {r.email} · {r.datumKreiranja.toLocaleDateString("sr-Latn-RS")}
                 </p>
               </div>
