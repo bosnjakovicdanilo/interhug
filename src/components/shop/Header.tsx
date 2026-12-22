@@ -14,17 +14,18 @@ import { Drawer } from "@/components/ui/Drawer";
 import { PoljePretrage } from "./PoljePretrage";
 
 const navigacija = [
+  { href: "/", naziv: "Početna" },
   { href: "/prodavnica", naziv: "Prodavnica" },
   { href: "/kolekcije", naziv: "Kolekcije" },
 ];
 
-const ikonica = "relative grid size-11 place-items-center rounded-full transition hover:bg-paper-dark";
+const ikonica = "relative grid size-11 max-sm:w-10 place-items-center rounded-full transition hover:bg-paper-dark";
 
 function NavLinkovi({ putanja = "" }: { putanja?: string }) {
   return (
-    <ul className="flex gap-8 text-sm font-bold uppercase tracking-[0.08em]">
+    <ul className="flex gap-6 text-[15px] font-bold uppercase tracking-[0.05em] lg:gap-10">
       {navigacija.map((stavka) => {
-        const aktivna = putanja.startsWith(stavka.href);
+        const aktivna = stavka.href === "/" ? putanja === "/" : putanja.startsWith(stavka.href);
         return (
           <li key={stavka.href}>
             <Link
@@ -70,10 +71,17 @@ export function Header() {
   }, [pretragaOtvorena]);
 
   return (
-    <header ref={zaglavlje} className="sticky top-0 z-50 border-b border-carbon/15 bg-paper/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[70px] lg:px-10">
-        <Link href="/" aria-label="Interhug početna" className="shrink-0">
-          <Image src="/brand/logo-horizontalni.svg" alt="Interhug" width={120} height={34} className="h-8 w-auto lg:h-[34px]" priority />
+    <header ref={zaglavlje} className="sticky top-0 z-50 border-b border-carbon/15 bg-paper">
+      <div className="grid h-[calc(var(--visina-headera)-1px)] grid-cols-[1fr_auto] items-center gap-2 px-[clamp(14px,4vw,56px)] md:grid-cols-[1fr_auto_1fr] md:gap-4">
+        <Link href="/" aria-label="Interhug početna" className="justify-self-start">
+          <Image
+            src="/brand/logo-horizontalni.svg"
+            alt="Interhug"
+            width={212}
+            height={60}
+            className="h-[clamp(36px,11.5vw,46px)] w-auto max-w-none md:h-[clamp(46px,5.6vw,60px)]"
+            preload
+          />
         </Link>
 
         <nav aria-label="Glavna navigacija" className="hidden md:block">
@@ -83,7 +91,7 @@ export function Header() {
           </Suspense>
         </nav>
 
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center justify-self-end sm:gap-0.5">
           <button
             type="button"
             className={ikonica}
@@ -91,15 +99,10 @@ export function Header() {
             aria-expanded={pretragaOtvorena}
             onClick={() => setPretragaOtvorena((o) => !o)}
           >
-            <RiSearchLine className="size-[22px]" />
+            <RiSearchLine className="size-6" />
           </button>
-          <div className="hidden sm:block">
-            <Suspense fallback={<span className={ikonica} />}>
-              <MeniNaloga className={ikonica} />
-            </Suspense>
-          </div>
           <Link href="/lista-zelja" className={ikonica} aria-label={zelje.broj ? `Lista želja, ${zelje.broj}` : "Lista želja"}>
-            <RiHeart3Line className="size-[22px]" />
+            <RiHeart3Line className="size-6" />
             {zelje.broj > 0 && (
               <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-crimson px-1 text-[11px] font-bold leading-[18px] text-snow">
                 {zelje.broj > 99 ? "99+" : zelje.broj}
@@ -114,15 +117,20 @@ export function Header() {
             aria-expanded={korpa.otvorena}
             onClick={korpa.otvori}
           >
-            <RiShoppingBag3Line className="size-[22px]" />
+            <RiShoppingBag3Line className="size-6" />
             {korpa.brojStavki > 0 && (
               <span className="absolute right-0.5 top-0.5 grid min-w-[18px] place-items-center rounded-full bg-crimson px-1 text-[11px] font-bold leading-[18px] text-snow">
                 {korpa.brojStavki > 99 ? "99+" : korpa.brojStavki}
               </span>
             )}
           </button>
+          <div className="max-[359px]:hidden">
+            <Suspense fallback={<span className={ikonica} />}>
+              <MeniNaloga className={ikonica} />
+            </Suspense>
+          </div>
           <button type="button" className={`${ikonica} md:hidden`} aria-label="Meni" onClick={() => setMeniOtvoren(true)}>
-            <RiMenuLine className="size-[22px]" />
+            <RiMenuLine className="size-6" />
           </button>
         </div>
       </div>

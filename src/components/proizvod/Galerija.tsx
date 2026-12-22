@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { SlikaProizvoda } from "@/components/shop/SlikaProizvoda";
 
 export function Galerija({ slike, opis }: { slike: string[]; opis: string }) {
   const [izabrana, setIzabrana] = useState(0);
@@ -9,17 +10,13 @@ export function Galerija({ slike, opis }: { slike: string[]; opis: string }) {
 
   return (
     <div className="flex flex-col gap-3 self-start lg:sticky lg:top-24">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-paper-dark">
-        <Image
-          src={glavna}
-          alt={slike.length > 1 ? `${opis}, slika ${izabrana + 1} od ${slike.length}` : opis}
-          fill
-          preload
-          fetchPriority="high"
-          sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, calc(100vw - 2rem)"
-          className={glavna.endsWith(".svg") ? "object-contain p-10" : "object-cover"}
-        />
-      </div>
+      <SlikaProizvoda
+        slika={glavna}
+        alt={slike.length > 1 ? `${opis}, slika ${izabrana + 1} od ${slike.length}` : opis}
+        sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 120vw"
+        ucitaj="prva"
+        className="rounded-3xl"
+      />
 
       {slike.length > 1 && (
         <ul aria-label="Slike proizvoda" className="flex flex-wrap gap-2">

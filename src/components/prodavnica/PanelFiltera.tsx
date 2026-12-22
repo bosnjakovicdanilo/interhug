@@ -1,8 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Input } from "@/components/ui";
-import type { OpcijeFiltera, StanjeFiltera } from "@/lib/prodavnica";
+import type { ComponentProps, ReactNode } from "react";
+import { opisCene, RASPONI_CENA, type OpcijeFiltera, type StanjeFiltera } from "@/lib/prodavnica";
 
 type PanelProps = {
   filteri: StanjeFiltera;
@@ -12,10 +11,23 @@ type PanelProps = {
 
 function Blok({ naslov, children }: { naslov: string; children: ReactNode }) {
   return (
-    <fieldset className="border-t border-carbon/15 py-5">
-      <legend className="float-left mb-3 w-full text-xs font-bold uppercase tracking-[0.16em]">{naslov}</legend>
-      <div className="clear-both">{children}</div>
-    </fieldset>
+    <div role="group" aria-label={naslov} className="text-center">
+      <p className="mb-3 font-bold">{naslov}</p>
+      <div className="flex flex-wrap justify-center gap-1.5 xl:gap-1">{children}</div>
+    </div>
+  );
+}
+
+function Izbor({ izabran, className = "", ...props }: ComponentProps<"button"> & { izabran: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={izabran}
+      className={`flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border-[1.5px] px-3 text-sm xl:px-2.5 font-bold transition ${
+        izabran ? "border-carbon bg-carbon text-snow" : "border-carbon/20 hover:border-carbon"
+      } ${className}`}
+      {...props}
+    />
   );
 }
 
@@ -24,63 +36,39 @@ const ukljuciIliIskljuci = (lista: string[], v: string) =>
 
 export function PanelFiltera({ filteri, opcije, onPromena }: PanelProps) {
   return (
-    <div>
-      {opcije.velicine.length > 0 && (
-        <Blok naslov="Veličina">
-          <div className="flex flex-wrap gap-1.5">
-            {opcije.velicine.map((v) => {
-              const izabrana = filteri.velicine.includes(v);
-              return (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={izabrana}
-                  onClick={() => onPromena({ velicine: ukljuciIliIskljuci(filteri.velicine, v) })}
-                  className={`h-11 min-w-11 rounded-xl border-[1.5px] px-2.5 text-sm font-bold transition ${
-                    izabrana ? "border-carbon bg-carbon text-snow" : "border-carbon/20 hover:border-carbon"
-                  }`}
-                >
-                  {v}
-                </button>
-              );
-            })}
-          </div>
+    <div className="flex flex-col gap-7 py-6 lg:gap-5 xl:flex-row xl:justify-between xl:gap-5">
+      {opcije.boje.length > 0 && (
+        <Blok naslov="Boja">
+          {opcije.boje.map((b) => (
+            <Izbor
+              key={b.vrednost}
+              izabran={filteri.boje.includes(b.vrednost)}
+              onClick={() => onPromena({ boje: ukljuciIliIskljuci(filteri.boje, b.vrednost) })}
+            >
+              <span aria-hidden className="size-5 rounded-full border border-carbon/25" style={{ backgroundColor: b.hex }} />
+              {b.naziv}
+            </Izbor>
+          ))}
         </Blok>
       )}
 
-      {opcije.boje.length > 0 && (
-        <Blok naslov="Boja">
-          <div className="flex flex-wrap gap-1.5">
-            {opcije.boje.map((b) => {
-              const izabrana = filteri.boje.includes(b.vrednost);
-              return (
-                <button
-                  key={b.vrednost}
-                  type="button"
-                  aria-pressed={izabrana}
-                  onClick={() => onPromena({ boje: ukljuciIliIskljuci(filteri.boje, b.vrednost) })}
-                  className={`flex h-11 items-center gap-2 rounded-full border-[1.5px] pl-2 pr-3.5 text-sm font-bold transition ${
-                    izabrana ? "border-carbon bg-carbon text-snow" : "border-carbon/20 hover:border-carbon"
-                  }`}
-                >
-                  <span aria-hidden className="size-6 rounded-full border border-carbon/20" style={{ backgroundColor: b.hex }} />
-                  {b.naziv}
-                </button>
-              );
-            })}
-          </div>
+      {opcije.velicine.length > 0 && (
+        <Blok naslov="Veličina">
+          {opcije.velicine.map((v) => (
+            <Izbor
+              key={v}
+              izabran={filteri.velicine.includes(v)}
+              onClick={() => onPromena({ velicine: ukljuciIliIskljuci(filteri.velicine, v) })}
+            >
+              {v}
+            </Izbor>
+          ))}
         </Blok>
       )}
 
       {opcije.cena && (
-        <Blok naslov="Cena (RSD)">
-          {/* key: polja se vraćaju na vrednost iz URL-a kad se filter ukloni ili se klikne Nazad */}
-          <CenaFilter
-            key={`${filteri.cenaOd ?? ""}-${filteri.cenaDo ?? ""}`}
-            filteri={filteri}
-            raspon={opcije.cena}
-            onPromena={onPromena}
-          />
+        <Blok naslov="Cena u RSD">
+          <CenaFilter filteri={filteri} raspon={opcije.cena} onPromena={onPromena} />
         </Blok>
       )}
     </div>
@@ -90,50 +78,32 @@ export function PanelFiltera({ filteri, opcije, onPromena }: PanelProps) {
 type CenaProps = Pick<PanelProps, "filteri" | "onPromena"> & { raspon: { min: number; max: number } };
 
 function CenaFilter({ filteri, raspon, onPromena }: CenaProps) {
-  function primeni(forma: HTMLFormElement) {
-    const procitaj = (ime: string) => {
-      const cifre = String(new FormData(forma).get(ime) ?? "").replace(/\D/g, "").slice(0, 7);
-      return cifre ? Number(cifre) : undefined;
-    };
-    let cenaOd = procitaj("cenaOd");
-    let cenaDo = procitaj("cenaDo");
-    if (cenaOd !== undefined && cenaDo !== undefined && cenaOd > cenaDo) [cenaOd, cenaDo] = [cenaDo, cenaOd];
-    if (cenaOd !== filteri.cenaOd || cenaDo !== filteri.cenaDo) onPromena({ cenaOd, cenaDo });
-  }
+  const { cenaOd, cenaDo } = filteri;
+  const jeIzabran = (r: { cenaOd?: number; cenaDo?: number }) => r.cenaOd === cenaOd && r.cenaDo === cenaDo;
+  const imaCenu = cenaOd !== undefined || cenaDo !== undefined;
 
-  // Primenjuje se na Enter ili kad se izađe iz oba polja (prelazak sa „Od“ na „Do“ još ne traži).
+  // Raspon u kome nema nijednog proizvoda se ne nudi, osim ako je već izabran.
+  const ponudjeni = RASPONI_CENA.filter(
+    (r) => jeIzabran(r) || ((r.cenaDo ?? Infinity) >= raspon.min && (r.cenaOd ?? 0) <= raspon.max),
+  );
+
   return (
-    <form
-      className="grid grid-cols-2 gap-2"
-      onSubmit={(e) => {
-        e.preventDefault();
-        primeni(e.currentTarget);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) primeni(e.currentTarget);
-      }}
-    >
-      <Input
-        label="Od"
-        name="cenaOd"
-        inputMode="numeric"
-        autoComplete="off"
-        defaultValue={filteri.cenaOd}
-        placeholder={String(raspon.min)}
-        className="min-w-0 [&_input]:w-full"
-      />
-      <Input
-        label="Do"
-        name="cenaDo"
-        inputMode="numeric"
-        autoComplete="off"
-        defaultValue={filteri.cenaDo}
-        placeholder={String(raspon.max)}
-        className="min-w-0 [&_input]:w-full"
-      />
-      <button type="submit" className="sr-only">
-        Primeni cenu
-      </button>
-    </form>
+    <>
+      {ponudjeni.map((r) => (
+        <Izbor
+          key={r.naziv}
+          izabran={jeIzabran(r)}
+          onClick={() => onPromena(jeIzabran(r) ? { cenaOd: undefined, cenaDo: undefined } : { cenaOd: r.cenaOd, cenaDo: r.cenaDo })}
+        >
+          {r.naziv}
+        </Izbor>
+      ))}
+      {/* Drugačija cena iz linka, npr. ?cenaDo=2000 */}
+      {imaCenu && !RASPONI_CENA.some(jeIzabran) && (
+        <Izbor izabran onClick={() => onPromena({ cenaOd: undefined, cenaDo: undefined })}>
+          {opisCene(filteri)}
+        </Izbor>
+      )}
+    </>
   );
 }

@@ -18,6 +18,14 @@ const satoshi = localFont({
   display: "swap",
 });
 
+// Caveat Brush (OFL), rukopis samo za natpise na polaroidima
+const rukopis = localFont({
+  src: "../../public/brand/fonts/CaveatBrush-Regular.woff2",
+  variable: "--font-caveat-brush",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(ADRESA_SAJTA),
   title: "Interhug",
@@ -28,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-Latn" className={`${satoshi.variable} h-full antialiased`}>
+    <html lang="sr-Latn" className={`${satoshi.variable} ${rukopis.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <AuthProvider>
           <CartProvider>

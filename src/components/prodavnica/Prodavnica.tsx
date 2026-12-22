@@ -35,13 +35,13 @@ export async function Prodavnica({ params, searchParams }: ProdavnicaProps) {
 
       <OkvirProdavnice kategorija={slug} stanje={stanje} opcije={opcije} ukupno={meta.total}>
         {!ispravni && (
-          <p className="mb-5 rounded-2xl bg-snow px-5 py-4 font-medium">
+          <p className="mb-5 rounded-2xl bg-snow px-5 py-4 text-center font-medium">
             Filteri iz ovog linka nisu ispravni, pa prikazujemo celu ponudu.
           </p>
         )}
 
         {proizvodi.length === 0 ? (
-          <div className="flex flex-col items-start gap-4 rounded-3xl bg-snow p-6 sm:p-10">
+          <div className="flex flex-col items-center gap-4 py-14 text-center">
             <h2 className="text-2xl font-black uppercase">Ništa za zagrljaj</h2>
             {brojAktivnih(stanje) > 0 ? (
               <>
@@ -57,7 +57,7 @@ export async function Prodavnica({ params, searchParams }: ProdavnicaProps) {
         ) : (
           <>
             <h2 className="sr-only">Proizvodi</h2>
-            <MrezaProizvoda proizvodi={proizvodi} kolone={3} naVrhu />
+            <MrezaProizvoda proizvodi={proizvodi} naVrhu />
             <Paginacija
               strana={meta.page}
               ukupnoStrana={meta.totalPages}

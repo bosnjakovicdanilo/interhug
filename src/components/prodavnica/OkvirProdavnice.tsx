@@ -4,11 +4,11 @@ import { useRouter } from "next/navigation";
 import { useOptimistic, useState, useTransition, type ReactNode } from "react";
 import { RiCloseLine, RiEqualizerLine } from "@remixicon/react";
 import { Button, Drawer, Select } from "@/components/ui";
-import { formatCena } from "@/lib/format";
 import {
   brojAktivnih,
   brojProizvoda,
   linkProdavnice,
+  opisCene,
   OPCIJE_SORTIRANJA,
   PRAZNI_FILTERI,
   type OpcijeFiltera,
@@ -23,11 +23,6 @@ type OkvirProps = {
   ukupno: number;
   children: ReactNode; // proizvodi, iscrtani na serveru
 };
-
-function opisCene({ cenaOd, cenaDo }: StanjeFiltera) {
-  if (cenaOd !== undefined && cenaDo !== undefined) return `${formatCena(cenaOd)} – ${formatCena(cenaDo)}`;
-  return cenaOd !== undefined ? `Od ${formatCena(cenaOd)}` : `Do ${formatCena(cenaDo!)}`;
-}
 
 // Filteri, sortiranje i broj rezultata oko liste proizvoda. Stanje je u URL-u:
 // svaka promena otvara novu adresu, a server vraća novu listu.
@@ -68,17 +63,25 @@ export function OkvirProdavnice({ kategorija, stanje, opcije, ukupno, children }
   const panel = <PanelFiltera filteri={filteri} opcije={opcije} onPromena={promeni} />;
 
   return (
-    <div className="grid gap-10 pt-8 lg:grid-cols-[250px_minmax(0,1fr)]">
-      <aside aria-label="Filteri" className="hidden self-start lg:sticky lg:top-24 lg:block">
+    <div className="pt-8">
+      {/* Na telefonu su isti filteri u panelu sa strane */}
+      <section aria-label="Filteri" className="mb-5 hidden border-y border-carbon/15 lg:block">
         {panel}
-      </aside>
+      </section>
 
       <section aria-label="Proizvodi" aria-busy={ucitava}>
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <p aria-live="polite" className="text-sm text-carbon/70">
+        <div className="mb-6 flex min-h-[50px] flex-wrap items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+          <p aria-live="polite" className="w-full text-center text-sm text-carbon/70 sm:w-auto lg:text-left lg:text-base">
             {ucitava ? "Tražim…" : brojProizvoda(ukupno)}
           </p>
-          <div className="flex w-full items-center gap-2 sm:w-auto">
+          <div className="hidden lg:block">
+            {aktivnih > 0 && (
+              <button type="button" onClick={ponisti} className="min-h-11 font-bold underline underline-offset-4 hover:text-wine">
+                Poništi filtere
+              </button>
+            )}
+          </div>
+          <div className="flex w-full items-center gap-2 sm:w-auto lg:justify-self-end">
             <Button
               varijanta="secondary"
               velicina="sm"
@@ -100,7 +103,7 @@ export function OkvirProdavnice({ kategorija, stanje, opcije, ukupno, children }
         </div>
 
         {oznake.length > 0 && (
-          <ul aria-label="Izabrani filteri" className="mb-6 flex flex-wrap items-center gap-2">
+          <ul aria-label="Izabrani filteri" className="mb-6 flex flex-wrap items-center justify-center gap-2 lg:hidden">
             {oznake.map((o) => (
               <li key={o.kljuc}>
                 <button

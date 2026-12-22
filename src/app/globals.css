@@ -17,6 +17,10 @@
   --color-paper: #efe8dc;
   --color-paper-dark: #e5dccc;
 
+  --color-foto: #f7f7f7; /* ista kao pozadina fotografija proizvoda */
+
+  --shadow-polaroid: 0 1px 2px rgb(23 23 23 / 0.15), 0 16px 32px -16px rgb(23 23 23 / 0.38);
+
   /* Sekundarne (parovi tamna / svetla) */
   --color-dark-teal: #1b494e;
   --color-pacific-cyan: #228796;
@@ -43,6 +47,7 @@
   --color-background: var(--color-paper);
   --color-foreground: var(--color-carbon);
   --font-sans: var(--font-satoshi), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-rukopis: var(--font-caveat-brush), cursive;
 }
 
 @layer base {
@@ -68,5 +73,126 @@
   :focus-visible {
     outline: 2px solid var(--color-crimson);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Visina headera, da prvi ekran zauzme tačno ostatak prozora */
+  :root {
+    --visina-headera: 72px;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --visina-headera: 88px;
+    }
+  }
+
+  /*
+    Prvi ekran početne. Veličine zavise od visine i širine bine (cqh, cqw), pa raspored
+    ostaje isti na svakom ekranu: naslov, dugmad, duksevi i traka na dnu.
+      --f naslov, --b dugmad, --k razmak, --h visina dukseva, --v koliko se dukseva vidi iznad trake
+  */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--visina-headera));
+    min-height: 430px;
+    max-height: 1100px;
+    overflow: hidden;
+  }
+
+  .hero-bina {
+    position: relative;
+    flex: 1;
+    container-type: size;
+  }
+
+  .hero-sadrzaj {
+    --f: min(7.5cqw, 24cqh);
+    --b: clamp(44px, 9.4cqh, 58px);
+    --k: 2.8cqh;
+    --v: 0.64;
+    --redova: 1;
+    --h: min(calc((95cqh - 0.92 * var(--redova) * var(--f) - var(--b) - 2 * var(--k)) / var(--v)), 104cqw);
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-naslov {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--v) * var(--h) + var(--b) + 1.8 * var(--k));
+    font-size: var(--f);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .hero-dugmad {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    bottom: calc(var(--v) * var(--h) + var(--k));
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .hero-dugme {
+    width: clamp(190px, 15cqw, 240px);
+    height: var(--b);
+    white-space: nowrap;
+  }
+
+  .hero-zagrljaj {
+    position: absolute;
+    left: 50%;
+    bottom: calc((var(--v) - 1) * var(--h));
+    width: auto;
+    max-width: none;
+    height: var(--h);
+    translate: -50% 0;
+  }
+
+  /* Uspravan ekran (telefon): naslov u dva reda, dugmad preko cele širine */
+  @media (max-aspect-ratio: 1/1) {
+    .hero-sadrzaj {
+      --f: min(14.6cqw, 15cqh);
+      --b: 50px;
+      --v: 0.74;
+      --redova: 2;
+      --h: min(calc((95cqh - 1.84 * var(--f) - var(--b) - 2 * var(--k)) / var(--v)), 108cqw);
+    }
+
+    .hero-naslov span {
+      display: block;
+    }
+
+    .hero-dugme {
+      flex: 1;
+      width: auto;
+      max-width: 240px;
+    }
+  }
+
+  /* Filmska traka: perforacija gore i dole */
+  .film {
+    overflow-x: auto;
+    background-color: #1d1414;
+    scrollbar-width: none;
+  }
+
+  .film-kadrovi {
+    --rupe: repeating-linear-gradient(90deg, transparent 0 11px, var(--color-paper) 11px 27px, transparent 27px 38px);
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    padding: 44px 14px;
+    background:
+      var(--rupe) 0 14px / 100% 16px no-repeat,
+      var(--rupe) 0 calc(100% - 14px) / 100% 16px no-repeat;
   }
 }

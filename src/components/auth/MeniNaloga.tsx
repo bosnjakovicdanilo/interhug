@@ -58,7 +58,7 @@ export function MeniNaloga({ className }: { className: string }) {
   if (status !== "prijavljen" || !korisnik) {
     return (
       <Link href="/prijava" className={className} aria-label="Prijava">
-        <RiUser3Line className="size-[22px]" />
+        <RiUser3Line className="size-6" />
       </Link>
     );
   }
@@ -74,7 +74,7 @@ export function MeniNaloga({ className }: { className: string }) {
         aria-controls="meni-naloga"
         onClick={() => setOtvoren((o) => !o)}
       >
-        <RiUser3Line className="size-[22px]" />
+        <RiUser3Line className="size-6" />
         <span aria-hidden className="absolute right-2 top-2 size-2 rounded-full bg-crimson" />
       </button>
 

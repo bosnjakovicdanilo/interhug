@@ -172,7 +172,7 @@ Bez ključa opcija Kartica je vidljiva, ali isključena. Plaćanje se potvrđuje
 - Srce na kartici proizvoda čuva proizvod na listi želja. Lista je u bazi i vezana za nalog, pa je ista na svakom uređaju.
 - Gost koji klikne srce ide na prijavu, a proizvod se doda na listu čim se prijavi.
 - `/lista-zelja`: sačuvani proizvodi, izbor veličine i dodavanje u korpu, uklanjanje. Broj proizvoda se vidi na srcu u headeru.
-- Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="dugme" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
+- Na stranici proizvoda: `<DugmeListaZelja slug={proizvod.slug} prikaz="okruglo" />` (iz `src/components/listaZelja/DugmeListaZelja.tsx`). `ProductCard` srce dobija sam, osim ako mu se proslede `wished` i `onToggleWish`.
 - API (samo prijavljen korisnik): `GET /api/lista-zelja`, `POST /api/lista-zelja` sa `{ slug }` ili `{ proizvodId }` (ponovni POST ništa ne duplira), `DELETE /api/lista-zelja/[slug ili id]`.
 
 ## Kuponi i popusti
@@ -217,7 +217,9 @@ public/
 ## Brend i komponente
 
 - Boje iz Brand Guidelines su Tailwind klase: `bg-wine`, `text-crimson`, `bg-carbon`, `text-snow`, pozadina `bg-paper`, plus sekundarne (`bg-pacific-cyan`, `bg-sea-green`, `bg-velvet-orchid`, `bg-old-rose`, `bg-tangerine`...). Sve je u `src/app/globals.css`.
-- Font je Satoshi (`public/brand/fonts`), logo i znak su u `public/brand/`. Logo se ne menja.
+- Font je Satoshi (`public/brand/fonts`), logo i znak su u `public/brand/`. Logo se ne menja. Caveat Brush (`font-rukopis`) je samo za natpise na polaroidima.
+- `SlikaProizvoda` drži komad na sredini kartice pomoću mera iz `src/lib/okviri-slika.ts`. Kad se fotografija proizvoda zameni ili doda nova u `public/images/proizvodi`, tu se dopišu njene mere. Slike okačene iz admin panela rade i bez toga.
+- Slike za početnu (zagrljaj, polaroidi, kadrovi filmske trake) su u `public/images/pocetna`.
 - UI komponente: `import { Button, Input, Select, Badge, Modal, Drawer, RatingStars } from "@/components/ui"`. `ProductCard` je u `@/components/shop/ProductCard`.
 - Pregled svih komponenti: [http://localhost:3000/komponente](http://localhost:3000/komponente).
 

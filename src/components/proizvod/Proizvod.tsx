@@ -61,16 +61,12 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
         </ol>
       </nav>
 
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-14 xl:gap-18">
         <Galerija key={p.id} slike={p.slike} opis={[`Interhug ${p.naziv}`, ...p.boje.map((b) => b.naziv.toLowerCase())].join(", ")} />
 
         <div className="flex flex-col gap-6">
           <header className="flex flex-col gap-3">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-wine">
-              {p.sifra}
-              {p.kolekcija && ` · ${p.kolekcija}`}
-            </p>
-            <h1 className="text-4xl font-black uppercase leading-[0.95] sm:text-5xl xl:text-6xl">{p.naziv}</h1>
+            <h1 className="text-balance text-4xl font-black uppercase leading-[0.95] sm:text-5xl xl:text-6xl">{p.naziv}</h1>
             {ocena && (
               <a href="#recenzije" className="self-start hover:opacity-80">
                 <RatingStars ocena={ocena.prosek} brojRecenzija={ocena.broj} />
@@ -87,8 +83,8 @@ export async function Proizvod({ params }: { params: Promise<{ slug: string }> }
             boje={p.boje}
             varijante={p.varijante}
             tabela={tabelaVelicina(p.kategorija.slug)}
+            srce={<DugmeListaZelja slug={p.slug} prikaz="okruglo" />}
           />
-          <DugmeListaZelja slug={p.slug} prikaz="dugme" className="-mt-2 w-full" />
 
           <div className="border-t border-carbon/15">
             <Odeljak naslov="Priča" otvoren>

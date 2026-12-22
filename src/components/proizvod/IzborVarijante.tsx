@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { RiAddLine, RiSubtractLine } from "@remixicon/react";
 import { MAKS_KOLICINA, useKorpa } from "@/components/korpa/CartProvider";
 import { Button, Modal } from "@/components/ui";
@@ -15,6 +15,7 @@ type IzborProps = {
   boje: BojaProizvoda[];
   varijante: VarijantaProizvoda[];
   tabela?: RedTabele[];
+  srce?: ReactNode; // dugme za listu želja, stoji pored dugmeta za korpu
 };
 
 const natpis = "text-sm font-bold uppercase tracking-[0.1em]";
@@ -26,7 +27,7 @@ function porukaZalihe(zaliha: number) {
 }
 
 // Boja, veličina i količina, pa dodavanje u korpu (korpa je zadatak 19).
-export function IzborVarijante({ proizvod, boje, varijante, tabela }: IzborProps) {
+export function IzborVarijante({ proizvod, boje, varijante, tabela, srce }: IzborProps) {
   const { dodaj, stavke } = useKorpa();
   const naziviBoja = [...new Set(varijante.map((v) => v.boja))];
   const zaBoju = (b: string) => varijante.filter((v) => v.boja === b);
@@ -79,7 +80,7 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela }: IzborProps
 
   return (
     <div className="flex flex-col gap-6">
-      {naziviBoja.length > 0 && (
+      {naziviBoja.length > 1 && (
         <div role="group" aria-label="Boja">
           <p className={`mb-3 ${natpis}`}>
             Boja: <span className="font-medium normal-case tracking-normal">{boja}</span>
@@ -124,7 +125,7 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela }: IzborProps
             )}
           </div>
           {uBoji[0].velicina !== "UNI" && (
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               {uBoji.map((v) => (
                 <button
                   key={v.id}
@@ -136,7 +137,7 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela }: IzborProps
                     setVelicina(v.velicina);
                     setTrebaVelicina(false);
                   }}
-                  className={`h-12 min-w-12 rounded-xl border-[1.5px] px-3 font-bold transition disabled:cursor-not-allowed disabled:line-through disabled:opacity-35 ${
+                  className={`h-13 rounded-xl border-[1.5px] px-1 font-bold transition disabled:cursor-not-allowed disabled:line-through disabled:opacity-35 ${
                     v.id === izabrana?.id ? "border-carbon bg-carbon text-snow" : "border-carbon/20 enabled:hover:border-carbon"
                   }`}
                 >
@@ -181,16 +182,17 @@ export function IzborVarijante({ proizvod, boje, varijante, tabela }: IzborProps
             <RiAddLine className="size-4" />
           </button>
         </div>
-        <Button punaSirina disabled={rasprodato || punaKorpa} onClick={dodajUKorpu}>
+        <Button punaSirina className="max-sm:px-3" disabled={rasprodato || punaKorpa} onClick={dodajUKorpu}>
           {rasprodato ? (
             "Rasprodato"
           ) : (
             <>
               Dodaj u korpu
-              <span className="hidden sm:inline">· {formatCena(proizvod.cena * komada)}</span>
+              <span className="hidden xl:inline">· {formatCena(proizvod.cena * komada)}</span>
             </>
           )}
         </Button>
+        {srce}
       </div>
       {punaKorpa && (
         <p role="status" className="-mt-3 text-sm font-medium text-carbon/70">

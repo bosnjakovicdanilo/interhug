@@ -15,12 +15,12 @@ export function ListaZeljaStranica() {
 
   if (!prijavljen) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-3xl bg-snow p-6 sm:p-10">
+      <div className="flex flex-col items-center gap-4 py-8 text-center">
         <p className="text-xl font-bold">Sačuvaj ono što ti se dopada.</p>
         <p className="max-w-prose text-carbon/70">
           Prijavi se i klikni srce na proizvodu. Lista želja čuva se na tvom nalogu, pa je imaš i na telefonu i na računaru.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap justify-center gap-3">
           <ButtonLink href="/prijava?sledeca=/lista-zelja">Prijavi se</ButtonLink>
           <ButtonLink href="/registracija" varijanta="secondary">
             Napravi nalog
@@ -32,7 +32,7 @@ export function ListaZeljaStranica() {
 
   if (!stavke.length) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-3xl bg-snow p-6 sm:p-10">
+      <div className="flex flex-col items-center gap-4 py-8 text-center">
         <p className="text-xl font-bold">Lista želja je prazna.</p>
         <p className="text-carbon/70">Klikni srce na proizvodu koji ti se dopada i sačuvaj ga za kasnije.</p>
         <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
@@ -42,7 +42,7 @@ export function ListaZeljaStranica() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-carbon/70">
+      <p className="text-center text-carbon/70">
         {stavke.length === 1 ? "1 proizvod sačuvan" : `${stavke.length} proizvoda sačuvano`} za kasnije.
       </p>
       {greska && (
@@ -50,7 +50,7 @@ export function ListaZeljaStranica() {
           {greska}
         </p>
       )}
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="flex flex-wrap justify-center gap-4 [&>li]:w-full sm:[&>li]:w-[calc((100%-16px)/2)] lg:[&>li]:w-[calc((100%-32px)/3)]">
         {stavke.map((s) => (
           <Stavka key={s.proizvodId} stavka={s} />
         ))}
@@ -98,7 +98,6 @@ function Stavka({ stavka: s }: { stavka: StavkaListe }) {
             className={s.slika.endsWith(".svg") ? "object-contain p-6" : "object-cover"}
           />
         )}
-        <Badge className="absolute left-3 top-3 hidden sm:inline-flex">{s.sifra}</Badge>
         {!s.aktivan ? (
           <Badge ton="carbon" className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3">
             Nije u prodaji
@@ -114,7 +113,7 @@ function Stavka({ stavka: s }: { stavka: StavkaListe }) {
 
       <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-          <Link href={href} className="font-bold leading-tight hover:text-wine">
+          <Link href={href} className="font-black uppercase leading-tight hover:text-wine">
             {s.naziv}
           </Link>
           <span className="whitespace-nowrap font-bold">{formatCena(s.cena)}</span>

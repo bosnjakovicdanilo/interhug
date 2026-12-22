@@ -52,7 +52,7 @@ const OSNOVNE: Tema[] = [
       `Dostava kurirskom službom je ${PODACI.dostavaCena} i stiže za ${PODACI.dostavaRok} od potvrde porudžbine.`,
       "Besplatnu dostavu otključavaš kuponom. Prati newsletter, tamo ih delimo prve.",
     ],
-    linkovi: [{ naziv: "Prijavi se na newsletter", href: "#newsletter" }],
+    linkovi: [{ naziv: "Prijavi se na newsletter", href: "/#newsletter" }],
     potpitanja: ["inostranstvo"],
     kljucneReci: ["dostav", "isporuk", "posta", "postarin", "kurir", "slanj", "salj", "stize", "stici", "stigne", "kada", "koliko traje", "rok", "paket"],
   },
@@ -116,7 +116,7 @@ const POTPITANJA: Tema[] = [
     odgovor: [
       "Za sada šaljemo samo na adrese u Srbiji. Region je sledeći korak. Prijavi se na newsletter i bićeš među prvima koji saznaju kad krenemo.",
     ],
-    linkovi: [{ naziv: "Prijavi se na newsletter", href: "#newsletter" }],
+    linkovi: [{ naziv: "Prijavi se na newsletter", href: "/#newsletter" }],
     kljucneReci: ["inostran", "van srbij", "region", "hrvatsk", "bosn", "bih", "crn gor", "crnu goru", "makedonij", "sloven", "evrop", "eu", "ino", "drugu drzavu", "u inostranstvo"],
   },
   {

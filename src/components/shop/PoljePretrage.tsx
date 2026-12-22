@@ -80,7 +80,7 @@ export function PoljePretrage({ onZatvori }: { onZatvori: () => void }) {
 
   return (
     <div className="absolute inset-x-0 top-full border-b border-carbon/15 bg-paper shadow-lg shadow-carbon/10">
-      <div className="mx-auto max-h-[calc(100dvh-4rem)] max-w-7xl overflow-y-auto px-4 py-3.5 sm:px-6 lg:px-10">
+      <div className="mx-auto max-h-[calc(100dvh-var(--visina-headera))] max-w-2xl overflow-y-auto px-4 py-5">
         <Form
           action="/pretraga"
           role="search"
@@ -105,7 +105,7 @@ export function PoljePretrage({ onZatvori }: { onZatvori: () => void }) {
             aria-controls="predlozi-pretrage"
             aria-autocomplete="list"
             aria-activedescendant={izabran >= 0 ? `predlog-${izabran}` : undefined}
-            className="w-full border-b-2 border-carbon bg-transparent py-2.5 text-xl font-bold outline-none placeholder:text-carbon/60"
+            className="h-14 w-full rounded-full border-[1.5px] border-carbon bg-snow px-6 text-center text-lg font-bold outline-none focus:border-wine placeholder:text-carbon/60"
           />
         </Form>
 
@@ -139,13 +139,13 @@ export function PoljePretrage({ onZatvori }: { onZatvori: () => void }) {
           <Link
             href={linkPretrage(predlozi.q)}
             onClick={onZatvori}
-            className="mt-2 block rounded-2xl px-2 py-3 font-bold text-wine hover:bg-paper-dark"
+            className="mt-2 block rounded-2xl px-2 py-3 text-center font-bold text-wine hover:bg-paper-dark"
           >
             Prikaži sve ({brojProizvoda(predlozi.ukupno)})
           </Link>
         )}
         {predlozi?.ukupno === 0 && (
-          <p className="px-2 pb-2 pt-5 text-carbon/70">Nema ničega za „{predlozi.q}“. Probaj „duks“ ili „majica“.</p>
+          <p className="px-2 pb-2 pt-5 text-center text-carbon/70">Nema ničega za „{predlozi.q}“. Probaj „duks“ ili „majica“.</p>
         )}
       </div>
     </div>
