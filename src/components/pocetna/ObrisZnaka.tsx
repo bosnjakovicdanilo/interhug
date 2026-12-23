@@ -9,8 +9,8 @@ export function ObrisZnaka() {
   return (
     <svg
       aria-hidden
-      viewBox="470 140 980 802"
-      className="pointer-events-none absolute left-1/2 top-1/2 h-[112%] -translate-x-1/2 -translate-y-1/2 fill-snow/5 stroke-snow/30 stroke-[1.5] lg:h-auto lg:w-[96%]"
+      viewBox="485 150 950 780"
+      className="pointer-events-none absolute left-1/2 top-8 h-[calc(100%-4rem)] max-w-none -translate-x-1/2 fill-snow/5 stroke-snow/30 stroke-[1.5] sm:top-12 sm:h-[calc(100%-6rem)] lg:max-w-[96%]"
     >
       {DELOVI.map((d) => (
         <path key={d} d={d} vectorEffect="non-scaling-stroke" />
