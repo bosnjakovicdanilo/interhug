@@ -50,6 +50,11 @@ export function useSamoJedno(otvoren: boolean, onClose: () => void) {
   }, [otvoren]);
 }
 
+// Kad se ode na drugu stranicu ili klikne link u headeru, ništa ne ostaje otvoreno preko nje.
+export function zatvoriOtvoreno() {
+  zatvoriTrenutno?.();
+}
+
 const nista = () => () => {};
 
 // true tek u browseru, da bi Modal i Drawer mogli da se prikažu direktno u <body> (portal).

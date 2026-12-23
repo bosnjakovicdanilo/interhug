@@ -28,7 +28,7 @@ const nalog = [
 const okvir = "mx-auto w-full max-w-[2200px] px-[var(--ivica-headera)]";
 
 const dugme =
-  "flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-carbon/20 bg-list px-4 text-sm font-bold transition-colors duration-200 hover:border-wine hover:bg-wine hover:text-snow";
+  "flex min-h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-carbon/20 bg-list px-4 text-sm font-bold transition-colors duration-200 hover:border-wine hover:bg-wine hover:text-snow";
 
 // Podnožje na istoj mreži kao ostatak sajta: poruka levo, crteži odeljenja desno, a gore i dole ista crvena traka.
 export function Footer() {
@@ -74,9 +74,9 @@ export function Footer() {
             </ul>
           </nav>
           <nav aria-label="Nalog (podnožje)">
-            <ul className="flex flex-wrap gap-2.5 lg:justify-center">
+            <ul className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap lg:justify-center">
               {nalog.map((l) => (
-                <li key={l.href} className={l.href === SACUVANO ? "samo-prijavljeni" : undefined}>
+                <li key={l.href} className={l.href === SACUVANO ? "samo-prijavljeni" : "[html[data-prijavljen]_&]:last:col-span-2"}>
                   <Link href={l.href} className={dugme}>
                     {l.naziv}
                   </Link>

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
+import { zatvoriOtvoreno } from "@/components/ui/useZatvaranje";
 import { useKorpa } from "@/components/korpa/CartProvider";
 import { useStranicaIspod } from "@/components/proizvod/ListanjeProizvoda";
 
@@ -14,12 +15,12 @@ type Kontekst = {
 
 const Mesto = createContext<Kontekst>({ kliknuto: null, klikni: () => {}, meniNaloga: false, postaviMeniNaloga: () => {} });
 
-function PratiPutanju({ klikni, postaviMeniNaloga }: Pick<Kontekst, "klikni" | "postaviMeniNaloga">) {
+function PratiPutanju({ klikni }: Pick<Kontekst, "klikni">) {
   const putanja = usePathname();
   useEffect(() => {
     klikni(null);
-    postaviMeniNaloga(false);
-  }, [putanja, klikni, postaviMeniNaloga]);
+    zatvoriOtvoreno();
+  }, [putanja, klikni]);
   return null;
 }
 
@@ -30,7 +31,7 @@ export function MestoUHeaderu({ children }: { children: ReactNode }) {
   return (
     <Mesto.Provider value={{ kliknuto, klikni, meniNaloga, postaviMeniNaloga }}>
       <Suspense fallback={null}>
-        <PratiPutanju klikni={klikni} postaviMeniNaloga={postaviMeniNaloga} />
+        <PratiPutanju klikni={klikni} />
       </Suspense>
       {children}
     </Mesto.Provider>
