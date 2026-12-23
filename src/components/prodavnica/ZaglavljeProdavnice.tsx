@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { KategorijaUKatalogu } from "@/shared/types";
 import { linkProdavnice, type StanjeFiltera } from "@/lib/prodavnica";
@@ -19,11 +18,7 @@ export function ZaglavljeProdavnice({ kategorije, aktivna, stanje }: ZaglavljePr
       <h1 className="text-[2.6rem] font-black uppercase leading-[0.9] min-[360px]:text-5xl sm:text-7xl">
         {aktivna?.naziv ?? "Prodavnica"}
       </h1>
-      {/* Natpis je crtež (vektor), a pravi tekst je tu za čitače ekrana i pretraživače */}
-      <p className="-mt-3">
-        <span className="sr-only">Kome danas treba zagrljaj?</span>
-        <Image src="/brand/kome-danas-treba-zagrljaj.svg" alt="" width={867} height={76} loading="eager" unoptimized className="mx-auto h-auto w-[min(100%,430px)]" />
-      </p>
+      <p className="-mt-3 font-rukopis text-2xl leading-none text-wine">Kome danas treba zagrljaj?</p>
 
       <nav aria-label="Kategorije">
         <ul className="flex flex-wrap justify-center gap-2">
