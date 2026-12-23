@@ -2,23 +2,34 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
+import { zatvoriOtvoreno } from "@/components/ui/useZatvaranje";
+import { useKorpa } from "@/components/korpa/CartProvider";
 import { useStranicaIspod } from "@/components/proizvod/ListanjeProizvoda";
 
-type Kontekst = { kliknuto: string | null; klikni: (href: string | null) => void };
+type Kontekst = {
+  kliknuto: string | null;
+  klikni: (href: string | null) => void;
+  meniNaloga: boolean; // da li je otvoren padajući meni naloga
+  postaviMeniNaloga: (otvoren: boolean) => void;
+};
 
-const Mesto = createContext<Kontekst>({ kliknuto: null, klikni: () => {} });
+const Mesto = createContext<Kontekst>({ kliknuto: null, klikni: () => {}, meniNaloga: false, postaviMeniNaloga: () => {} });
 
 function PratiPutanju({ klikni }: Pick<Kontekst, "klikni">) {
   const putanja = usePathname();
-  useEffect(() => klikni(null), [putanja, klikni]);
+  useEffect(() => {
+    klikni(null);
+    zatvoriOtvoreno();
+  }, [putanja, klikni]);
   return null;
 }
 
 // Pamti na šta je u headeru upravo kliknuto, da se to zaokruži odmah, a ne tek kad se stranica otvori.
 export function MestoUHeaderu({ children }: { children: ReactNode }) {
   const [kliknuto, klikni] = useState<string | null>(null);
+  const [meniNaloga, postaviMeniNaloga] = useState(false);
   return (
-    <Mesto.Provider value={{ kliknuto, klikni }}>
+    <Mesto.Provider value={{ kliknuto, klikni, meniNaloga, postaviMeniNaloga }}>
       <Suspense fallback={null}>
         <PratiPutanju klikni={klikni} />
       </Suspense>
@@ -27,9 +38,16 @@ export function MestoUHeaderu({ children }: { children: ReactNode }) {
   );
 }
 
-// Adresa koju treba zaokružiti: ono na šta je kliknuto, inače trenutna stranica (za proizvod ona ispod njega).
+// Adresa koju treba zaokružiti, uvek samo jedna: otvorena korpa ili meni naloga, pa ono na šta je kliknuto, inače trenutna stranica (za proizvod ona ispod njega).
 export function useMesto(putanja: string) {
-  const { kliknuto, klikni } = useContext(Mesto);
+  const { kliknuto, klikni, meniNaloga } = useContext(Mesto);
+  const korpa = useKorpa();
   const stranica = useStranicaIspod(putanja);
-  return { mesto: kliknuto ?? stranica, klikni };
+  const otvoreno = korpa.otvorena ? "/korpa" : meniNaloga ? "/nalog" : null;
+  return { mesto: otvoreno ?? kliknuto ?? stranica, klikni };
+}
+
+export function useMeniNaloga() {
+  const { meniNaloga, postaviMeniNaloga } = useContext(Mesto);
+  return { otvoren: meniNaloga, postavi: postaviMeniNaloga };
 }

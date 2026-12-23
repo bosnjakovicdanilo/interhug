@@ -139,7 +139,7 @@ export function PoljePretrage({ otvoreno, onZatvori }: PoljeProps) {
       </Form>
 
       {predlozi && (
-        <div className="skrol absolute inset-x-0 top-full mt-4 max-h-[calc(100dvh-var(--visina-headera)-24px)] rounded-2xl border border-carbon/10 bg-list p-3 shadow-xl shadow-carbon/20">
+        <div className="predlozi-ulaz skrol absolute inset-x-0 top-full mt-4 max-h-[calc(100dvh-var(--visina-headera)-24px)] rounded-2xl border border-carbon/10 bg-list p-3 shadow-xl shadow-carbon/20">
           <ListaPredloga predlozi={predlozi} izabran={izabran} onZatvori={zatvori} />
         </div>
       )}

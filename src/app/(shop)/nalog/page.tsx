@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { RiArrowRightLine } from "@remixicon/react";
 import { ButtonLink } from "@/components/ui";
 import { zahtevajUlogu } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
@@ -15,6 +16,9 @@ export const metadata: Metadata = { title: "Moj nalog | Interhug", robots: { ind
 export const instant = false;
 
 const naslov = "text-xs font-bold uppercase tracking-[0.14em]";
+
+const strelica =
+  "absolute right-6 top-1/2 size-5 -translate-y-1/2 text-wine transition-transform duration-300 ease-glatko group-hover:translate-x-1 motion-reduce:transition-none";
 
 // 1 porudžbina, 3 porudžbine, 5 porudžbina
 const porudzbina = (n: number) => (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "porudžbine" : "porudžbina");
@@ -56,7 +60,8 @@ export default async function NalogPage() {
 
       <div className="flex flex-col gap-6">
         {/* Kupon */}
-        <Link href="/nalog/kuponi" className="flex flex-1 flex-col justify-center gap-1.5 rounded-2xl bg-paper px-7 py-6 transition hover:bg-paper-dark">
+        <Link href="/nalog/kuponi" className="group relative flex flex-1 flex-col justify-center gap-1.5 rounded-2xl bg-paper px-7 py-6 pr-14 transition-colors duration-300 hover:bg-paper-dark">
+          <RiArrowRightLine aria-hidden className={strelica} />
           <span className={`${naslov} text-carbon/70`}>{kupon ? "Kupon koji važi" : "Kuponi"}</span>
           {kupon ? (
             <>
@@ -76,10 +81,11 @@ export default async function NalogPage() {
         </Link>
 
         {/* Poslednja porudžbina */}
-        <div className="flex-1 rounded-2xl border border-carbon/15 px-7 py-6">
+        <div className="group relative flex-1 rounded-2xl border border-carbon/15 px-7 py-6 pr-14 transition-colors duration-300 has-[a:hover]:border-wine/50">
           <p className={`${naslov} text-carbon/70`}>Poslednja porudžbina</p>
           {p.poslednja ? (
-            <Link href={`/porudzbina/${p.poslednja.id}`} className="mt-2 flex flex-col gap-2 hover:text-wine">
+            <Link href={`/porudzbina/${p.poslednja.id}`} className="mt-2 flex flex-col gap-2 transition-colors duration-300 after:absolute after:inset-0 hover:text-wine">
+              <RiArrowRightLine aria-hidden className={strelica} />
               <span className="flex flex-wrap items-baseline justify-between gap-2 text-xl font-bold">
                 {p.poslednja.broj} <span>{formatCena(p.poslednja.ukupno)}</span>
               </span>

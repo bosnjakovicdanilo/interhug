@@ -28,7 +28,7 @@ function Ikonice({ putanja = "" }: { putanja?: string }) {
   const korpa = useKorpa();
   const zelje = useListaZelja();
   const { mesto, klikni } = useMesto(putanja);
-  const uKorpi = korpa.otvorena || mesto === "/korpa" || mesto === "/placanje";
+  const uKorpi = mesto === "/korpa" || mesto === "/placanje";
   const uSacuvanim = mesto === SACUVANO;
 
   return (

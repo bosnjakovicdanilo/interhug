@@ -5,6 +5,7 @@ import { FormaNewsletter } from "@/components/pocetna/FormaNewsletter";
 import { FotoAutomat } from "@/components/pocetna/FotoAutomat";
 import { Hero } from "@/components/pocetna/Hero";
 import { InstagramObjava } from "@/components/pocetna/InstagramObjava";
+import { ObrisZnaka } from "@/components/pocetna/ObrisZnaka";
 import { PriceOKomadima } from "@/components/pocetna/PriceOKomadima";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui";
@@ -42,8 +43,9 @@ export default function Home() {
         </ButtonLink>
       </section>
 
-      <section className={`bg-paper-dark ${razmak}`}>
-        <div className={`${okvir} text-center`}>
+      <section className={`relative overflow-hidden bg-wine [--ivica-dugmeta:#4a0a0c] ${razmak}`}>
+        <ObrisZnaka />
+        <div className={`${okvir} relative text-center`}>
           <h2 className="sr-only">Kategorije</h2>
           <FotoAutomat />
           <ButtonLink href="/prodavnica" varijanta="secondary" className="mt-12 sm:mt-16">
@@ -69,8 +71,8 @@ export default function Home() {
 
       <InstagramObjava className={`${okvir} pb-16 sm:pb-24`} />
 
-      {/* Crvena površina ide od ivice do ivice i odmah se nastavlja u podnožje */}
-      <section id="newsletter" className="-mb-16 scroll-mt-[var(--visina-headera)] bg-wine text-snow">
+      {/* Crvena površina ide do podnožja i sama ga odvaja, pa prekriva razmak i liniju na njegovom vrhu (-mb-36) */}
+      <section id="newsletter" className="relative -mb-36 scroll-mt-[var(--visina-headera)] bg-wine text-snow">
         <div className="mx-auto grid w-full max-w-[2200px] items-center gap-9 px-[var(--ivica-headera)] py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-5">
             <h2 className="text-[clamp(52px,8vw,132px)] font-black uppercase leading-[0.89] tracking-[-0.03em]">

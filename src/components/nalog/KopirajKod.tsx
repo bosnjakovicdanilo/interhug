@@ -16,7 +16,7 @@ export function KopirajKod({ kod }: { kod: string }) {
           // bez dozvole za clipboard kod ostaje vidljiv za ručno kopiranje
         }
       }}
-      className="self-start rounded-full border border-snow/50 px-3 py-1.5 text-sm font-bold transition hover:bg-snow hover:text-wine"
+      className="self-start rounded-full border border-snow/50 px-3 py-1.5 text-sm font-bold transition duration-200 ease-glatko active:scale-95 hover:bg-snow hover:text-wine"
       aria-live="polite"
     >
       {kopirano ? "Kopirano ✓" : "Kopiraj kod"}
