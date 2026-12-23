@@ -9,6 +9,9 @@ export const SAMO_ADMIN: Uloga[] = ["ADMIN"];
 // Delovi admin panela koje vidi samo ADMIN (menadžer ne vidi korisnike ni analitiku).
 const SAMO_ADMIN_PUTANJE = ["/admin/korisnici", "/admin/analitika"];
 
+// Sačuvani proizvodi su deo naloga (srce u headeru vodi pravo tu).
+export const SACUVANO = "/nalog/sacuvano";
+
 function pocinjeSa(putanja: string, prefiks: string) {
   return putanja === prefiks || putanja.startsWith(prefiks + "/");
 }

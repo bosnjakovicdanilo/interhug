@@ -1,23 +1,20 @@
 // Čitanje kataloga za stranice prodavnice (zadatak 15). Koristi upite iz lib/katalog.ts.
 import { and, eq } from "drizzle-orm";
-import { cache } from "react";
+import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/db";
 import { kategorija, proizvod, varijanta, velicinaEnum } from "@/db/schema";
 import {
   dostupniFilteri,
+  MAKS_LIMIT,
   normalizuj,
   parsirajFiltere,
-  pretraziProizvode,
-  sveKategorije,
   type DostupniFilteri,
   type FilteriKataloga,
 } from "@/lib/katalog";
-import type { OpcijeFiltera, StanjeFiltera } from "@/lib/prodavnica";
+import { OZNAKA_KATALOGA, proizvodiIzKesa } from "@/lib/kes-kataloga";
+import type { OpcijeFiltera, ProizvodURedu, StanjeFiltera } from "@/lib/prodavnica";
 
 export type UpitIzUrla = Record<string, string | string[] | undefined>;
-
-// Isti rezultat za naslov stranice i sadržaj, bez drugog upita u istom zahtevu.
-export const kategorijeProdavnice = cache(sveKategorije);
 
 const PARAMETRI = ["velicina", "boja", "cenaOd", "cenaDo", "sort", "page"];
 
@@ -71,13 +68,22 @@ async function dostupniUKategoriji(slug: string): Promise<DostupniFilteri> {
 }
 
 export async function opcijeFiltera(slugKategorije?: string): Promise<OpcijeFiltera> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(OZNAKA_KATALOGA);
   const dostupni = await (slugKategorije ? dostupniUKategoriji(slugKategorije) : dostupniFilteri());
   return { ...dostupni, boje: dostupni.boje.map((b) => ({ ...b, vrednost: normalizuj(b.naziv) })) };
 }
 
 // Ako je u URL-u strana koja više ne postoji, prikazuje se poslednja.
 export async function proizvodiZaStranu(filteri: FilteriKataloga) {
-  const rezultat = await pretraziProizvode(filteri);
+  const rezultat = await proizvodiIzKesa(filteri);
   const { page, totalPages } = rezultat.meta;
-  return page > totalPages ? pretraziProizvode({ ...filteri, page: totalPages }) : rezultat;
+  return page > totalPages ? proizvodiIzKesa({ ...filteri, page: totalPages }) : rezultat;
+}
+
+// Svi proizvodi iz iste liste, ne samo sa jedne strane. Tim redom se listaju u prozoru proizvoda.
+export async function redosledProizvoda(filteri?: FilteriKataloga): Promise<ProizvodURedu[]> {
+  const { proizvodi } = await proizvodiIzKesa({ ...(filteri ?? filteriIzUrla({}).filteri), page: 1, limit: MAKS_LIMIT });
+  return proizvodi.map(({ slug, naziv }) => ({ slug, naziv }));
 }

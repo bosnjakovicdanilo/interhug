@@ -2,35 +2,46 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  RiCoupon3Line,
+  RiHeart3Line,
+  RiHomeHeartLine,
+  RiLockPasswordLine,
+  RiShoppingBag3Line,
+} from "@remixicon/react";
 import { useAktivnaStavka } from "@/components/ui/useAktivnaStavka";
+import { SACUVANO } from "@/lib/uloge";
 
 export const DELOVI_NALOGA = [
-  { href: "/nalog", naziv: "Pregled" },
-  { href: "/nalog/porudzbine", naziv: "Moje porudžbine" },
-  { href: "/nalog/kuponi", naziv: "Moji kuponi" },
-  { href: "/lista-zelja", naziv: "Lista želja" },
-  { href: "/nalog/podaci", naziv: "Podaci i lozinka" },
+  { href: "/nalog", naziv: "Pregled", Ikonica: RiHomeHeartLine },
+  { href: "/nalog/porudzbine", naziv: "Porudžbine", Ikonica: RiShoppingBag3Line },
+  { href: SACUVANO, naziv: "Sačuvano", Ikonica: RiHeart3Line },
+  { href: "/nalog/kuponi", naziv: "Kuponi", Ikonica: RiCoupon3Line },
+  { href: "/nalog/podaci", naziv: "Podaci i lozinka", Ikonica: RiLockPasswordLine },
 ];
 
-// Navigacija naloga: kolona na računaru, red koji se skroluje na telefonu.
+// Delovi naloga, istog izgleda kao kategorije u prodavnici.
 export function NavNaloga() {
   const putanja = usePathname();
   const lista = useAktivnaStavka<HTMLElement>(putanja);
   return (
-    <nav ref={lista} aria-label="Nalog" className="-mx-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
-      <ul className="flex gap-1 lg:flex-col">
-        {DELOVI_NALOGA.map((d) => {
-          const aktivan = putanja === d.href;
+    <nav ref={lista} aria-label="Nalog" className="overflow-x-auto [scrollbar-width:none]">
+      <ul className="mx-auto flex w-max gap-2">
+        {DELOVI_NALOGA.map(({ href, naziv, Ikonica }) => {
+          const aktivan = putanja === href;
           return (
-            <li key={d.href} className="shrink-0">
+            <li key={href}>
               <Link
-                href={d.href}
+                href={href}
                 aria-current={aktivan ? "page" : undefined}
-                className={`block rounded-full px-4 py-2.5 text-sm font-bold transition lg:rounded-xl ${
-                  aktivan ? "bg-wine text-snow" : "hover:bg-paper-dark"
+                className={`flex items-center gap-2 rounded-full border-[1.5px] px-4 py-2.5 text-sm font-bold transition ${
+                  aktivan
+                    ? "border-carbon bg-carbon text-snow"
+                    : "border-carbon/20 hover:border-carbon"
                 }`}
               >
-                {d.naziv}
+                <Ikonica className="size-[18px]" />
+                {naziv}
               </Link>
             </li>
           );

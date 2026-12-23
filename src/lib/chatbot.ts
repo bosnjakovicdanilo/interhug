@@ -93,9 +93,9 @@ const OSNOVNE: Tema[] = [
     pitanje: "Šta znači Interhug i koja je priča iza kolekcija?",
     odgovor: [
       "Interhug je spoj reči „inter“ i „hug“: zagrljaj među ljudima. Verujemo da garderoba može da poveže ljude, zato su ljubav, pripadnost i povezanost u srcu svakog dizajna.",
-      "Naš znak je planeta koju grli prsten u obliku beskonačnosti. Svaka kolekcija priča o nekom zagrljaju: maminom, prvoj simpatiji, prijateljima. Kolekcija Zima 2026/27 je upravo u prodavnici.",
+      "Naš znak je planeta koju grli prsten u obliku beskonačnosti. Svaka kolekcija priča o nekom zagrljaju: maminom, prvoj simpatiji, prijateljima. Kolekcija Zima 2026/27 je upravo stigla.",
     ],
-    linkovi: [{ naziv: "Pogledaj kolekciju", href: "/prodavnica" }],
+    linkovi: [{ naziv: "Pogledaj kolekciju", href: "/kolekcije" }],
     kljucneReci: ["interhug", "znaci", "znacenj", "ime", "naziv", "prica", "kolekcij", "brend", "ko ste", "ideja", "zagrljaj", "dizajn", "logo", "znak"],
   },
 ];

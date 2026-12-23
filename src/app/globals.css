@@ -14,8 +14,10 @@
   --color-snow: #fafafa; /* Bright Snow */
 
   /* Pozadine iz prototipa (topli papir) */
-  --color-paper: #efe8dc;
-  --color-paper-dark: #e5dccc;
+  --color-paper: #f4ede1;
+  --color-paper-dark: #eae1d2;
+
+  --color-list: #fffdf8; /* kartice, meniji i dugmad na bež pozadini */
 
   --color-foto: #f7f7f7; /* ista kao pozadina fotografija proizvoda */
 
@@ -51,8 +53,25 @@
 }
 
 @layer base {
+  /* Skrol cele stranice crta components/ui/Skrol. Zato stranica ne menja širinu kad se otvori korpa ili prozor. */
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /* Tailwind dugmad ostavlja sa običnim kursorom */
+  button:not(:disabled),
+  summary,
+  [role="button"] {
+    cursor: pointer;
+  }
+
   body {
-    background-color: var(--color-paper);
     color: var(--color-carbon);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -79,19 +98,159 @@
 @layer components {
   /* Visina headera, da prvi ekran zauzme tačno ostatak prozora */
   :root {
-    --visina-headera: 72px;
+    --visina-headera: 64px;
+    --ivica-headera: clamp(12px, 4.2vw, 72px); /* razmak loga i ikonica od ivice */
   }
 
   @media (min-width: 48rem) {
     :root {
-      --visina-headera: 88px;
+      --visina-headera: 80px;
+    }
+  }
+
+  /* Sitna mreža kao u svesci na kvadratiće. Počinje ispod headera, koji je čista površina. */
+  body,
+  .mreza {
+    background:
+      linear-gradient(rgb(127 20 22 / 0.05) 1px, transparent 1px) 50% calc(var(--visina-headera) - 1px) / 28px 28px,
+      linear-gradient(90deg, rgb(127 20 22 / 0.05) 1px, transparent 1px) 50% calc(var(--visina-headera) - 1px) / 28px 28px,
+      var(--color-paper);
+  }
+
+  /* Srce i „Sačuvano“ vide samo prijavljeni. Oznaku na <html> postavljaju layout (pre prvog prikaza) i AuthProvider. */
+  html:not([data-prijavljen]) .samo-prijavljeni {
+    display: none !important;
+  }
+
+  /* Kartica na kojoj stoje forme, stavke i pregledi */
+  .kartica {
+    border: 1px solid rgb(23 23 23 / 0.1);
+    border-radius: 18px;
+    background: var(--color-list);
+  }
+
+  /* Tanak crveni skrol za prozore i liste */
+  .skrol {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .skrol::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .skrol::-webkit-scrollbar-track {
+    margin-block: 14px;
+    background: transparent;
+  }
+
+  .skrol::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 99px;
+    background: rgb(211 31 61 / 0.6) content-box;
+  }
+
+  .skrol::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-crimson);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .skrol {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-crimson) transparent;
+    }
+  }
+
+  /* Pretraga izlazi iz lupe ulevo */
+  .polje-pretrage {
+    clip-path: inset(0 0 0 calc(100% - 44px) round 99px);
+    opacity: 0;
+    transition:
+      clip-path 420ms cubic-bezier(0.2, 0.9, 0.25, 1),
+      opacity 120ms 300ms;
+  }
+
+  .polje-pretrage[data-otvoreno="true"] {
+    clip-path: inset(0 round 99px);
+    opacity: 1;
+    transition:
+      clip-path 420ms cubic-bezier(0.2, 0.9, 0.25, 1),
+      opacity 80ms;
+  }
+
+  /* Krug u headeru se iscrtava kao olovkom. --duzina je malo veća od dužine linije u pikselima. */
+  .krug-olovkom {
+    stroke-dasharray: var(--duzina, 400px);
+    animation: olovka 480ms cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  }
+
+  @keyframes olovka {
+    from {
+      stroke-dashoffset: var(--duzina, 400px);
+    }
+  }
+
+  /* Korpa se spušta ispod headera */
+  .panel-korpe {
+    translate: 0 calc(-100% - 24px);
+    transition: translate 240ms ease-in;
+  }
+
+  .panel-korpe[data-otvoren="true"] {
+    translate: 0 0;
+    transition: translate 420ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+
+  /* Listanje proizvoda u prozoru */
+  .list-napred {
+    animation: list 340ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    --od: 70px;
+  }
+
+  .list-nazad {
+    animation: list 340ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    --od: -70px;
+  }
+
+  @keyframes list {
+    from {
+      opacity: 0;
+      translate: var(--od) 0;
+    }
+  }
+
+  .prozor-ulaz {
+    animation: prozor 320ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  @keyframes prozor {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polje-pretrage,
+    .panel-korpe,
+    .panel-korpe[data-otvoren="true"] {
+      transition: none;
+    }
+
+    .list-napred,
+    .list-nazad,
+    .prozor-ulaz,
+    .krug-olovkom {
+      animation: none;
     }
   }
 
   /*
-    Prvi ekran početne. Veličine zavise od visine i širine bine (cqh, cqw), pa raspored
-    ostaje isti na svakom ekranu: naslov, dugmad, duksevi i traka na dnu.
-      --f naslov, --b dugmad, --k razmak, --h visina dukseva, --v koliko se dukseva vidi iznad trake
+    Prvi ekran početne: levo naslov i dugmad, desno duksevi koji izlaze iz trake.
+    Veličine zavise od visine i širine bine (cqh, cqw), pa raspored ostaje isti na svakom ekranu.
+      --f naslov, --b dugmad, --h visina dukseva, --v koliko se dukseva vidi iznad trake,
+      --levo malo uvučeno od loga, --desno razmak dukseva od desne ivice
   */
   .hero {
     display: flex;
@@ -109,72 +268,94 @@
   }
 
   .hero-sadrzaj {
-    --f: min(7.5cqw, 24cqh);
-    --b: clamp(44px, 9.4cqh, 58px);
-    --k: 2.8cqh;
-    --v: 0.64;
-    --redova: 1;
-    --h: min(calc((95cqh - 0.92 * var(--redova) * var(--f) - var(--b) - 2 * var(--k)) / var(--v)), 104cqw);
+    --v: 0.72;
+    --h: min(calc(96cqh / var(--v)), 52cqw);
+    --desno: calc(max(0px, (100cqw - 2200px) / 2) + min(7cqw, 150px));
+    --levo: calc(max(0px, (100cqw - 2200px) / 2) + var(--ivica-headera) + 1.6cqw);
+    --b: clamp(44px, 9.9cqh, 74px);
+    /* „Zagrljaj“ je širok oko 4,9 veličina slova, a slika 0,85 svoje visine */
+    --f: min(22.2cqh, calc((97cqw - var(--levo) - var(--desno) - 0.85 * var(--h)) / 4.9));
     position: absolute;
     inset: 0;
   }
 
-  .hero-naslov {
+  .hero-tekst {
     position: absolute;
-    inset-inline: 0;
-    bottom: calc(var(--v) * var(--h) + var(--b) + 1.8 * var(--k));
+    z-index: 1;
+    inset: 0 auto 0 var(--levo);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5.6cqh;
+  }
+
+  .hero-naslov {
+    margin-left: -0.02em; /* slova imaju malo praznog prostora sa strane */
     font-size: var(--f);
-    line-height: 0.92;
+    line-height: 0.89;
     letter-spacing: -0.03em;
-    text-align: center;
     white-space: nowrap;
   }
 
+  .hero-naslov span {
+    display: block;
+  }
+
+  /* Dva ista dugmeta, zajedno malo uža od reči „Zagrljaj“ */
   .hero-dugmad {
-    position: absolute;
-    z-index: 1;
-    inset-inline: 0;
-    bottom: calc(var(--v) * var(--h) + var(--k));
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    padding-inline: 16px;
+    gap: 16px;
+    width: calc(4.65 * var(--f));
+    min-width: 320px;
   }
 
   .hero-dugme {
-    width: clamp(190px, 15cqw, 240px);
+    flex: 1;
+    min-width: 0;
     height: var(--b);
     white-space: nowrap;
   }
 
   .hero-zagrljaj {
     position: absolute;
-    left: 50%;
+    right: var(--desno);
     bottom: calc((var(--v) - 1) * var(--h));
     width: auto;
     max-width: none;
     height: var(--h);
-    translate: -50% 0;
   }
 
-  /* Uspravan ekran (telefon): naslov u dva reda, dugmad preko cele širine */
+  /* Uspravan ekran (telefon): tekst gore levo, dugmad jedno pored drugog, duksevi ispod */
   @media (max-aspect-ratio: 1/1) {
     .hero-sadrzaj {
-      --f: min(14.6cqw, 15cqh);
+      --levo: 16px;
+      --desno: 2cqw;
+      --f: min(17.5cqw, 12.5cqh);
       --b: 50px;
       --v: 0.74;
-      --redova: 2;
-      --h: min(calc((95cqh - 1.84 * var(--f) - var(--b) - 2 * var(--k)) / var(--v)), 108cqw);
+      --h: min(calc((91cqh - 2.76 * var(--f) - var(--b)) / var(--v)), 113cqw);
     }
 
-    .hero-naslov span {
-      display: block;
+    .hero-tekst {
+      right: 16px;
+      bottom: calc(var(--v) * var(--h));
+      gap: 2.4cqh;
     }
 
-    .hero-dugme {
-      flex: 1;
+    .hero-dugmad {
+      gap: 12px;
       width: auto;
-      max-width: 240px;
+      max-width: 480px;
+    }
+  }
+
+  /* Poglavlje kolekcije: na većem ekranu zauzima ceo prozor i ostaje na mestu dok ga sledeće ne prekrije */
+  @media (min-width: 64rem) and (min-height: 560px) {
+    .poglavlje {
+      position: sticky;
+      top: var(--visina-headera);
+      height: calc(100svh - var(--visina-headera));
+      overflow: hidden;
     }
   }
 

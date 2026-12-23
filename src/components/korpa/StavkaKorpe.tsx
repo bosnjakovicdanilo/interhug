@@ -23,7 +23,7 @@ export function StavkaKorpe({ stavka, onNavigacija }: { stavka: Stavka; onNaviga
 
   return (
     <li className={`flex gap-4 py-4 ${nedostupno ? "opacity-70" : ""}`}>
-      <Link href={href} onClick={onNavigacija} className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-xl bg-paper-dark sm:w-24">
+      <Link href={href} onClick={onNavigacija} className="relative aspect-[4/5] w-20 shrink-0 overflow-hidden rounded-md bg-foto sm:w-24">
         {stavka.slika && <Image src={stavka.slika} alt={stavka.naziv} fill sizes="96px" className="object-contain p-1.5" />}
       </Link>
 

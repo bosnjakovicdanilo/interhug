@@ -1,14 +1,13 @@
 import { NavNaloga } from "@/components/nalog/NavNaloga";
 
-// Nalog kupca (zadatak 26). Svaka stranica sama proverava prijavu (zahtevajUlogu).
+// Nalog kupca (zadatak 26) ima iste kartice na svakoj strani. Svaka stranica sama proverava prijavu (zahtevajUlogu).
 export default function NalogLayout({ children }: LayoutProps<"/nalog">) {
   return (
-    <main className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-[minmax(0,1fr)] content-start gap-6 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-12 lg:px-10">
-      <aside className="lg:sticky lg:top-24 lg:self-start">
-        <p className="mb-3 hidden text-xs font-bold uppercase tracking-[0.18em] text-carbon/70 lg:block">Moj nalog</p>
-        <NavNaloga />
-      </aside>
-      <div className="flex min-w-0 flex-col gap-6">{children}</div>
+    <main className="mx-auto flex w-full max-w-6xl grow flex-col px-3 pb-6 pt-6 sm:px-6 sm:pt-10 lg:px-10">
+      <NavNaloga />
+      <div className="kartica mt-5 flex min-w-0 flex-col gap-7 px-5 py-7 sm:px-9 sm:py-9">
+        {children}
+      </div>
     </main>
   );
 }

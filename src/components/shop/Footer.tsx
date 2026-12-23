@@ -1,71 +1,96 @@
 import Image from "next/image";
 import Link from "next/link";
 import { RiInstagramLine, RiTiktokLine } from "@remixicon/react";
+import { Crtez, type NazivCrteza } from "@/components/ui/Crtez";
 import { INSTAGRAM_PROFIL, TIKTOK_PROFIL } from "@/lib/drustvene-mreze";
+import { SACUVANO } from "@/lib/uloge";
 
 const drustveneMreze = [
   { href: INSTAGRAM_PROFIL || "https://www.instagram.com/", naziv: "Instagram", Ikonica: RiInstagramLine },
   { href: TIKTOK_PROFIL || "https://www.tiktok.com/", naziv: "TikTok", Ikonica: RiTiktokLine },
 ];
 
-const prodavnica = [
-  { href: "/prodavnica/majice", naziv: "Majice" },
-  { href: "/prodavnica/duksevi", naziv: "Duksevi" },
-  { href: "/prodavnica/dodaci", naziv: "Dodaci" },
-  { href: "/kolekcije", naziv: "Kolekcije" },
+const odeljenja: { href: string; naziv: string; crtez: NazivCrteza; nagib: string }[] = [
+  { href: "/prodavnica/majice", naziv: "Majice", crtez: "majica", nagib: "-rotate-3" },
+  { href: "/prodavnica/duksevi", naziv: "Duksevi", crtez: "duks", nagib: "rotate-2" },
+  { href: "/prodavnica/dodaci", naziv: "Dodaci", crtez: "kapa", nagib: "-rotate-4" },
+  { href: "/kolekcije", naziv: "Kolekcije", crtez: "srca", nagib: "rotate-3" },
 ];
 
 const nalog = [
-  { href: "/prijava", naziv: "Prijava" },
   { href: "/nalog", naziv: "Moj nalog" },
-  { href: "/lista-zelja", naziv: "Lista želja" },
+  { href: "/nalog/porudzbine", naziv: "Porudžbine" },
+  { href: SACUVANO, naziv: "Sačuvano" },
+  { href: "/nalog/kuponi", naziv: "Kuponi" },
   { href: "/korpa", naziv: "Korpa" },
 ];
 
-function Linkovi({ naziv, linkovi }: { naziv: string; linkovi: typeof prodavnica }) {
-  return (
-    <nav aria-label={`${naziv} (podnožje)`}>
-      <ul className="grid gap-0.5">
-        {linkovi.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="inline-flex min-h-10 items-center underline-offset-4 hover:underline">
-              {l.naziv}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+const okvir = "mx-auto w-full max-w-[2200px] px-[var(--ivica-headera)]";
 
+// Podnožje na istoj mreži kao ostatak sajta: poruka levo, crteži odeljenja desno, a na dnu crvena traka kao na početnoj.
 export function Footer() {
   return (
-    <footer className="mt-16 bg-carbon text-center text-snow">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 items-center gap-8 px-4 pb-9 pt-12 sm:px-6 sm:pt-20 md:grid-cols-[1fr_minmax(260px,1.2fr)_1fr] lg:px-10">
-        <Linkovi naziv="Prodavnica" linkovi={prodavnica} />
-        <div className="order-first col-span-2 md:order-none md:col-span-1">
-          <Image src="/brand/znak-beli.svg" alt="Interhug" width={96} height={75} className="mx-auto mb-5 h-auto w-24" />
-          <p className="mx-auto max-w-sm text-balance text-snow/75">
+    <footer className="mt-16 border-t border-carbon/10">
+      <div className={`${okvir} grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16`}>
+        <div className="flex flex-col items-start gap-5">
+          <p className="text-[clamp(34px,4.2vw,68px)] font-black uppercase leading-[0.89] tracking-[-0.03em]">
+            Zagrli nekoga <span className="block text-wine">danas</span>
+          </p>
+          <p className="max-w-md text-carbon/75">
             Više od brenda. Zajednica ljudi povezanih zajedničkim vrednostima, bliskošću i željom da rastu zajedno.
           </p>
-          <div className="mt-3.5 flex justify-center gap-1">
+          <ul className="flex flex-wrap gap-2.5">
             {drustveneMreze.map(({ href, naziv, Ikonica }) => (
-              <a
-                key={naziv}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={naziv}
-                className="grid size-11 place-items-center rounded-full transition hover:bg-snow/15"
-              >
-                <Ikonica className="size-6" />
-              </a>
+              <li key={naziv}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-carbon/20 bg-list px-4 text-sm font-bold transition hover:border-wine hover:text-wine"
+                >
+                  <Ikonica className="size-5" />
+                  {naziv}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
-        <Linkovi naziv="Nalog" linkovi={nalog} />
+
+        <div className="flex flex-col justify-between gap-8">
+          <nav aria-label="Prodavnica (podnožje)">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+              {odeljenja.map((o) => (
+                <li key={o.href}>
+                  <Link href={o.href} className="group flex flex-col items-center gap-3 py-1 transition-colors duration-300 hover:text-wine">
+                    <Crtez naziv={o.crtez} className={`w-full max-w-[150px] transition-transform duration-300 ease-out group-hover:scale-108 motion-reduce:transition-none ${o.nagib}`} />
+                    <span className="font-black uppercase leading-none">{o.naziv}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Nalog (podnožje)" className="border-t border-carbon/15 pt-3">
+            <ul className="flex flex-wrap gap-x-7">
+              {nalog.map((l) => (
+                <li key={l.href} className={l.href === SACUVANO ? "samo-prijavljeni" : undefined}>
+                  <Link href={l.href} className="inline-flex min-h-11 items-center text-[15px] font-bold underline-offset-4 hover:text-wine hover:underline">
+                    {l.naziv}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
-      <p className="px-4 pb-7 pt-5 text-sm text-snow/65">© 2026 Interhug. Napravljeno sa ljubavlju u Srbiji.</p>
+
+      <div className="bg-wine text-snow">
+        <div className={`${okvir} flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3`}>
+          <p className="flex items-center gap-3 text-sm font-medium">
+            <Image src="/brand/znak-beli.svg" alt="" width={36} height={28} className="h-auto w-9" />© 2026 Interhug
+          </p>
+          <p className="font-rukopis text-xl leading-none">Napravljeno sa ljubavlju u Srbiji</p>
+        </div>
+      </div>
     </footer>
   );
 }

@@ -11,6 +11,7 @@ export function KosturProdavnice({ naslov }: { naslov?: string }) {
         ) : (
           <div className={`h-[43px] w-64 rounded-2xl sm:h-[65px] lg:w-96 ${blok}`} />
         )}
+        <div className={`-mt-3 h-6 w-56 rounded-full ${blok}`} />
         <div className={`h-[43px] w-72 rounded-full ${blok}`} />
       </div>
       <div className="pt-8">

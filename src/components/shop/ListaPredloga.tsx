@@ -21,13 +21,13 @@ export function ListaPredloga({ predlozi, izabran, onZatvori }: ListaPredlogaPro
         {predlozi && (predlozi.ukupno ? `Pronađeno: ${brojProizvoda(predlozi.ukupno)}` : "Nema rezultata")}
       </p>
 
-      <ul id="predlozi-pretrage" role="listbox" aria-label="Predlozi" hidden={!predlozi?.proizvodi.length} className="mt-3">
+      <ul id="predlozi-pretrage" role="listbox" aria-label="Predlozi" hidden={!predlozi?.proizvodi.length}>
         {predlozi?.proizvodi.map((p, i) => (
           <li key={p.id} id={`predlog-${i}`} role="option" aria-selected={i === izabran}>
             <Link
               href={`/proizvodi/${p.slug}`}
               tabIndex={-1}
-              onClick={onZatvori}
+              onClick={() => onZatvori()}
               className={`flex items-center gap-4 rounded-2xl p-2 hover:bg-paper-dark ${i === izabran ? "bg-paper-dark" : ""}`}
             >
               <span className="relative h-16 w-13 shrink-0 overflow-hidden rounded-xl bg-snow">
@@ -46,7 +46,7 @@ export function ListaPredloga({ predlozi, izabran, onZatvori }: ListaPredlogaPro
       {predlozi && predlozi.ukupno > 0 && (
         <Link
           href={linkPretrage(predlozi.q)}
-          onClick={onZatvori}
+          onClick={() => onZatvori()}
           className="mt-2 block rounded-2xl px-2 py-3 text-center font-bold text-wine hover:bg-paper-dark"
         >
           Prikaži sve ({brojProizvoda(predlozi.ukupno)})

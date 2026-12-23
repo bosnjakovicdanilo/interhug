@@ -8,6 +8,7 @@ import {
   type StatusFiltera,
 } from "@/lib/admin-katalog";
 import { requireRole } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { proveriProizvod } from "@/lib/validacija-katalog";
 
 // Admin katalog (zadatak 20). Sve rute u /api/admin/products su samo za ADMIN i MENADZER.
@@ -37,7 +38,9 @@ export async function POST(request: Request) {
   const provera = proveriProizvod(await citajJson(request));
   if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka, 400);
   try {
-    return ok(await napraviProizvod(provera.podaci), { status: 201 });
+    const rezultat = await napraviProizvod(provera.podaci);
+    osveziKatalog();
+    return ok(rezultat, { status: 201 });
   } catch (g) {
     return odgovorNaGresku(g, "pravljenje");
   }

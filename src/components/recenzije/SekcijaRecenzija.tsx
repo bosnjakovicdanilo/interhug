@@ -90,7 +90,7 @@ export function SekcijaRecenzija({ slug }: { slug: string }) {
         greska ? (
           <p className="mt-6 text-carbon/70">{greska}</p>
         ) : (
-          <div key="ucitavanje" aria-hidden className="mt-8 h-96 animate-pulse rounded-3xl bg-snow" />
+          <div key="ucitavanje" aria-hidden className="mt-8 h-96 animate-pulse kartica" />
         )
       ) : (
         <div className="mt-8 grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-14">
@@ -101,11 +101,11 @@ export function SekcijaRecenzija({ slug }: { slug: string }) {
 
           <div>
             {lista.length === 0 ? (
-              <p className="rounded-3xl bg-snow p-6 text-carbon/70 sm:p-8">
+              <p className="kartica p-6 text-carbon/70 sm:p-8">
                 Još niko nije ocenio ovaj proizvod. Ako si ga poručio, budi prvi.
               </p>
             ) : (
-              <ul className="flex flex-col divide-y divide-carbon/10 rounded-3xl bg-snow px-5 sm:px-8">
+              <ul className="flex flex-col divide-y divide-carbon/10 kartica px-5 sm:px-8">
                 {lista.map((r) => (
                   <li key={r.id} className="flex flex-col gap-2 py-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -140,7 +140,7 @@ export function SekcijaRecenzija({ slug }: { slug: string }) {
 
 function Pregled({ meta }: { meta: Meta }) {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-snow p-6 sm:p-8">
+    <div className="flex flex-col gap-4 kartica p-6 sm:p-8">
       <div className="flex items-end gap-3">
         <span className="text-5xl font-black leading-none">{meta.total ? meta.prosek.toFixed(1) : "–"}</span>
         <div className="flex flex-col gap-1 pb-0.5">
@@ -175,7 +175,7 @@ function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onProm
 
   if (!meta.prijavljen) {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-3xl border-[1.5px] border-dashed border-carbon/20 p-6">
+      <div className="flex flex-col items-start gap-3 rounded-3xl border border-carbon/15 p-6">
         <p className="font-bold">Poručio si ovaj proizvod?</p>
         <p className="text-sm text-carbon/70">Prijavi se i ostavi ocenu. Tvoje iskustvo pomaže drugima da izaberu.</p>
         <Link
@@ -231,7 +231,7 @@ function MojaOcena({ slug, meta, onPromena }: { slug: string; meta: Meta; onProm
 
   if (!moja && !meta.mozeDaOceni) {
     return (
-      <p className="rounded-3xl border-[1.5px] border-dashed border-carbon/20 p-6 text-sm text-carbon/70">
+      <p className="rounded-3xl border border-carbon/15 p-6 text-sm text-carbon/70">
         Ocenu mogu da ostave kupci koji su poručili ovaj proizvod.
       </p>
     );
@@ -291,7 +291,7 @@ function FormaRecenzije({
   }
 
   return (
-    <form onSubmit={posalji} className="flex flex-col gap-4 rounded-3xl bg-snow p-6">
+    <form onSubmit={posalji} className="flex flex-col gap-4 kartica p-6">
       <p className="font-bold">{moja ? "Izmeni ocenu" : "Oceni proizvod"}</p>
       <div>
         <RatingStars ocena={ocena} onChange={setOcena} velicina="md" />

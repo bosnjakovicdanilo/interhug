@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import { fail, ok } from "@/lib/api";
 import { getCurrentUser, requireUser } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import {
   GreskaRecenzije,
   kupioProizvod,
@@ -64,7 +65,9 @@ export async function POST(request: Request, { params }: Ctx) {
   const provera = proveriRecenziju(telo);
   if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka);
   try {
-    return ok(await napraviRecenziju(r.korisnik.id, p.id, provera.podaci), { status: 201 });
+    const rezultat = await napraviRecenziju(r.korisnik.id, p.id, provera.podaci);
+    osveziKatalog();
+    return ok(rezultat, { status: 201 });
   } catch (g) {
     if (g instanceof GreskaRecenzije) return fail(g.code, g.message, g.status);
     console.error("Greška pri čuvanju recenzije:", g);

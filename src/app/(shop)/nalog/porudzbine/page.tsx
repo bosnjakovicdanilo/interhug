@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { NaslovNaloga } from "@/components/nalog/NaslovNaloga";
 import { ButtonLink } from "@/components/ui";
 import { zahtevajUlogu } from "@/lib/auth";
 import { formatCena } from "@/lib/format";
@@ -17,16 +18,16 @@ export default async function MojePorudzbinePage() {
 
   return (
     <>
-      <h1 className="text-3xl font-black uppercase leading-none sm:text-5xl">Moje porudžbine</h1>
+      <NaslovNaloga>Moje porudžbine</NaslovNaloga>
 
       {porudzbine.length === 0 ? (
-        <div className="flex flex-col items-start gap-4 rounded-3xl bg-snow p-6 sm:p-10">
+        <div className="flex flex-col items-start gap-4 py-4">
           <p className="text-xl font-bold">Još nemaš porudžbina.</p>
           <p className="text-carbon/70">Kad nešto poručiš, ovde ćeš pratiti status.</p>
           <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
         </div>
       ) : (
-        <ul className="flex flex-col gap-3">
+        <ul className="divide-y divide-carbon/10 border-y border-carbon/10">
           {porudzbine.map((p) => {
             const s = STATUS_PORUDZBINE[p.status];
             const komada = p.stavke.reduce((z, st) => z + st.kolicina, 0);
@@ -34,7 +35,7 @@ export default async function MojePorudzbinePage() {
               <li key={p.id}>
                 <Link
                   href={`/porudzbina/${p.id}`}
-                  className="flex flex-col gap-4 rounded-3xl bg-snow p-5 transition hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:p-6"
+                  className="flex flex-col gap-4 rounded-lg px-2 py-5 transition hover:bg-paper/60 sm:flex-row sm:items-center sm:justify-between sm:px-4"
                 >
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex flex-wrap items-center gap-2">

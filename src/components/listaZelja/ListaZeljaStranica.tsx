@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { RiHeart3Line } from "@remixicon/react";
 import { useKorpa } from "@/components/korpa/CartProvider";
 import { Badge, Button, ButtonLink } from "@/components/ui";
 import { formatCena } from "@/lib/format";
@@ -11,8 +12,9 @@ import { useListaZelja, type StavkaListe } from "./ListaZeljaProvider";
 export function ListaZeljaStranica() {
   const { stavke, ucitano, prijavljen, greska } = useListaZelja();
 
-  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse rounded-3xl bg-snow" />;
+  if (!ucitano) return <div key="ucitavanje" aria-hidden className="h-64 animate-pulse kartica" />;
 
+  // Stranica je iza prijave; ovo se vidi samo ako prijava u međuvremenu istekne.
   if (!prijavljen) {
     return (
       <div className="flex flex-col items-center gap-4 py-8 text-center">
@@ -21,7 +23,7 @@ export function ListaZeljaStranica() {
           Prijavi se i klikni srce na proizvodu. Lista želja čuva se na tvom nalogu, pa je imaš i na telefonu i na računaru.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/prijava?sledeca=/lista-zelja">Prijavi se</ButtonLink>
+          <ButtonLink href="/prijava?sledeca=/nalog/sacuvano">Prijavi se</ButtonLink>
           <ButtonLink href="/registracija" varijanta="secondary">
             Napravi nalog
           </ButtonLink>
@@ -33,7 +35,8 @@ export function ListaZeljaStranica() {
   if (!stavke.length) {
     return (
       <div className="flex flex-col items-center gap-4 py-8 text-center">
-        <p className="text-xl font-bold">Lista želja je prazna.</p>
+        <RiHeart3Line aria-hidden className="size-14 text-crimson" />
+        <p className="font-rukopis text-[34px] leading-none text-wine">Ovde još nema ničega</p>
         <p className="text-carbon/70">Klikni srce na proizvodu koji ti se dopada i sačuvaj ga za kasnije.</p>
         <ButtonLink href="/prodavnica">Idi u prodavnicu</ButtonLink>
       </div>
@@ -42,7 +45,7 @@ export function ListaZeljaStranica() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-center text-carbon/70">
+      <p className="text-carbon/70">
         {stavke.length === 1 ? "1 proizvod sačuvan" : `${stavke.length} proizvoda sačuvano`} za kasnije.
       </p>
       {greska && (
@@ -50,7 +53,7 @@ export function ListaZeljaStranica() {
           {greska}
         </p>
       )}
-      <ul className="flex flex-wrap justify-center gap-4 [&>li]:w-full sm:[&>li]:w-[calc((100%-16px)/2)] lg:[&>li]:w-[calc((100%-32px)/3)]">
+      <ul className="flex flex-wrap gap-4 [&>li]:w-full sm:[&>li]:w-[calc((100%-16px)/2)] lg:[&>li]:w-[calc((100%-32px)/3)]">
         {stavke.map((s) => (
           <Stavka key={s.proizvodId} stavka={s} />
         ))}
@@ -87,7 +90,7 @@ function Stavka({ stavka: s }: { stavka: StavkaListe }) {
   }
 
   return (
-    <li className="grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-3xl bg-snow sm:flex sm:flex-col">
+    <li className="grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-xl border border-carbon/10 bg-white sm:flex sm:flex-col">
       <Link href={href} className="relative block bg-paper-dark sm:aspect-[4/5]">
         {s.slika && (
           <Image
@@ -161,7 +164,7 @@ function Stavka({ stavka: s }: { stavka: StavkaListe }) {
             type="button"
             onClick={() => ukloni(s.slug)}
             className="text-sm font-bold text-carbon/70 hover:text-crimson"
-            aria-label={`Ukloni ${s.naziv} sa liste želja`}
+            aria-label={`Ukloni ${s.naziv} iz sačuvanih`}
           >
             Ukloni
           </button>

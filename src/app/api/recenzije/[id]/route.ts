@@ -1,5 +1,6 @@
 import { fail, ok } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { GreskaRecenzije, izmeniRecenziju, obrisiRecenziju, proveriRecenziju } from "@/lib/recenzije";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -27,7 +28,9 @@ export async function PATCH(request: Request, { params }: Ctx) {
   const provera = proveriRecenziju(telo);
   if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka);
   try {
-    return ok(await izmeniRecenziju(r.korisnik.id, id.toLowerCase(), provera.podaci));
+    const rezultat = await izmeniRecenziju(r.korisnik.id, id.toLowerCase(), provera.podaci);
+    osveziKatalog();
+    return ok(rezultat);
   } catch (g) {
     return greska(g);
   }
@@ -41,6 +44,7 @@ export async function DELETE(_request: Request, { params }: Ctx) {
   if (!UUID.test(id)) return fail("NOT_FOUND", "Recenzija nije pronađena.", 404);
   try {
     await obrisiRecenziju(r.korisnik.id, id.toLowerCase());
+    osveziKatalog();
     return ok({ obrisano: true });
   } catch (g) {
     return greska(g);

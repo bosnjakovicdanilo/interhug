@@ -1,5 +1,6 @@
 import { fail, ok } from "@/lib/api";
 import { requireRole } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { postaviStatusRecenzije } from "@/lib/recenzije";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -23,6 +24,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   try {
     const rez = await postaviStatusRecenzije(id.toLowerCase(), status);
     if (!rez) return fail("NOT_FOUND", "Recenzija nije pronađena.", 404);
+    osveziKatalog();
     return ok(rez);
   } catch (g) {
     console.error("Greška pri izmeni statusa recenzije:", g);

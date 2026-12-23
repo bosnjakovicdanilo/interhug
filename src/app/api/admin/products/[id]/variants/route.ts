@@ -1,6 +1,7 @@
 import { fail, ok } from "@/lib/api";
 import { citajJson, dodajVarijantu, odgovorNaGresku } from "@/lib/admin-katalog";
 import { requireRole } from "@/lib/auth";
+import { osveziKatalog } from "@/lib/kes-kataloga";
 import { jeUuid, proveriNovuVarijantu } from "@/lib/validacija-katalog";
 
 // POST /api/admin/products/[id]/variants: nova varijanta { velicina, boja, zaliha }.
@@ -14,7 +15,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const provera = proveriNovuVarijantu(await citajJson(request));
   if (!provera.ok) return fail("VALIDATION_ERROR", provera.poruka, 400);
   try {
-    return ok(await dodajVarijantu(id, provera.podaci), { status: 201 });
+    const rezultat = await dodajVarijantu(id, provera.podaci);
+    osveziKatalog();
+    return ok(rezultat, { status: 201 });
   } catch (g) {
     return odgovorNaGresku(g, "nova varijanta");
   }
