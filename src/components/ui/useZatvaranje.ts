@@ -33,6 +33,23 @@ export function useZatvaranje(otvoren: boolean, onClose: () => void, zakljucava 
   }, [otvoren, zakljucava]);
 }
 
+let zatvoriTrenutno: (() => void) | null = null;
+
+// Korpa, meni naloga, pretraga, mobilni meni i chat: kad se jedno otvori, ono što je do tada bilo otvoreno se zatvori.
+export function useSamoJedno(otvoren: boolean, onClose: () => void) {
+  const zatvori = useEffectEvent(onClose);
+
+  useEffect(() => {
+    if (!otvoren) return;
+    const ovo = () => zatvori();
+    zatvoriTrenutno?.();
+    zatvoriTrenutno = ovo;
+    return () => {
+      if (zatvoriTrenutno === ovo) zatvoriTrenutno = null;
+    };
+  }, [otvoren]);
+}
+
 const nista = () => () => {};
 
 // true tek u browseru, da bi Modal i Drawer mogli da se prikažu direktno u <body> (portal).

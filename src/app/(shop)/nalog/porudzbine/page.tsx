@@ -35,7 +35,7 @@ export default async function MojePorudzbinePage() {
               <li key={p.id}>
                 <Link
                   href={`/porudzbina/${p.id}`}
-                  className="flex flex-col gap-4 rounded-lg px-2 py-5 transition hover:bg-paper/60 sm:flex-row sm:items-center sm:justify-between sm:px-4"
+                  className="group flex flex-col gap-4 rounded-lg px-2 py-5 transition-colors duration-300 hover:bg-paper/60 sm:flex-row sm:items-center sm:justify-between sm:px-4"
                 >
                   <div className="flex min-w-0 flex-col gap-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -57,7 +57,7 @@ export default async function MojePorudzbinePage() {
                     </div>
                     <div className="text-right">
                       <span className="block text-lg font-black">{formatCena(p.ukupno)}</span>
-                      <span className="text-sm font-bold text-wine">Detalji →</span>
+                      <span className="inline-block text-sm font-bold text-wine transition-transform duration-300 ease-glatko group-hover:translate-x-1 motion-reduce:transition-none">Detalji →</span>
                     </div>
                   </div>
                 </Link>

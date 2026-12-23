@@ -2,10 +2,21 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { RiUser3Line } from "@remixicon/react";
-import { useMesto } from "@/components/shop/MestoUHeaderu";
+import { useEffect, useRef } from "react";
+import {
+  RiCoupon3Line,
+  RiHeart3Line,
+  RiHomeHeartLine,
+  RiLockPasswordLine,
+  RiLogoutBoxRLine,
+  RiSettings3Line,
+  RiShoppingBag3Line,
+  RiUser3Line,
+} from "@remixicon/react";
+import { useListaZelja } from "@/components/listaZelja/ListaZeljaProvider";
+import { useMeniNaloga, useMesto } from "@/components/shop/MestoUHeaderu";
 import { Zaokruzeno } from "@/components/ui/Zaokruzeno";
+import { useSamoJedno, useZatvaranje } from "@/components/ui/useZatvaranje";
 import { SACUVANO } from "@/lib/uloge";
 import { useAuth, type Uloga } from "./AuthProvider";
 
@@ -16,50 +27,48 @@ const OSOBLJE: Uloga[] = ["ADMIN", "MENADZER"];
 
 export function stavkeNaloga(uloga: Uloga) {
   return [
-    { href: "/nalog", naziv: "Moj nalog" },
-    { href: "/nalog/porudzbine", naziv: "Moje porudžbine" },
-    { href: "/nalog/kuponi", naziv: "Moji kuponi" },
-    { href: SACUVANO, naziv: "Sačuvani proizvodi" },
-    { href: "/nalog/podaci", naziv: "Podaci i lozinka" },
-    ...(OSOBLJE.includes(uloga) ? [{ href: "/admin", naziv: "Admin panel" }] : []),
+    { href: "/nalog", naziv: "Moj nalog", Ikonica: RiHomeHeartLine },
+    { href: "/nalog/porudzbine", naziv: "Moje porudžbine", Ikonica: RiShoppingBag3Line },
+    { href: "/nalog/kuponi", naziv: "Moji kuponi", Ikonica: RiCoupon3Line },
+    { href: SACUVANO, naziv: "Sačuvani proizvodi", Ikonica: RiHeart3Line },
+    { href: "/nalog/podaci", naziv: "Podaci i lozinka", Ikonica: RiLockPasswordLine },
+    ...(OSOBLJE.includes(uloga) ? [{ href: "/admin", naziv: "Admin panel", Ikonica: RiSettings3Line }] : []),
   ];
 }
+
+const stavka = "group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-bold transition-colors duration-200";
+const ikonicaStavke =
+  "size-5 shrink-0 transition-transform duration-300 ease-glatko group-hover:translate-x-0.5 group-hover:scale-110 motion-reduce:transition-none";
 
 export function MeniNaloga({ className, krug }: { className: string; krug: string }) {
   const { status, korisnik, odjava } = useAuth();
   const router = useRouter();
   const putanja = usePathname();
   const { mesto, klikni } = useMesto(putanja);
-  const [otvoren, setOtvoren] = useState(false);
+  const { otvoren, postavi: setOtvoren } = useMeniNaloga();
+  const zelje = useListaZelja();
   const omotac = useRef<HTMLDivElement>(null);
   const dugme = useRef<HTMLButtonElement>(null);
 
-  // Zatvaranje: Escape (fokus se vraća na dugme) i klik van menija.
+  useZatvaranje(
+    otvoren,
+    () => {
+      setOtvoren(false);
+      dugme.current?.focus();
+    },
+    false,
+  );
+  useSamoJedno(otvoren, () => setOtvoren(false));
+
+  // Klik van menija ga zatvara
   useEffect(() => {
     if (!otvoren) return;
-    const naTaster = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOtvoren(false);
-        dugme.current?.focus();
-      }
-    };
     const naKlik = (e: PointerEvent) => {
       if (!omotac.current?.contains(e.target as Node)) setOtvoren(false);
     };
-    window.addEventListener("keydown", naTaster);
     document.addEventListener("pointerdown", naKlik);
-    return () => {
-      window.removeEventListener("keydown", naTaster);
-      document.removeEventListener("pointerdown", naKlik);
-    };
-  }, [otvoren]);
-
-  // Zatvori meni kad se promeni stranica.
-  const [prethodna, setPrethodna] = useState(putanja);
-  if (prethodna !== putanja) {
-    setPrethodna(putanja);
-    setOtvoren(false);
-  }
+    return () => document.removeEventListener("pointerdown", naKlik);
+  }, [otvoren, setOtvoren]);
 
   // Sačuvani proizvodi imaju svoju ikonicu, pa je tada zaokruženo srce, a ne profil.
   const uProfilu = mesto !== SACUVANO && ["/nalog", "/prijava", "/registracija"].some((p) => mesto.startsWith(p));
@@ -84,59 +93,67 @@ export function MeniNaloga({ className, krug }: { className: string; krug: strin
       <button
         ref={dugme}
         type="button"
-        className={`${className} ${uProfilu || otvoren ? "text-wine" : ""}`}
+        className={`${className} ${uProfilu ? "text-wine" : ""}`}
         aria-label={`Nalog: ${korisnik.ime}`}
         aria-expanded={otvoren}
         aria-controls="meni-naloga"
-        onClick={() => setOtvoren((o) => !o)}
+        onClick={() => setOtvoren(!otvoren)}
       >
-        {(uProfilu || otvoren) && <Zaokruzeno mali className={krug} />}
+        {uProfilu && <Zaokruzeno mali className={krug} />}
         <RiUser3Line className="size-6" />
-        <span aria-hidden className="absolute right-2 top-2 size-2 rounded-full bg-crimson" />
+        {!uProfilu && <span aria-hidden className="absolute right-2 top-2 size-2 rounded-full bg-crimson" />}
       </button>
 
-      {otvoren && (
-        <div
-          id="meni-naloga"
-          className="absolute right-0 top-full mt-4 w-64 overflow-hidden rounded-2xl border border-carbon/10 bg-list shadow-xl shadow-carbon/20"
-        >
-          <p className="border-b border-carbon/10 px-4 py-3 text-sm">
-            <span className="block font-bold">
+      <div
+        id="meni-naloga"
+        inert={!otvoren}
+        data-otvoren={otvoren}
+        className="iskace absolute right-0 top-full mt-4 w-72 origin-top-right rounded-[22px] border border-carbon/10 bg-list p-2 shadow-xl shadow-carbon/20"
+      >
+        <div className="flex items-center gap-3 px-3 pb-3.5 pt-2.5">
+          <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-wine text-lg font-black uppercase text-snow">
+            {korisnik.ime[0]}
+          </span>
+          <p className="min-w-0 text-sm">
+            <span className="block truncate text-base font-black leading-tight">
               {korisnik.ime} {korisnik.prezime}
             </span>
             <span className="block truncate text-carbon/70">{korisnik.email}</span>
           </p>
-          <ul className="py-1 text-sm font-bold">
-            {stavkeNaloga(korisnik.uloga).map((s) => (
-              <li key={s.href}>
+        </div>
+        <ul className="border-y border-carbon/10 py-2">
+          {stavkeNaloga(korisnik.uloga).map(({ href, naziv, Ikonica }) => {
+            const aktivna = putanja === href;
+            return (
+              <li key={href}>
                 <Link
-                  href={s.href}
+                  href={href}
                   onClick={() => setOtvoren(false)}
-                  aria-current={putanja === s.href ? "page" : undefined}
-                  className={`flex items-center gap-2 px-4 py-2.5 hover:text-crimson ${putanja === s.href ? "bg-wine/8 text-wine" : ""}`}
+                  aria-current={aktivna ? "page" : undefined}
+                  className={`${stavka} ${aktivna ? "bg-wine/8 text-wine" : "hover:bg-paper hover:text-wine"}`}
                 >
-                  {putanja === s.href && <span aria-hidden className="size-1.5 rounded-full bg-crimson" />}
-                  {s.naziv}
+                  <Ikonica className={ikonicaStavke} />
+                  {naziv}
+                  {href === SACUVANO && zelje.broj > 0 && <span className="ml-auto text-carbon/60">{zelje.broj}</span>}
                 </Link>
               </li>
-            ))}
-            <li className="border-t border-carbon/10">
-              <button
-                type="button"
-                className="block w-full px-4 py-2.5 text-left hover:bg-paper hover:text-wine"
-                onClick={async () => {
-                  setOtvoren(false);
-                  await odjava();
-                  router.replace("/");
-                  router.refresh();
-                }}
-              >
-                Odjavi se
-              </button>
-            </li>
-          </ul>
-        </div>
-      )}
+            );
+          })}
+        </ul>
+        <button
+          type="button"
+          className={`${stavka} mt-2 w-full hover:bg-paper hover:text-wine`}
+          onClick={async () => {
+            setOtvoren(false);
+            await odjava();
+            router.replace("/");
+            router.refresh();
+          }}
+        >
+          <RiLogoutBoxRLine className={ikonicaStavke} />
+          Odjavi se
+        </button>
+      </div>
     </div>
   );
 }

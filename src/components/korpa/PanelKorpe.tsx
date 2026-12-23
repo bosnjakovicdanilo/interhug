@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { RiCloseLine } from "@remixicon/react";
 import { ButtonLink } from "@/components/ui";
-import { useUBrowseru, useZatvaranje } from "@/components/ui/useZatvaranje";
+import { useSamoJedno, useUBrowseru, useZatvaranje } from "@/components/ui/useZatvaranje";
 import { formatCena } from "@/lib/format";
 import { useKorpa } from "./CartProvider";
 import { StavkaKorpe } from "./StavkaKorpe";
@@ -20,6 +20,7 @@ export function PanelKorpe() {
   const uBrowseru = useUBrowseru();
   const panel = useRef<HTMLElement>(null);
   useZatvaranje(otvorena, zatvori);
+  useSamoJedno(otvorena, zatvori);
 
   useEffect(() => {
     if (!otvorena) return;

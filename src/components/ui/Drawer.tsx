@@ -31,7 +31,7 @@ export function Drawer({ otvoren, onClose, naslov, strana = "desno", children, f
         role="dialog"
         aria-modal="true"
         aria-label={naslov}
-        className={`absolute top-0 bottom-0 flex w-[min(440px,100%)] flex-col bg-paper transition-transform duration-300 ${
+        className={`absolute top-0 bottom-0 flex w-[min(440px,100%)] flex-col bg-paper transition-transform duration-400 ease-glatko motion-reduce:transition-none ${
           desno ? "right-0" : "left-0"
         } ${otvoren ? "translate-x-0" : desno ? "translate-x-full" : "-translate-x-full"}`}
       >

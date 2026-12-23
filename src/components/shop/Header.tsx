@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { RiMenuLine, RiSearchLine } from "@remixicon/react";
 import { PanelKorpe } from "@/components/korpa/PanelKorpe";
+import { useSamoJedno } from "@/components/ui/useZatvaranje";
 import { ikonica, IkoniceHeadera } from "./IkoniceHeadera";
 import { MestoUHeaderu } from "./MestoUHeaderu";
 import { MobilniMeni } from "./MobilniMeni";
@@ -16,6 +17,8 @@ export function Header() {
   const [meniOtvoren, setMeniOtvoren] = useState(false);
   const [pretragaOtvorena, setPretragaOtvorena] = useState(false);
   const lupa = useRef<HTMLButtonElement>(null);
+  useSamoJedno(meniOtvoren, () => setMeniOtvoren(false));
+  useSamoJedno(pretragaOtvorena, () => setPretragaOtvorena(false));
 
   return (
     <MestoUHeaderu>
