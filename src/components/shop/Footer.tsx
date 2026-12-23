@@ -4,6 +4,7 @@ import { RiInstagramLine, RiTiktokLine } from "@remixicon/react";
 import { Crtez, type NazivCrteza } from "@/components/ui/Crtez";
 import { INSTAGRAM_PROFIL, TIKTOK_PROFIL } from "@/lib/drustvene-mreze";
 import { SACUVANO } from "@/lib/uloge";
+import { LinijaFootera } from "./LinijaFootera";
 
 const drustveneMreze = [
   { href: INSTAGRAM_PROFIL || "https://www.instagram.com/", naziv: "Instagram", Ikonica: RiInstagramLine },
@@ -30,11 +31,11 @@ const okvir = "mx-auto w-full max-w-[2200px] px-[var(--ivica-headera)]";
 const dugme =
   "flex min-h-11 items-center justify-center gap-2 rounded-full border-[1.5px] border-carbon/20 bg-list px-4 text-sm font-bold transition-colors duration-200 hover:border-wine hover:bg-wine hover:text-snow";
 
-// Podnožje na istoj mreži kao ostatak sajta: poruka levo, crteži odeljenja desno, a gore i dole ista crvena traka.
+// Podnožje na istoj mreži kao ostatak sajta: poruka levo, crteži odeljenja desno, gore linija sa srcem, a dole crvena traka kao na početnoj.
 export function Footer() {
   return (
     <footer className="mt-16">
-      <div aria-hidden className="h-16 bg-wine" />
+      <LinijaFootera />
       <div className={`${okvir} grid gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16`}>
         <div className="flex flex-col items-start gap-5">
           <p className="text-[clamp(34px,4.2vw,68px)] font-black uppercase leading-[0.89] tracking-[-0.03em]">

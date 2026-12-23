@@ -42,7 +42,7 @@ export default function Home() {
         </ButtonLink>
       </section>
 
-      <section className={`bg-carbon [--ivica-dugmeta:var(--color-crimson)] ${razmak}`}>
+      <section className={`bg-wine [--ivica-dugmeta:#4a0a0c] ${razmak}`}>
         <div className={`${okvir} text-center`}>
           <h2 className="sr-only">Kategorije</h2>
           <FotoAutomat />
@@ -69,9 +69,9 @@ export default function Home() {
 
       <InstagramObjava className={`${okvir} pb-16 sm:pb-24`} />
 
-      {/* Crvena površina ide od ivice do ivice i spaja se sa trakom na vrhu podnožja, zato je razmak dole manji */}
-      <section id="newsletter" className="-mb-16 scroll-mt-[var(--visina-headera)] bg-wine text-snow">
-        <div className="mx-auto grid w-full max-w-[2200px] items-center gap-9 px-[var(--ivica-headera)] pt-14 sm:pb-4 sm:pt-20 lg:grid-cols-2 lg:gap-16">
+      {/* Crvena površina ide do podnožja i sama ga odvaja, pa prekriva razmak i liniju na njegovom vrhu (-mb-36) */}
+      <section id="newsletter" className="relative -mb-36 scroll-mt-[var(--visina-headera)] bg-wine text-snow">
+        <div className="mx-auto grid w-full max-w-[2200px] items-center gap-9 px-[var(--ivica-headera)] py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col gap-5">
             <h2 className="text-[clamp(52px,8vw,132px)] font-black uppercase leading-[0.89] tracking-[-0.03em]">
               Ostani <span className="block">blizu</span>
