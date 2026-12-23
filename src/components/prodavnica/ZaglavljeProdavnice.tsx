@@ -18,7 +18,7 @@ export function ZaglavljeProdavnice({ kategorije, aktivna, stanje }: ZaglavljePr
       <h1 className="text-[2.6rem] font-black uppercase leading-[0.9] min-[360px]:text-5xl sm:text-7xl">
         {aktivna?.naziv ?? "Prodavnica"}
       </h1>
-      <p className="-mt-3 whitespace-nowrap font-interhug text-[min(8vw,40px)] leading-none text-wine">Kome danas treba zagrljaj?</p>
+      <p className="-mt-3 font-rukopis text-2xl leading-none text-wine">Kome danas treba zagrljaj?</p>
 
       <nav aria-label="Kategorije">
         <ul className="flex flex-wrap justify-center gap-2">

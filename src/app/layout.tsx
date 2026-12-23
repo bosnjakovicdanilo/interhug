@@ -28,14 +28,6 @@ const rukopis = localFont({
   preload: false,
 });
 
-// Interhug Rukopis, naš font. Za sada samo na podnaslovu prodavnice.
-const interhugRukopis = localFont({
-  src: "../../public/brand/fonts/InterhugRukopis.woff2",
-  variable: "--font-interhug-rukopis",
-  display: "swap",
-  preload: false,
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL(ADRESA_SAJTA),
   title: "Interhug",
@@ -46,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sr-Latn" className={`${satoshi.variable} ${rukopis.variable} ${interhugRukopis.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="sr-Latn" className={`${satoshi.variable} ${rukopis.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SKRIPTA_OZNAKE }} />
       </head>
