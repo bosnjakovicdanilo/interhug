@@ -15,6 +15,9 @@ type Poruka =
   | { id: number; od: "korisnik"; tekst: string }
   | { id: number; od: "bot"; odgovor: OdgovorBota };
 
+const NAGOVESTAJ = "interhug-chat-nagovestaj"; // sessionStorage: pokazan u ovoj poseti
+const POTEZ = 24; // piksela prstom ulevo da se razgovor otvori
+
 let brojac = 0;
 const novaId = () => ++brojac;
 
@@ -27,6 +30,30 @@ export function Chatbot() {
   const kraj = useRef<HTMLDivElement>(null);
   const polje = useRef<HTMLInputElement>(null);
   const dugme = useRef<HTMLButtonElement>(null);
+
+  // Jednom po poseti jezičak se tri puta malo izvuče, da se vidi da može da se otvori.
+  const [nagovestaj, setNagovestaj] = useState(false);
+  const dodir = useRef<number | null>(null);
+  useEffect(() => {
+    const tajmer = window.setTimeout(() => {
+      try {
+        if (sessionStorage.getItem(NAGOVESTAJ)) return;
+        sessionStorage.setItem(NAGOVESTAJ, "1");
+      } catch {
+        return; // bez sessionStorage bi se ponavljao na svakom učitavanju
+      }
+      setNagovestaj(true);
+    }, 2000);
+    return () => window.clearTimeout(tajmer);
+  }, []);
+
+  function otvori() {
+    setNagovestaj(false);
+    try {
+      sessionStorage.setItem(NAGOVESTAJ, "1"); // ko je već otvorio chat, ne treba mu nagoveštaj
+    } catch {}
+    setOtvoren(true);
+  }
 
   // Nova poruka: skroluj do dna. Prvi put se vidi pozdrav od početka.
   useEffect(() => {
@@ -77,12 +104,20 @@ export function Chatbot() {
       <button
         ref={dugme}
         type="button"
-        onClick={() => setOtvoren(true)}
+        onClick={otvori}
+        onPointerEnter={() => setNagovestaj(false)}
+        onPointerDown={(e) => {
+          dodir.current = e.clientX;
+        }}
+        onPointerMove={(e) => {
+          if (e.buttons && dodir.current !== null && dodir.current - e.clientX > POTEZ) otvori();
+        }}
+        onAnimationEnd={() => setNagovestaj(false)}
         aria-expanded={otvoren}
         aria-controls="interhug-chat"
         aria-label="Otvori chat, pitaj nas nešto"
-        className={`group fixed bottom-[15svh] right-0 z-[43] flex h-16 translate-x-[calc(100%-14px)] items-stretch transition-transform duration-300 ease-out before:absolute before:-inset-y-2 before:-left-5 before:right-0 hover:translate-x-0 focus-visible:translate-x-0 motion-reduce:transition-none max-md:[body:has([data-prozor])_&]:hidden ${
-          otvoren ? "invisible" : ""
+        className={`group fixed bottom-[15svh] right-0 z-[43] flex h-16 touch-pan-y translate-x-[calc(100%-14px)] items-stretch transition-transform duration-300 ease-out before:absolute before:-inset-y-2 before:-left-5 before:right-0 hover:translate-x-0 focus-visible:translate-x-0 motion-reduce:transition-none max-md:[body:has([data-prozor])_&]:hidden ${
+          otvoren ? "invisible" : nagovestaj ? "nagovestaj" : ""
         }`}
       >
         <span className="relative w-3.5 rounded-l-md bg-crimson" />

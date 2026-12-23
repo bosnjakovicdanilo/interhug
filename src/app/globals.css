@@ -230,6 +230,18 @@
       visibility 0s;
   }
 
+  /* Jezičak chata se izvuče do znaka i vrati */
+  .nagovestaj {
+    animation: nagovestaj 1.15s ease-in-out 3;
+  }
+
+  @keyframes nagovestaj {
+    45%,
+    55% {
+      translate: calc(100% - 78px) 0;
+    }
+  }
+
   /* Predlozi pretrage i sadržaj strana naloga */
   .predlozi-ulaz {
     animation: uplovi 280ms var(--ease-glatko);
@@ -289,6 +301,7 @@
     .list-napred,
     .list-nazad,
     .prozor-ulaz,
+    .nagovestaj,
     .predlozi-ulaz,
     .nalog-ulaz,
     .krug-olovkom {
