@@ -1,6 +1,6 @@
 # Plaćanje karticom (zadatak 22)
 
-Proba u Stripe test modu, 22. 12. 2026. Porudžbina IH-2026-000011, 4.640 RSD. Pravi novac se ne naplaćuje.
+Proba u Stripe test modu, 23. 12. 2026, novi izgled sajta. Porudžbina IH-2026-000015, 4.640 RSD. Pravi novac se ne naplaćuje.
 
 1. [Izbor kartice na plaćanju](1-izbor-kartice.jpg)
 2. [Stripe strana sa test karticom 4242 4242 4242 4242](2-stripe-test-kartica.jpg)
