@@ -5,6 +5,7 @@ import { FormaNewsletter } from "@/components/pocetna/FormaNewsletter";
 import { FotoAutomat } from "@/components/pocetna/FotoAutomat";
 import { Hero } from "@/components/pocetna/Hero";
 import { InstagramObjava } from "@/components/pocetna/InstagramObjava";
+import { ObrisZnaka } from "@/components/pocetna/ObrisZnaka";
 import { PriceOKomadima } from "@/components/pocetna/PriceOKomadima";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui";
@@ -42,8 +43,9 @@ export default function Home() {
         </ButtonLink>
       </section>
 
-      <section className={`bg-wine [--ivica-dugmeta:#4a0a0c] ${razmak}`}>
-        <div className={`${okvir} text-center`}>
+      <section className={`relative overflow-hidden bg-wine [--ivica-dugmeta:#4a0a0c] ${razmak}`}>
+        <ObrisZnaka />
+        <div className={`${okvir} relative text-center`}>
           <h2 className="sr-only">Kategorije</h2>
           <FotoAutomat />
           <ButtonLink href="/prodavnica" varijanta="secondary" className="mt-12 sm:mt-16">
